@@ -108,3 +108,6 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
  #mp input,#mp select{padding:5px;font-size:12px}
  #mp .b{padding:6px 9px;margin:3px 0}
 }
+
+#ch.a{width:5px;height:5px;margin:-2.5px;background:#ff2a2a;border:0;box-shadow:0 0 6px #f22;opacity:1}
+#sc{background:linear-gradient(#000,#000) 50% 50%/46vmin 1px no-repeat,linear-gradient(#000,#000) 50% 50%/1px 46vmin no-repeat,radial-gradient(circle at 50% 50%,#f22 0 2px,transparent 3px),radial-gradient(circle at 50% 50%,transparent 30%,#000 31%)}

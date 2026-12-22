@@ -33,16 +33,19 @@ function newCode() {
   return c;
 }
 
-const wss = new WebSocketServer({ server, maxPayload: 64 * 1024 });
+const wss = new WebSocketServer({ server, maxPayload: 1024 * 1024, perMessageDeflate: false });
 wss.on('connection', ws => {
   ws.id = 'p' + nextId++;
-  ws.alive = true;
-  ws.on('pong', () => (ws.alive = true));
+  ws.miss = 0;
+  ws._socket.setNoDelay(true);
+  ws.on('pong', () => (ws.miss = 0));
   ws.on('error', () => {});
   ws.on('message', raw => {
     let m;
     try { m = JSON.parse(raw); } catch { return; }
     if (!m) return;
+    ws.miss = 0;
+    if (m.t === 'ping') return;
     const room = ws.room;
     if (m.t === 'create' && !room) {
       const r = { code: newCode(), host: ws.id, df: Number(m.df) || 0, started: false, clients: new Map([[ws.id, ws]]) };
@@ -65,8 +68,9 @@ wss.on('connection', ws => {
         if (c !== ws && (!m.to || m.to === c.id)) send(c, { t: 'r', from: ws.id, d: m.d });
     }
   });
-  ws.on('close', () => {
+  ws.on('close', (code) => {
     const r = ws.room;
+    console.log('close', ws.id, code, r ? (ws.id === r.host ? 'host' : 'guest') + ' of ' + r.code : 'no room');
     if (!r) return;
     r.clients.delete(ws.id);
     if (ws.id === r.host) {
@@ -78,9 +82,12 @@ wss.on('connection', ws => {
 
 setInterval(() => {
   for (const ws of wss.clients) {
-    if (!ws.alive) { ws.terminate(); continue; }
-    ws.alive = false; ws.ping();
+    if (++ws.miss > 3) { console.log('terminate (no pong)', ws.id); ws.terminate(); continue; }
+    try { ws.ping(); } catch {}
   }
-}, 30000);
+}, 20000);
+
+process.on('uncaughtException', e => console.error('uncaught', e));
+process.on('unhandledRejection', e => console.error('unhandled', e));
 
 server.listen(PORT, () => console.log('listening on ' + PORT));
