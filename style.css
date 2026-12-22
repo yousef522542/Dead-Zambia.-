@@ -111,3 +111,12 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 
 #ch.a{width:5px;height:5px;margin:-2.5px;background:#ff2a2a;border:0;box-shadow:0 0 6px #f22;opacity:1}
 #sc{background:linear-gradient(#000,#000) 50% 50%/46vmin 1px no-repeat,linear-gradient(#000,#000) 50% 50%/1px 46vmin no-repeat,radial-gradient(circle at 50% 50%,#f22 0 2px,transparent 3px),radial-gradient(circle at 50% 50%,transparent 30%,#000 31%)}
+
+#cl{position:fixed;left:10px;bottom:96px;z-index:6;max-width:min(52vw,420px);pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.cm{background:#0008;padding:3px 8px;border-radius:5px;font:14px/1.7 Tahoma,'Segoe UI','Noto Naskh Arabic','Noto Sans Arabic',Arial,sans-serif;color:#fff;text-shadow:0 1px 2px #000;word-break:break-word}
+.cm b{margin-inline-end:6px}.cm span{unicode-bidi:plaintext}
+#cb{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(560px,92vw);z-index:7;gap:6px}
+#ci{flex:1;min-width:0;padding:9px 12px;border:1px solid #f2c200;border-radius:6px;background:#000d;color:#fff;font:16px Tahoma,'Segoe UI','Noto Naskh Arabic','Noto Sans Arabic',Arial,sans-serif}
+#cs,#cbtn{border:1px solid #f2c200;border-radius:6px;background:#000c;color:#f2c200;font-size:20px;padding:0 14px}
+#cbtn{display:none;position:fixed;right:12px;top:64px;z-index:6;width:44px;height:44px;border-radius:50%;padding:0}
+#cl,#cl *,#cb,#cb *,#cbtn{letter-spacing:0!important;word-spacing:normal}
