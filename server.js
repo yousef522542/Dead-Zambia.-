@@ -1,0 +1,86 @@
+const http = require('http'), fs = require('fs'), path = require('path');
+const { WebSocketServer } = require('ws');
+
+const PORT = process.env.PORT || 8080;
+const ROOT = path.join(__dirname, 'public');
+const THREE = path.join(__dirname, 'node_modules/three/build/three.min.js');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
+  '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif' };
+
+const server = http.createServer((req, res) => {
+  const url = req.url.split('?')[0];
+  if (url === '/health') return res.end('ok');
+  const file = url === '/vendor/three.min.js' ? THREE : path.join(ROOT, url === '/' ? 'index.html' : url);
+  if (file !== THREE && !file.startsWith(ROOT + path.sep)) return res.writeHead(403).end();
+  fs.readFile(file, (err, data) => {
+    if (err) return res.writeHead(404).end('not found');
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    res.end(data);
+  });
+});
+
+// Multiplayer relay: the room host runs the game, the server only forwards messages.
+const rooms = new Map();
+const MAX_PLAYERS = 6;
+let nextId = 1;
+const send = (ws, m) => ws.readyState === 1 && ws.send(JSON.stringify(m));
+const list = room => [...room.clients.values()].map(c => ({ id: c.id, name: c.name }));
+const clean = n => String(n || 'Player').slice(0, 14);
+function newCode() {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let c;
+  do c = Array.from({ length: 4 }, () => A[Math.random() * A.length | 0]).join(''); while (rooms.has(c));
+  return c;
+}
+
+const wss = new WebSocketServer({ server, maxPayload: 64 * 1024 });
+wss.on('connection', ws => {
+  ws.id = 'p' + nextId++;
+  ws.alive = true;
+  ws.on('pong', () => (ws.alive = true));
+  ws.on('error', () => {});
+  ws.on('message', raw => {
+    let m;
+    try { m = JSON.parse(raw); } catch { return; }
+    if (!m) return;
+    const room = ws.room;
+    if (m.t === 'create' && !room) {
+      const r = { code: newCode(), host: ws.id, df: Number(m.df) || 0, started: false, clients: new Map([[ws.id, ws]]) };
+      ws.name = clean(m.name); ws.room = r; rooms.set(r.code, r);
+      send(ws, { t: 'created', id: ws.id, code: r.code, df: r.df, players: list(r) });
+    } else if (m.t === 'join' && !room) {
+      const r = rooms.get(String(m.code).toUpperCase());
+      if (!r) return send(ws, { t: 'err', msg: 'ROOM NOT FOUND' });
+      if (r.clients.size >= MAX_PLAYERS) return send(ws, { t: 'err', msg: 'ROOM IS FULL' });
+      ws.name = clean(m.name); ws.room = r; r.clients.set(ws.id, ws);
+      send(ws, { t: 'joined', id: ws.id, hid: r.host, code: r.code, df: r.df, started: r.started, players: list(r) });
+      for (const c of r.clients.values())
+        if (c !== ws) send(c, { t: 'players', players: list(r), hid: r.host, joined: ws.id });
+      // A late joiner needs the host to send the world state once it has started.
+    } else if (m.t === 'start' && room && room.host === ws.id) {
+      room.started = true;
+      for (const c of room.clients.values()) send(c, { t: 'start', df: room.df });
+    } else if (m.t === 'r' && room) {
+      for (const c of room.clients.values())
+        if (c !== ws && (!m.to || m.to === c.id)) send(c, { t: 'r', from: ws.id, d: m.d });
+    }
+  });
+  ws.on('close', () => {
+    const r = ws.room;
+    if (!r) return;
+    r.clients.delete(ws.id);
+    if (ws.id === r.host) {
+      rooms.delete(r.code);
+      for (const c of r.clients.values()) { c.room = null; send(c, { t: 'closed' }); }
+    } else for (const c of r.clients.values()) send(c, { t: 'players', players: list(r), hid: r.host });
+  });
+});
+
+setInterval(() => {
+  for (const ws of wss.clients) {
+    if (!ws.alive) { ws.terminate(); continue; }
+    ws.alive = false; ws.ping();
+  }
+}, 30000);
+
+server.listen(PORT, () => console.log('listening on ' + PORT));
