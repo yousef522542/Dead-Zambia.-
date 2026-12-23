@@ -186,3 +186,13 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #menu .mc>.b{display:inline-flex!important;width:auto!important;min-width:150px!important;min-height:34px!important;margin:0!important;padding:6px 12px!important;font-size:11px!important;justify-content:center!important;align-items:center!important}
 #menu #prof{order:2;margin:10px 6px 0!important;max-width:100%!important;width:auto!important;position:relative!important}
 @media(max-width:700px){#menu .mc{grid-template-columns:repeat(2,auto)!important}}
+
+/* v14: phones rotate the whole game (#gw) into landscape. Lobby and shop fill that box and scroll inside it. */
+#menu{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;left:0!important;top:0!important;overflow-y:auto!important;overflow-x:hidden!important;display:block;padding:10px 12px 40px!important;box-sizing:border-box;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#menu .mc{position:relative!important;display:grid!important;grid-template-columns:repeat(3,max-content)!important;justify-content:start!important;align-content:start!important;gap:6px!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:4px!important;text-align:left!important;touch-action:pan-y!important}
+#menu .mc h1,#menu .mc h3{grid-column:1/-1!important;margin:0 0 4px!important}
+#menu .mc>.b{display:inline-flex!important;width:auto!important;min-width:130px!important;min-height:34px!important;margin:0!important;padding:6px 12px!important;font-size:11px!important;justify-content:center!important;align-items:center!important}
+#menu #prof{position:relative!important;margin:8px 0 0!important;max-width:100%!important;width:auto!important}
+#sk{position:absolute!important;inset:0!important;height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#sk>div{width:100%!important;max-width:900px!important;margin:0 auto!important;padding:10px 10px 50px!important;box-sizing:border-box}
+#sk>.bk{position:static!important}

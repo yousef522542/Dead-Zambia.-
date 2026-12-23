@@ -688,3 +688,7 @@ e.addEventListener('touchmove',t=>{if(!on)return;const c=t.touches[0],sx=c.clien
 e.addEventListener('touchend',()=>{on=0;if(!ROT()||M.abs(vel)<2)return;const step=()=>{vel*=.94;e.scrollTop+=vel;if(M.abs(vel)>.4)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)},{passive:true})}
 applyFps();loadLay();dragInit();mpScrollInit();$('bm').addEventListener('click',mapTap);
 setInterval(()=>{if(mode=='play'&&!UI&&G&&G.hp>0)save(1)},30000);
+
+// v15: size the rotated game box from the real window size so the whole lobby/shop fills the phone screen
+function gwFit(){const g=document.getElementById('gw');if(!g)return;if(ROT()){g.style.width=innerHeight+'px';g.style.height=innerWidth+'px'}else{g.style.width='';g.style.height=''}}
+window.addEventListener('resize',gwFit);window.addEventListener('orientationchange',()=>setTimeout(gwFit,250));gwFit();
