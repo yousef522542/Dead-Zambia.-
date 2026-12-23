@@ -10,6 +10,8 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') return res.end('ok');
+  if (url === '/api/config') { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ test: process.env.TEST_MODE === '1' })); }
+  if (url === '/api/pay/start') { res.writeHead(501, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ msg: 'PAYMENT GATEWAY IS NOT CONNECTED YET' })); }
   const file = url === '/vendor/three.min.js' ? THREE : path.join(ROOT, url === '/' ? 'index.html' : url);
   if (file !== THREE && !file.startsWith(ROOT + path.sep)) return res.writeHead(403).end();
   fs.readFile(file, (err, data) => {
