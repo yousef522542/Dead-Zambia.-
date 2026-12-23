@@ -130,3 +130,14 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #skm{min-height:20px;color:#f2c200;margin:6px 0}
 #skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .sc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:1px solid #444;border-radius:10px;background:#0c0c10;color:#fff}.sc.on{border-color:#f2c200}.sc canvas{width:100%;max-width:120px;image-rendering:pixelated}.sc span{color:#f2c200}
+
+/* v8: lobby 2-column layout, channel button, scrolling shop */
+#menu .mc{width:min(760px,100%);display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-content:center;text-align:left;padding:3vh 3vw}
+#menu .mc h1,#menu .mc h3{grid-column:1/-1}
+#menu .mc .b{min-height:clamp(44px,9vh,58px);font-size:clamp(14px,2.2vw,18px);margin:0;padding:12px 16px;text-align:left}
+@media(max-height:480px){#menu .mc h1{font-size:30px}#menu .mc h3{margin:2px 0 6px}}
+#tgb{display:none;position:fixed;z-index:95;top:calc(10px + env(safe-area-inset-top,0px));padding:10px 16px;border:1px solid #f2c200;border-radius:8px;background:#000c;color:#f2c200;font:700 15px Tahoma,Arial,sans-serif;text-decoration:none}
+#tgb.l{left:10px;display:block}#tgb.r{right:10px;display:block}
+#sk{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#sk,#sk *{touch-action:pan-y}
+#sk>div{max-height:none;overflow:visible;margin:0 auto;padding-bottom:40px}
