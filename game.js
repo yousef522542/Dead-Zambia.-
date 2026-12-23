@@ -490,7 +490,7 @@ const SKS=[
 {id:'cyber',n:'CYBER SOLDIER',pr:110000,f:'cyber',bd:0x2c3a4a,sk:0xb8c0cc,ex:[[.46,.1,.46,0,2.12,0,0x20303f],[.06,.06,.3,.2,1.95,-.05,0x00e5ff,1]]},
 {id:'demon',n:'FIRE DEMON',pr:150000,f:'demon',bd:0x6a1410,sk:0xd23a22,ex:[[.07,.22,.07,-.14,2.22,0,0xf2e6c0],[.07,.22,.07,.14,2.22,0,0xf2e6c0]]},
 {id:'king',n:'GOLDEN KING',pr:220000,f:'king',bd:0x8a6a10,sk:0xf2c84a,ex:[[.46,.1,.46,0,2.12,0,0xffd24a,1],[.08,.14,.08,-.17,2.22,0,0xffd24a,1],[.08,.14,.08,0,2.24,0,0xe0143c,1],[.08,.14,.08,.17,2.22,0,0xffd24a,1]]}];
-const PACKS=[{t:30000,m:30000},{t:75000,m:82000},{t:150000,m:170000},{t:220000,m:260000}];
+const PACKS=[{t:15000,m:15000},{t:30000,m:32000},{t:50000,m:56000},{t:75000,m:85000},{t:100000,m:118000},{t:150000,m:180000},{t:200000,m:250000},{t:300000,m:400000}];
 const SK=Object.assign({own:[],cur:'cube1'},LG('dz_sk',{}));SK.cur=SKS.find(s=>s.id==SK.cur&&(s.pr==0||SK.own.includes(s.id)))?SK.cur:'cube1';
 let MEAT=LG('dz_meat',0)|0,TESTM=0;const hx=c=>'#'+('00000'+c.toString(16)).slice(-6);
 function fg(R,H,E,L){R(0,0,32,7,H);R(0,7,4,12,H);R(28,7,4,12,H);R(6,12,7,5,'#fff');R(19,12,7,5,'#fff');R(8,12,4,5,E);R(21,12,4,5,E);R(5,11,8,1,'#2a1a10');R(18,11,8,1,'#2a1a10');R(6,9,7,1,H);R(19,9,7,1,H);R(15,18,2,2,'#d29a78');R(12,23,8,2,L);R(4,19,4,2,'#f09a9a');R(24,19,4,2,'#f09a9a')}
@@ -692,3 +692,11 @@ setInterval(()=>{if(mode=='play'&&!UI&&G&&G.hp>0)save(1)},30000);
 // v15: size the rotated game box from the real window size so the whole lobby/shop fills the phone screen
 function gwFit(){const g=document.getElementById('gw');if(!g)return;if(ROT()){g.style.width=innerHeight+'px';g.style.height=innerWidth+'px'}else{g.style.width='';g.style.height=''}}
 window.addEventListener('resize',gwFit);window.addEventListener('orientationchange',()=>setTimeout(gwFit,250));gwFit();
+
+// v17: finger / mouse-wheel scrolling for the lobby and the shop (same feel as the inventory)
+function fingerScroll(el){if(!el)return;let y=0,on=0;
+el.addEventListener('touchstart',e=>{y=e.touches[0].clientY;on=1},{passive:true});
+el.addEventListener('touchmove',e=>{if(!on)return;const cy=e.touches[0].clientY;el.scrollTop+=y-cy;y=cy;if(e.cancelable)e.preventDefault()},{passive:false});
+el.addEventListener('touchend',()=>on=0,{passive:true});el.addEventListener('touchcancel',()=>on=0,{passive:true});
+el.addEventListener('wheel',e=>{el.scrollTop+=e.deltaY;e.preventDefault()},{passive:false})}
+fingerScroll(document.querySelector('#menu .mc'));fingerScroll($('sk')&&$('sk').firstElementChild);

@@ -10,9 +10,9 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') return res.end('ok');
+  if (url === '/api/pay/mp') { res.writeHead(501, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ msg: 'PAYMENT GATEWAY IS NOT CONNECTED YET' })); }
   if (url === '/api/config') { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ test: process.env.TEST_MODE === '1' })); }
-  if (url === '/api/pay/start') { res.writeHead(501, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ msg: 'PAYMENT GATEWAY IS NOT CONNECTED YET' })); }
-  const file = url === '/vendor/three.min.js' ? THREE : path.join(ROOT, url === '/' ? 'index.html' : url);
+    const file = url === '/vendor/three.min.js' ? THREE : path.join(ROOT, url === '/' ? 'index.html' : url);
   if (file !== THREE && !file.startsWith(ROOT + path.sep)) return res.writeHead(403).end();
   fs.readFile(file, (err, data) => {
     if (err) return res.writeHead(404).end('not found');
@@ -23,6 +23,28 @@ const server = http.createServer((req, res) => {
 
 // Multiplayer relay: the room host runs the game, the server only forwards messages.
 const rooms = new Map();
+// Paid multiplayer: every player needs a paid 10-minute session (5,000 Toman each, 10,000 per 10-minute room).
+const SESSION_MS = 10 * 60 * 1000;
+// Payment gate is OFF by default. Set MP_PAY_REQUIRED=1 on the server to turn it on.
+const payRequired = () => process.env.MP_PAY_REQUIRED === '1';
+const paidOk = ws => !payRequired() || (ws.paidUntil || 0) > Date.now();
+function grantSession(ws) { // called only after the payment gateway confirms a payment
+  ws.paidUntil = Date.now() + SESSION_MS;
+  clearTimeout(ws.exp);
+  ws.exp = setTimeout(() => endSession(ws), SESSION_MS);
+}
+function endSession(ws) {
+  const r = ws.room;
+  if (!r) return;
+  ws.room = null;
+  r.clients.delete(ws.id);
+  send(ws, { t: 'err', msg: 'TIME ENDED - PAY 5,000 TOMAN TO PLAY 10 MORE MINUTES' });
+  if (ws.id === r.host) {
+    rooms.delete(r.code);
+    for (const c of r.clients.values()) { c.room = null; send(c, { t: 'closed' }); }
+    r.clients.clear();
+  } else for (const c of r.clients.values()) send(c, { t: 'players', players: list(r), hid: r.host });
+}
 const MAX_PLAYERS = 6;
 let nextId = 1;
 const send = (ws, m) => ws.readyState === 1 && ws.send(JSON.stringify(m));
@@ -49,6 +71,9 @@ wss.on('connection', ws => {
     ws.miss = 0;
     if (m.t === 'ping') return;
     const room = ws.room;
+    if ((m.t === 'create' || m.t === 'join') && !room && !paidOk(ws)) {
+      return send(ws, { t: 'err', msg: 'PAYMENT REQUIRED: 5,000 TOMAN PER PLAYER FOR 10 MINUTES' });
+    }
     if (m.t === 'create' && !room) {
       const r = { code: newCode(), host: ws.id, df: Number(m.df) || 0, started: false, clients: new Map([[ws.id, ws]]) };
       ws.name = clean(m.name); ws.room = r; rooms.set(r.code, r);
@@ -71,6 +96,7 @@ wss.on('connection', ws => {
     }
   });
   ws.on('close', (code) => {
+    clearTimeout(ws.exp);
     const r = ws.room;
     console.log('close', ws.id, code, r ? (ws.id === r.host ? 'host' : 'guest') + ' of ' + r.code : 'no room');
     if (!r) return;
