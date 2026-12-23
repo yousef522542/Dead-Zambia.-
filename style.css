@@ -179,7 +179,7 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 .sc .b{font-size:10px!important;padding:4px 6px!important;min-height:0!important}
 
 /* v13: lobby is always fully visible and scrollable (no centering/cropping) */
-#menu{position:fixed!important;inset:0!important;z-index:20!important;display:block;overflow-y:auto!important;overflow-x:hidden!important;height:100%!important;min-height:0!important;padding:12px 14px 40px!important;box-sizing:border-box;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#menu{position:fixed!important;inset:0!important;z-index:20!important;overflow-y:auto!important;overflow-x:hidden!important;height:100%!important;min-height:0!important;padding:12px 14px 40px!important;box-sizing:border-box;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #menu .mc{position:relative!important;display:grid!important;grid-template-columns:repeat(3,auto)!important;justify-content:start!important;align-content:start!important;gap:6px!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:8px 6px!important;text-align:left!important;touch-action:pan-y!important}
 #menu .mc h1,#menu .mc h3{grid-column:1/-1!important;margin:0 0 6px!important;text-align:left!important}
 #menu .mc h1{font-size:clamp(26px,4vw,44px)!important}
@@ -188,7 +188,7 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 @media(max-width:700px){#menu .mc{grid-template-columns:repeat(2,auto)!important}}
 
 /* v14: phones rotate the whole game (#gw) into landscape. Lobby and shop fill that box and scroll inside it. */
-#menu{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;left:0!important;top:0!important;overflow-y:auto!important;overflow-x:hidden!important;display:block;padding:10px 12px 40px!important;box-sizing:border-box;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#menu{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;left:0!important;top:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:10px 12px 40px!important;box-sizing:border-box;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #menu .mc{position:relative!important;display:grid!important;grid-template-columns:repeat(3,max-content)!important;justify-content:start!important;align-content:start!important;gap:6px!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:4px!important;text-align:left!important;touch-action:pan-y!important}
 #menu .mc h1,#menu .mc h3{grid-column:1/-1!important;margin:0 0 4px!important}
 #menu .mc>.b{display:inline-flex!important;width:auto!important;min-width:130px!important;min-height:34px!important;margin:0!important;padding:6px 12px!important;font-size:11px!important;justify-content:center!important;align-items:center!important}
@@ -196,3 +196,13 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #sk{position:absolute!important;inset:0!important;height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #sk>div{width:100%!important;max-width:900px!important;margin:0 auto!important;padding:10px 10px 50px!important;box-sizing:border-box}
 #sk>.bk{position:static!important}
+
+/* v16: lobby and shop scroll like the inventory (the content panel itself scrolls) */
+#menu{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;overflow:hidden!important;padding:10px!important;box-sizing:border-box!important}
+#menu .mc{order:1!important;position:relative!important;width:100%!important;max-width:1000px!important;height:100%!important;max-height:100%!important;margin:0!important;padding:8px 8px 40px!important;box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y!important;display:grid!important;grid-template-columns:repeat(5,max-content)!important;justify-content:start!important;align-content:start!important;gap:8px!important;text-align:left!important}
+#menu .mc h1,#menu .mc h3{grid-column:1/-1!important;margin:0 0 4px!important;text-align:left!important}
+#menu .mc>.b{display:inline-flex!important;width:auto!important;min-width:150px!important;min-height:40px!important;margin:0!important;padding:8px 14px!important;font-size:12px!important;justify-content:center!important;align-items:center!important}
+#menu #prof{position:absolute!important;right:12px!important;bottom:12px!important;width:230px!important;max-width:40%!important;margin:0!important;z-index:3}
+#sk{overflow:hidden!important;touch-action:pan-y!important}
+#sk>div{max-height:100%!important;height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y!important;padding:10px 12px 50px!important;box-sizing:border-box!important}
+#sk>div>.bk{position:sticky!important;top:0;z-index:4;display:inline-block;background:#000!important;margin:0 0 10px!important}
