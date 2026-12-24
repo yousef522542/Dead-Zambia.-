@@ -713,9 +713,10 @@ const GSH=[
 ['PICKAXES & TOOLS',[['pick_w',1,1500],['pick_s',1,4000],['pick_i',1,12000],['axe_i',1,9000],['shovel_i',1,7000],['sword_i',1,15000]]],
 ['GUNS',[['rpg',1,120000],['pistol',1,8000],['glock',1,12000],['shotgun',1,25000],['smg',1,30000],['mp5',1,35000],['magnum',1,40000],['dbl',1,30000],['rifle',1,60000],['hunter',1,55000],['ak',1,80000]]],
 ['AMMUNITION & EXPLOSIVES',[['ammo_r',4,30000],['ammo_p',12,500],['ammo_s',6,800],['ammo_a',25,1500],['ammo_h',5,1200],['grenade',1,2000]]]];
-function openGameShop(){SND.ui();cp('pause');gshR();op('gsh')}
-function gshBack(){SND.ui();cp('gsh');op('pause')}
-function gshR(msg){const f=n=>(n|0).toLocaleString('en-US');$('gshb').textContent=f(MEAT);
+let SHOP_FROM_PAUSE=0;
+function openGameShop(){SND.ui();cp('pause');SHOP_FROM_PAUSE=1;shR();gshR();op('sk')}
+function gshBack(){SND.ui();cp('sk');SHOP_FROM_PAUSE=0;op('pause')}
+function gshR(msg){const f=n=>(n|0).toLocaleString('en-US');const w=LG('dz_wallet',{bal:0,dep:0});$('gshw').innerHTML='<p>&#129385; ZOMBIE MEAT: <b id=gshb>'+f(MEAT)+'</b> &nbsp; WALLET: <b>'+f(w.bal)+' TOMAN</b></p><button class=b onclick="walDeposit2()">DEPOSIT / ADD FUNDS</button>';if(mode!='play'){$('gshg').innerHTML='<p style="color:#aaa">ITEMS ARE SOLD DURING A GAME (PAUSE MENU > SHOP).</p>';$('gshm').textContent=msg||'';return}
 $('gshg').innerHTML=GSH.map(([t,items])=>'<h4>'+t+'</h4><div class=gg>'+items.map(([id,q,p])=>'<div class=gi><b>'+IT[id][1]+(q>1?' x'+q:'')+'</b><span>&#129385; '+f(p)+'</span><button class=b onclick="gshBuy(\''+id+'\','+q+','+p+')">BUY</button></div>').join('')+'</div>').join('');
 $('gshm').textContent=msg||''}
 function gshBuy(id,q,p){if(!G||mode!='play'){gshR('OPEN THIS FROM THE PAUSE MENU IN A GAME');return}
@@ -729,3 +730,10 @@ function rpgFire(){const f=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quatern
 for(const z of ZS)if(!z.dead&&!z.pass){const d=M.hypot(z.x-p.x,z.z-p.z);if(d<7)dmgZ(z,M.round(400*(1-d/7)))}
 for(const a of AN){if(a.dead)continue;const d=M.hypot(a.x-p.x,a.z-p.z);if(d<7)hurtA(a,300)}
 fxs('f',p,30,9,.8);fxs('d',p,12,5,1);SND.boom();shk=.6;note('ROCKET IMPACT','l');if(MP.on)rel({t:'bm',x:p.x,y:p.y,z:p.z})}
+
+// v26: shop wallet button (payment gateway not connected yet) + craft/chat fixes
+function walDeposit2(){$('gshm').textContent='CONNECTING TO PAYMENT...';fetch('/api/pay/wallet',{method:'POST'}).then(r=>r.json()).then(j=>$('gshm').textContent=j.msg||'PAYMENT GATEWAY IS NOT CONNECTED YET').catch(()=>$('gshm').textContent='PAYMENT GATEWAY IS NOT CONNECTED YET')}
+function shClose(){SND.ui();cp('sk');if(SHOP_FROM_PAUSE){SHOP_FROM_PAUSE=0;op('pause')}}
+function openShop(){SND.ui();SHOP_FROM_PAUSE=0;shR();gshR();op('sk')}
+function openCraft(){if(mode!='play')return;try{if(UI!='inv')togInv();const e=$('crh');if(e)e.scrollIntoView()}catch(err){note('CRAFT ERROR: '+err.message,'w')}}
+function chShow(on){const b=$('cbtn');if(b)b.style.display=on?'block':'none';if(!on){CHATON=0;const c=$('cb');if(c)c.style.display='none';const l=$('cl');if(l)l.textContent=''}}
