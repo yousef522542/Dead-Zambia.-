@@ -236,3 +236,16 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #menu .mc>.b{display:block!important;flex:none!important;width:390px!important;height:104px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:6px 12px!important;font-size:20px!important;writing-mode:horizontal-tb!important;text-align:center!important;line-height:1.1!important;box-sizing:border-box!important}
 #wal{position:fixed;inset:0;z-index:70;background:#000d;align-items:center;justify-content:center;display:none}
 #wal b{color:#f2c200}
+
+/* v24: lobby = small buttons side by side in rows (visual horizontal), in-game buttons small text */
+#menu .mc{display:flex!important;flex-direction:column!important;flex-wrap:wrap!important;grid-template-rows:none!important;grid-template-columns:none!important;grid-auto-flow:row!important;align-content:flex-start!important;justify-content:flex-start!important;align-items:flex-start!important;gap:8px!important;padding:8px 8px 8px 260px!important;height:100%!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;box-sizing:border-box!important}
+#menu .mc>.b{width:140px!important;height:92px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:4px 6px!important;font-size:13px!important;letter-spacing:.04em!important;line-height:1.1!important;flex:0 0 auto!important}
+#mc .mb:not([style*="left"]){font-size:9px!important;width:50px!important;height:50px!important;letter-spacing:0!important}
+#mc .mb[data-a=shoot]:not([style*="left"]){font-size:11px!important;width:64px!important;height:64px!important}
+#gsh{position:fixed;inset:0;z-index:80;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:#000f;align-items:flex-start;justify-content:center}
+#gsh>div{width:min(900px,100%);box-sizing:border-box;padding:12px 12px 50px}
+#gsh .bk{position:sticky;top:0;z-index:4;background:#000!important;border:2px solid #f2c200!important;color:#f2c200!important;margin-bottom:8px}
+#gsh h4{color:#f2c200;margin:12px 0 6px}
+#gsh .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#gsh .gi{border:1px solid #f2c200;padding:6px;display:flex;flex-direction:column;gap:4px;color:#fff;font-size:12px;background:#0a0a0a}
+#gsh .gi span{color:#f2c200}
