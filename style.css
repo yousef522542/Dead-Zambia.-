@@ -275,3 +275,7 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #cb button{min-width:48px;font-size:20px;border:1px solid #f2c200;border-radius:6px;background:#000;color:#f2c200}
 #cl,.rot #cl{position:fixed!important;left:50%!important;right:auto!important;top:calc(20% + 66px)!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:300!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;max-width:92vw!important;pointer-events:none!important}
 .cm{font:15px/1.4 Tahoma,Arial,sans-serif;color:#fff;background:#000a;padding:3px 10px;border-radius:6px;margin:2px 0;text-shadow:0 1px 2px #000}
+
+/* v36: chat sits lower: button under the minimap, messages below the top area so they stay off the map */
+#cbtn,.rot #cbtn{top:calc(470px + env(safe-area-inset-top,0px))!important;right:12px!important}
+#cl,.rot #cl{top:36%!important;max-width:58vw!important}
