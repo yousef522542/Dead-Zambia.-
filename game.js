@@ -750,3 +750,15 @@ tapBtn('cbtn',()=>CHATON?chClose():chOpen());
 tapBtn('cs',()=>chSend());
 // admin panel buttons (ENTER / BACK) are plain buttons inside #adm; bind by their text
 document.querySelectorAll('#adm button').forEach(b=>{const t=b.textContent.trim();const n=b.cloneNode(true);n.removeAttribute('onclick');b.parentNode.replaceChild(n,b);n.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(t=='ENTER')admLogin();else if(t=='BACK')cp('adm')})});
+
+// v30: chat open with clear messages when it cannot open, and a focus fallback so the keyboard shows
+function chOpen(){
+ if(!MP.on){note('CHAT WORKS IN MULTIPLAYER ONLY','w');return}
+ if(mode!='play'){note('CLOSE THE MENU FIRST','w');return}
+ CHATON=0;
+ for(const k in keys)keys[k]=0;mv.x=mv.y=0;fire=0;spB=0;
+ try{exitLock()}catch(e){}
+ CHATON=1;const cb=$('cb'),ci=$('ci');cb.style.display='flex';ci.value='';
+ ci.focus();ci.click&&ci.click();
+ setTimeout(()=>{if(document.activeElement!==ci)ci.focus()},50);
+}
