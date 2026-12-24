@@ -762,3 +762,26 @@ function chOpen(){
  ci.focus();ci.click&&ci.click();
  setTimeout(()=>{if(document.activeElement!==ci)ci.focus()},50);
 }
+
+// v31: show script errors on screen (red box, top) so they can be read and fixed
+(function(){const box=document.createElement('div');box.id='errbox';box.style.cssText='position:fixed;left:0;right:0;top:0;z-index:999;background:#700;color:#fff;font:12px monospace;padding:4px;max-height:30vh;overflow:auto;display:none;direction:ltr';document.body.appendChild(box);
+const show=m=>{box.style.display='block';box.textContent+=String(m)+'\n'};
+window.addEventListener('error',e=>show('ERR: '+(e.message||e.error)+' @'+(e.lineno||'')));
+window.addEventListener('unhandledrejection',e=>show('PROMISE: '+(e.reason&&e.reason.message||e.reason)));
+window.addEventListener('dblclick',()=>{box.style.display='none';box.textContent=''});})();
+
+// v32: eerie-but-gentle background music, made in the browser (no audio file needed). Press M to mute/unmute.
+(function(){try{
+ let ac=null,master=null,on=1,started=0,stingT=null;
+ const mk=()=>{if(ac)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+  const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=700;f.Q.value=3;f.connect(master);
+  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.05;lg.gain.value=250;lfo.connect(lg);lg.connect(f.frequency);lfo.start();
+  [[55,'sine'],[55.4,'sine'],[82.4,'triangle'],[110.6,'sine']].forEach(([hz,ty])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=hz;g.gain.value=.05;o.connect(g);g.connect(f);o.start()});
+  const sting=()=>{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(880+Math.random()*400,t);o.frequency.exponentialRampToValueAtTime(220,t+2.5);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(g);g.connect(master);o.start(t);o.stop(t+3.1)};
+  const loop=()=>{sting();stingT=setTimeout(loop,18000+Math.random()*22000)};stingT=setTimeout(loop,8000);
+ };
+ const start=()=>{if(started)return;started=1;mk();if(ac&&ac.state=='suspended')ac.resume();if(master)master.gain.linearRampToValueAtTime(on?.16:0,ac.currentTime+3)};
+ const toggle=()=>{on=!on;if(master&&ac)master.gain.linearRampToValueAtTime(on?.16:0,ac.currentTime+.5)};
+ window.addEventListener('pointerdown',start,{once:false});
+ window.addEventListener('keydown',e=>{if(e.code=='KeyM')toggle()});
+}catch(e){}})();

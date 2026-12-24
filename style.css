@@ -262,3 +262,10 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #adm{position:fixed!important;inset:0!important;z-index:95!important;background:#000e!important;align-items:center!important;justify-content:center!important;touch-action:manipulation}
 #adm button{pointer-events:auto!important;touch-action:manipulation}
 #adm input{pointer-events:auto!important}
+
+/* v32: subtle motion. Lobby: a slow fog drifts over the background. In game: the vignette breathes. Neither blocks taps. */
+@keyframes dzfog{0%{transform:translateX(-4%)}50%{transform:translateX(4%)}100%{transform:translateX(-4%)}}
+@keyframes dzbreathe{0%,100%{opacity:.85}50%{opacity:1}}
+#menu::before{content:"";position:absolute;inset:-5%;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 30% 40%,rgba(180,190,200,.10),transparent 60%),radial-gradient(ellipse at 70% 70%,rgba(120,160,140,.08),transparent 55%);animation:dzfog 18s ease-in-out infinite}
+#menu>*{position:relative;z-index:1}
+#vg{animation:dzbreathe 6s ease-in-out infinite}
