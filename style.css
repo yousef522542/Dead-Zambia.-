@@ -279,3 +279,6 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 /* v36: chat sits lower: button under the minimap, messages below the top area so they stay off the map */
 #cbtn,.rot #cbtn{top:calc(470px + env(safe-area-inset-top,0px))!important;right:12px!important}
 #cl,.rot #cl{top:36%!important;max-width:58vw!important}
+
+/* v38: chat box sits right below the minimap (top right) */
+#cb,.rot #cb{top:515px!important;left:auto!important;right:12px!important;bottom:auto!important;transform:none!important;width:min(440px,60vw)!important}

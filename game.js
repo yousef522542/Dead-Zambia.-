@@ -794,3 +794,24 @@ const RGB_COLS=[0xff2a2a,0xff8a2a,0xffe02a,0x7dff2a,0x2aff8a,0x2affff,0x2a8aff,0
 // v37: the saved button layout is applied every time a game starts or continues; RESET goes back to the first layout.
 (function(){try{if(typeof startNew==='function'){const _sn=startNew;startNew=function(d){_sn(d);try{loadLay()}catch(e){}}}
  if(typeof begin==='function'){const _bg=begin;begin=function(){const r=_bg.apply(this,arguments);try{loadLay()}catch(e){}return r}}}catch(e){}})();
+
+// v38: inventory shows every item you own (grouped), and never fails silently
+function rInv(){
+ let h='';
+ try{
+  const cats=[...new Set([...CATS,...Object.keys(IT).map(i=>IT[i][0])])];
+  for(const c of cats){
+   const ids=Object.keys(IT).filter(i=>IT[i][0]==c&&(G.inv[i]||0)>0);
+   if(!ids.length)continue;
+   h+='<h4>'+String(c).toUpperCase()+'</h4>';
+   for(const i of ids)h+='<div class=ir><span>'+IT[i][2]+' '+IT[i][1]+' x'+G.inv[i]+(G.cur==WI.indexOf(i)&&WI.includes(i)?' [EQUIPPED]':'')+'</span><b onclick="useI(\''+i+'\')">'+(WI.includes(i)||c=='Armor'?'EQUIP':'USE')+'</b><b onclick="dropI(\''+i+'\')">DROP</b><b onclick="insp(\''+i+'\')">INFO</b></div>';
+  }
+  if(!h)h='<p>YOUR BAG IS EMPTY.</p>';
+ }catch(e){h='<p>INVENTORY ERROR: '+e.message+'</p>'}
+ let extra='';
+ try{const A=G.arm;extra='<h4>EQUIPPED ARMOR</h4><p>'+(A?AR[A.t].n+' - durability '+M.ceil(A.dur)+' / '+AR[A.t].dur:'NONE')+'</p>'}catch(e){extra=''}
+ let cr='';try{cr=craftH()}catch(e){cr='<p>CRAFTING ERROR: '+e.message+'</p>'}
+ $('il').innerHTML=h+extra+cr;
+}
+// v38: RESET returns every control to its first-day position, size and style
+function edReset(){askC('RESET ALL CONTROLS TO THE ORIGINAL LAYOUT?',()=>{for(const b of EDS()){b.removeAttribute('style');b.style.cssText='';delete b.dataset.scale;b.classList.remove('selected')}setSelectedControl(null);try{localStorage.removeItem(LAYK)}catch(e){}dirty=0;clampB();note('ORIGINAL LAYOUT RESTORED','x')})}
