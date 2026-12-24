@@ -249,3 +249,16 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #gsh .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 #gsh .gi{border:1px solid #f2c200;padding:6px;display:flex;flex-direction:column;gap:4px;color:#fff;font-size:12px;background:#0a0a0a}
 #gsh .gi span{color:#f2c200}
+
+/* v27: chat layout. Desktop: top centre. Rotated phone (body.rot): the game is turned, so 'top' is the left edge. */
+#cb{top:70px!important;left:50%!important;bottom:auto!important;transform:translateX(-50%)!important;width:min(520px,90vw)!important}
+#cl{position:fixed!important;left:50%!important;top:118px!important;transform:translateX(-50%)!important;bottom:auto!important;max-width:90vw;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:6}
+.rot #cb{top:50%!important;left:120px!important;transform:translateY(-50%)!important;width:min(460px,80vh)!important}
+.rot #cl{top:50%!important;left:40px!important;transform:translateY(-50%)!important;flex-direction:row;flex-wrap:wrap;align-items:center;max-width:70vh;justify-content:flex-start}
+.cm{font:15px/1.4 Tahoma,Arial,sans-serif;color:#fff;background:#000a;padding:3px 10px;border-radius:6px;text-shadow:0 1px 2px #000}
+.rot .cm{margin:2px 4px}
+
+/* v28: admin login sits above the lobby so its buttons receive taps */
+#adm{position:fixed!important;inset:0!important;z-index:95!important;background:#000e!important;align-items:center!important;justify-content:center!important;touch-action:manipulation}
+#adm button{pointer-events:auto!important;touch-action:manipulation}
+#adm input{pointer-events:auto!important}

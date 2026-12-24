@@ -690,7 +690,7 @@ applyFps();loadLay();dragInit();mpScrollInit();$('bm').addEventListener('click',
 setInterval(()=>{if(mode=='play'&&!UI&&G&&G.hp>0)save(1)},30000);
 
 // v15: size the rotated game box from the real window size so the whole lobby/shop fills the phone screen
-function gwFit(){const g=document.getElementById('gw');if(!g)return;if(ROT()){g.style.width=innerHeight+'px';g.style.height=innerWidth+'px'}else{g.style.width='';g.style.height=''}}
+function gwFit(){const g=document.getElementById('gw');if(!g)return;document.body.classList.toggle('rot',!!ROT());if(ROT()){g.style.width=innerHeight+'px';g.style.height=innerWidth+'px'}else{g.style.width='';g.style.height=''}}
 window.addEventListener('resize',gwFit);window.addEventListener('orientationchange',()=>setTimeout(gwFit,250));gwFit();
 
 // v17/v22: finger / mouse-wheel scrolling. axis 'x' = the lobby (its list runs top-to-bottom on the rotated phone).
@@ -737,3 +737,9 @@ function shClose(){SND.ui();cp('sk');if(SHOP_FROM_PAUSE){SHOP_FROM_PAUSE=0;op('p
 function openShop(){SND.ui();SHOP_FROM_PAUSE=0;shR();gshR();op('sk')}
 function openCraft(){if(mode!='play')return;try{if(UI!='inv')togInv();const e=$('crh');if(e)e.scrollIntoView()}catch(err){note('CRAFT ERROR: '+err.message,'w')}}
 function chShow(on){const b=$('cbtn');if(b)b.style.display=on?'block':'none';if(!on){CHATON=0;const c=$('cb');if(c)c.style.display='none';const l=$('cl');if(l)l.textContent=''}}
+
+// v27: chat is typed at the top-centre of the screen and every player sees it there
+function chAdd(name,txt,ci){const l=$('cl');if(!l)return;const r=document.createElement('div');r.className='cm';const b=document.createElement('b');b.textContent=name+': ';b.style.color=CHCOL[ci%6]||'#fff';const t=document.createElement('span');t.dir='auto';t.textContent=txt;r.appendChild(b);r.appendChild(t);l.appendChild(r);while(l.children.length>5)l.removeChild(l.firstChild);setTimeout(()=>r.remove(),9000)}
+
+// v28: the password box also accepts the keyboard Enter key
+$('admp').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();admLogin()}});
