@@ -743,3 +743,10 @@ function chAdd(name,txt,ci){const l=$('cl');if(!l)return;const r=document.create
 
 // v28: the password box also accepts the keyboard Enter key
 $('admp').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();admLogin()}});
+
+// v29: taps on chat and admin buttons. Some touch handlers stop the normal click, so these use pointerdown.
+function tapBtn(id,fn){const el=$(id);if(!el)return;const n=el.cloneNode(true);n.removeAttribute('onclick');el.parentNode.replaceChild(n,el);n.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn()})}
+tapBtn('cbtn',()=>CHATON?chClose():chOpen());
+tapBtn('cs',()=>chSend());
+// admin panel buttons (ENTER / BACK) are plain buttons inside #adm; bind by their text
+document.querySelectorAll('#adm button').forEach(b=>{const t=b.textContent.trim();const n=b.cloneNode(true);n.removeAttribute('onclick');b.parentNode.replaceChild(n,b);n.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(t=='ENTER')admLogin();else if(t=='BACK')cp('adm')})});
