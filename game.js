@@ -745,11 +745,11 @@ function chAdd(name,txt,ci){const l=$('cl');if(!l)return;const r=document.create
 $('admp').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();admLogin()}});
 
 // v29: taps on chat and admin buttons. Some touch handlers stop the normal click, so these use pointerdown.
-function tapBtn(id,fn){const el=$(id);if(!el)return;const n=el.cloneNode(true);n.removeAttribute('onclick');el.parentNode.replaceChild(n,el);n.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn()})}
+function tapBtn(id,fn){const el=$(id);if(!el)return;const n=el.cloneNode(true);n.removeAttribute('onclick');el.parentNode.replaceChild(n,el);let last=0;const h=e=>{const t=Date.now();if(t-last<350)return;last=t;if(e.cancelable)e.preventDefault();e.stopPropagation();fn()};['pointerdown','touchstart','click'].forEach(ev=>n.addEventListener(ev,h,{passive:false}))}
 tapBtn('cbtn',()=>CHATON?chClose():chOpen());
 tapBtn('cs',()=>chSend());
 // admin panel buttons (ENTER / BACK) are plain buttons inside #adm; bind by their text
-document.querySelectorAll('#adm button').forEach(b=>{const t=b.textContent.trim();const n=b.cloneNode(true);n.removeAttribute('onclick');b.parentNode.replaceChild(n,b);n.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(t=='ENTER')admLogin();else if(t=='BACK')cp('adm')})});
+document.querySelectorAll('#adm button').forEach(b=>{const t=b.textContent.trim();const n=b.cloneNode(true);n.removeAttribute('onclick');b.parentNode.replaceChild(n,b);let last=0;const h=e=>{const k=Date.now();if(k-last<350)return;last=k;if(e.cancelable)e.preventDefault();e.stopPropagation();if(t=='ENTER')admLogin();else if(t=='BACK')cp('adm')};['pointerdown','touchstart','click'].forEach(ev=>n.addEventListener(ev,h,{passive:false}))});
 
 // v30: chat open with clear messages when it cannot open, and a focus fallback so the keyboard shows
 function chOpen(){
@@ -763,25 +763,25 @@ function chOpen(){
  setTimeout(()=>{if(document.activeElement!==ci)ci.focus()},50);
 }
 
-// v31: show script errors on screen (red box, top) so they can be read and fixed
-(function(){const box=document.createElement('div');box.id='errbox';box.style.cssText='position:fixed;left:0;right:0;top:0;z-index:999;background:#700;color:#fff;font:12px monospace;padding:4px;max-height:30vh;overflow:auto;display:none;direction:ltr';document.body.appendChild(box);
-const show=m=>{box.style.display='block';box.textContent+=String(m)+'\n'};
-window.addEventListener('error',e=>show('ERR: '+(e.message||e.error)+' @'+(e.lineno||'')));
-window.addEventListener('unhandledrejection',e=>show('PROMISE: '+(e.reason&&e.reason.message||e.reason)));
-window.addEventListener('dblclick',()=>{box.style.display='none';box.textContent=''});})();
-
 // v32: eerie-but-gentle background music, made in the browser (no audio file needed). Press M to mute/unmute.
 (function(){try{
  let ac=null,master=null,on=1,started=0,stingT=null;
- const mk=()=>{if(ac)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+ const mk=()=>{if(ac)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();window.__dzAC=ac;master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
   const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=700;f.Q.value=3;f.connect(master);
   const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.05;lg.gain.value=250;lfo.connect(lg);lg.connect(f.frequency);lfo.start();
   [[55,'sine'],[55.4,'sine'],[82.4,'triangle'],[110.6,'sine']].forEach(([hz,ty])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=hz;g.gain.value=.05;o.connect(g);g.connect(f);o.start()});
   const sting=()=>{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(880+Math.random()*400,t);o.frequency.exponentialRampToValueAtTime(220,t+2.5);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(g);g.connect(master);o.start(t);o.stop(t+3.1)};
   const loop=()=>{sting();stingT=setTimeout(loop,18000+Math.random()*22000)};stingT=setTimeout(loop,8000);
  };
- const start=()=>{if(started)return;started=1;mk();if(ac&&ac.state=='suspended')ac.resume();if(master)master.gain.linearRampToValueAtTime(on?.16:0,ac.currentTime+3)};
- const toggle=()=>{on=!on;if(master&&ac)master.gain.linearRampToValueAtTime(on?.16:0,ac.currentTime+.5)};
- window.addEventListener('pointerdown',start,{once:false});
+ const start=()=>{if(started)return;started=1;mk();if(ac&&ac.state=='suspended')ac.resume();if(master)master.gain.linearRampToValueAtTime(on?.22:0,ac.currentTime+3)};
+ const toggle=()=>{on=!on;if(master&&ac)master.gain.linearRampToValueAtTime(on?.22:0,ac.currentTime+.5)};
+ ['pointerdown','touchstart','click','keydown'].forEach(ev=>window.addEventListener(ev,start,{passive:true}));
  window.addEventListener('keydown',e=>{if(e.code=='KeyM')toggle()});
 }catch(e){}})();
+
+// v34: move the chat box, its messages and the chat button out of the rotated game layer to the page body,
+// so nothing above them (HUD layers) can cover them. They are then placed by CSS below.
+['cl','cb','cbtn'].forEach(id=>{const e=document.getElementById(id);if(e)document.body.appendChild(e)});
+
+// v35: keep the music running when the phone returns from the background
+document.addEventListener('visibilitychange',()=>{try{if(!document.hidden&&window.__dzAC&&window.__dzAC.state=='suspended')window.__dzAC.resume()}catch(e){}});
