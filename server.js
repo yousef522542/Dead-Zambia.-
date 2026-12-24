@@ -1,5 +1,10 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws');
+const crypto = require('crypto');
+// Admin password comes ONLY from the ADMIN_PASSWORD environment variable (never stored in the project files).
+const ADMIN_PW = process.env.ADMIN_PASSWORD || '';
+const pwHash = s => crypto.createHash('sha256').update(String(s)).digest();
+const pwOk = s => !!ADMIN_PW && typeof s === 'string' && crypto.timingSafeEqual(pwHash(s), pwHash(ADMIN_PW));
 
 const PORT = process.env.PORT || 8080;
 const ROOT = path.join(__dirname, 'public');
@@ -10,6 +15,16 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') return res.end('ok');
+  if (url === '/api/admin/login' && req.method === 'POST') {
+    let body = '';
+    req.on('data', c => { body += c; if (body.length > 1024) req.destroy(); });
+    req.on('end', () => {
+      let p = ''; try { p = JSON.parse(body).p; } catch {}
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify({ ok: pwOk(p) }));
+    });
+    return;
+  }
   if (url === '/api/pay/mp') { res.writeHead(501, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ msg: 'PAYMENT GATEWAY IS NOT CONNECTED YET' })); }
   if (url === '/api/config') { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ test: process.env.TEST_MODE === '1' })); }
     const file = url === '/vendor/three.min.js' ? THREE : path.join(ROOT, url === '/' ? 'index.html' : url);

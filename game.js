@@ -318,7 +318,7 @@ const CR=['TOOLS - WOOD',['axe_w',1,{wood:5}],['pick_w',1,{wood:8}],['shovel_w',
 'CLOTHING & ARMOR',['cloth_leather',1,{leather:5,fiber:3}],['cloth_wood',1,{wood:20,fiber:4}],['cloth_iron',1,{ingot:12,leather:4}],['vest1',1,{wood:2,material:8}],['repair',1,{ingot:2,material:4}],
 'FIREARMS',['pistol',1,{wood:4,ingot:3,material:2}],['glock',1,{wood:4,ingot:5,material:4}],['shotgun',1,{wood:8,ingot:7,material:5}],['smg',1,{wood:4,ingot:8,material:8}],['mp5',1,{wood:6,ingot:9,material:8}],['magnum',1,{wood:6,ingot:10,material:8}],['dbl',1,{wood:10,ingot:11,material:6}],['rifle',1,{wood:8,ingot:14,material:12}],['hunter',1,{wood:14,ingot:15,material:12}],['ak',1,{wood:12,ingot:17,material:14}],
 'AMMO & EXPLOSIVES',['ammo_p',12,{ingot:1,material:1}],['ammo_s',6,{ingot:2,material:2}],['ammo_a',25,{ingot:3,material:3}],['ammo_h',5,{ingot:3,material:3}],['grenade',1,{ingot:2,material:4}]];
-const CI={wood:'🪵',ore:'⛏️',material:'🔩',stone:'🪨',coal:'⚫',ingot:'🧱',fiber:'🌿',leather:'🟫'},can=c=>Object.keys(c).every(k=>(G.inv[k]||0)>=c[k]),single=id=>WI.includes(id)||IT[id][0]=='Tools';
+const CI={wood:'🪵',ore:'⛏️',material:'🔩',stone:'🪨',coal:'⚫',ingot:'🧱',fiber:'🌿',leather:'🟫'},can=c=>ADMIN_ON||Object.keys(c).every(k=>(G.inv[k]||0)>=c[k]),single=id=>WI.includes(id)||IT[id][0]=='Tools';
 const seen=k=>k=='wood'||(G.sn&&G.sn[k])||(G.inv[k]||0)>0,unl=c=>Object.keys(c).every(seen);
 function craftH(){return '<h4 id=crh>CRAFTING</h4><p style="color:#aaa;font-size:12px">PUNCH TREES WITH YOUR HANDS (E / USE) FOR WOOD. A PICKAXE MINES STONE, A STONE PICKAXE MINES IRON. A SHOVEL DIGS COAL, A SCYTHE CUTS GRASS FOR FIBER. LEATHER COMES FROM COWS AND PIGS.</p>'+CR.map((r,i)=>{if(typeof r=='string')return '<h4 style="color:#f2c200">'+r+'</h4>';const[id,q,c]=r,own=single(id)&&G.inv[id],ok=can(c)&&!own;if(!unl(c)&&!own)return '<div class=ir style="opacity:.35"><span>🔒 '+IT[id][1]+'</span><b>FIND: '+Object.keys(c).filter(k=>!seen(k)).map(k=>CI[k]+' '+IT[k][1]).join(', ')+'</b></div>';return '<div class=ir style="opacity:'+(ok?1:.45)+'"><span>'+IT[id][2]+' '+IT[id][1]+(q>1?' x'+q:'')+(own?' [OWNED]':'')+'</span><b>'+Object.keys(c).map(k=>CI[k]+c[k]).join(' ')+'</b><b onclick="craftI('+i+')">CRAFT</b></div>'}).join('')}
 function craftI(i){const[id,q,c]=CR[i];if(single(id)&&G.inv[id]){note('YOU ALREADY HAVE THIS','w');return}if(!can(c)){note('NOT ENOUGH MATERIALS','w');return}for(const k in c)G.inv[k]-=c[k];add(id,q);SND.loot();rInv()}
@@ -700,3 +700,13 @@ el.addEventListener('touchmove',e=>{if(!on)return;const cy=e.touches[0].clientY;
 el.addEventListener('touchend',()=>on=0,{passive:true});el.addEventListener('touchcancel',()=>on=0,{passive:true});
 el.addEventListener('wheel',e=>{el.scrollTop+=e.deltaY;e.preventDefault()},{passive:false})}
 fingerScroll(document.querySelector('#menu .mc'));fingerScroll($('sk')&&$('sk').firstElementChild);
+
+// v19: admin lobby (password is checked on the server; this only changes what the local game gives)
+let ADMIN_ON=LG('dz_adm',0)|0;
+function admOpen(){SND.ui();$('admp').value='';$('admm').textContent='';op('adm');setTimeout(()=>$('admp').focus(),60)}
+async function admLogin(){const p=$('admp').value;$('admp').value='';$('admm').textContent='CHECKING...';
+try{const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:p})});const j=await r.json();
+if(j.ok){ADMIN_ON=1;LS('dz_adm',1);applyAdm();cp('adm');SND.ui();note('ADMIN LOBBY UNLOCKED','l')}else $('admm').textContent='WRONG PASSWORD'}
+catch(e){$('admm').textContent='SERVER NOT REACHABLE'}}
+function applyAdm(){if(!ADMIN_ON)return;MEAT=999999999;SK.own=SKS.map(s=>s.id);meatUpd();const t=document.querySelector('#menu .mc h3');if(t)t.textContent='ADMIN LOBBY - UNLIMITED';if(typeof shR==='function')shR()}
+applyAdm();
