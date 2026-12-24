@@ -229,3 +229,10 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #cbtn{z-index:60!important;pointer-events:auto!important;touch-action:manipulation}
 #cb{top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;z-index:61!important;width:min(520px,90vw)!important;padding:10px;background:#000d;border:1px solid #f2c200;border-radius:10px}
 #cb input{font-size:16px}
+
+/* v23: lobby layout as in the reference arrows: 2 columns, filled row by row */
+#menu .mc{display:grid!important;grid-template-rows:repeat(2,auto)!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:max-content!important;justify-content:start!important;align-content:start!important;gap:8px!important;padding:8px 8px 8px 260px!important;height:100%!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow-x:auto!important;overflow-y:hidden!important;writing-mode:horizontal-tb!important}
+#menu .mc h1,#menu .mc h3{position:absolute!important;left:0!important;top:0!important;width:240px!important;margin:0!important;grid-column:auto!important;grid-row:auto!important;text-align:left!important;white-space:normal}
+#menu .mc>.b{display:block!important;flex:none!important;width:390px!important;height:104px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:6px 12px!important;font-size:20px!important;writing-mode:horizontal-tb!important;text-align:center!important;line-height:1.1!important;box-sizing:border-box!important}
+#wal{position:fixed;inset:0;z-index:70;background:#000d;align-items:center;justify-content:center;display:none}
+#wal b{color:#f2c200}

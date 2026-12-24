@@ -26,6 +26,7 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  if (url === '/api/pay/wallet') { res.writeHead(501, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ msg: 'PAYMENT GATEWAY IS NOT CONNECTED YET' })); }
   if (url === '/api/pay/mp') { res.writeHead(501, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ msg: 'PAYMENT GATEWAY IS NOT CONNECTED YET' })); }
   if (url === '/api/config') { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ test: process.env.TEST_MODE === '1' })); }
     const file = url === '/vendor/three.min.js' ? THREE : path.join(ROOT, url === '/' ? 'index.html' : url);

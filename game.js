@@ -700,3 +700,7 @@ el.addEventListener('touchmove',e=>{if(!on)return;const cy=e.touches[0].clientY;
 el.addEventListener('touchend',()=>on=0,{passive:true});el.addEventListener('touchcancel',()=>on=0,{passive:true});
 el.addEventListener('wheel',e=>{el[pos()]+=(axis=='x'?(e.deltaY||e.deltaX):e.deltaY);e.preventDefault()},{passive:false})}
 fingerScroll(document.querySelector('#menu .mc'),'x');fingerScroll($('sk')&&$('sk').firstElementChild);
+
+// v23: wallet (balance and deposits are saved on this device only; payment gateway not connected yet)
+function openWallet(){SND.ui();const w=LG('dz_wallet',{bal:0,dep:0});$('walb').textContent=(w.bal|0).toLocaleString('en-US')+' TOMAN';$('wald').textContent=(w.dep|0).toLocaleString('en-US')+' TOMAN';$('walm').textContent='';op('wal')}
+function walDeposit(){$('walm').textContent='CONNECTING TO PAYMENT...';fetch('/api/pay/wallet',{method:'POST'}).then(r=>r.json()).then(j=>$('walm').textContent=j.msg||'PAYMENT GATEWAY IS NOT CONNECTED YET').catch(()=>$('walm').textContent='PAYMENT GATEWAY IS NOT CONNECTED YET')}
