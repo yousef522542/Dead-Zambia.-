@@ -15,6 +15,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') return res.end('ok');
+  if (url === '/api/admin/status') { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ configured: !!ADMIN_PW })); }
   if (url === '/api/admin/login' && req.method === 'POST') {
     let body = '';
     req.on('data', c => { body += c; if (body.length > 1024) req.destroy(); });

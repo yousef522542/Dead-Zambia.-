@@ -693,20 +693,10 @@ setInterval(()=>{if(mode=='play'&&!UI&&G&&G.hp>0)save(1)},30000);
 function gwFit(){const g=document.getElementById('gw');if(!g)return;if(ROT()){g.style.width=innerHeight+'px';g.style.height=innerWidth+'px'}else{g.style.width='';g.style.height=''}}
 window.addEventListener('resize',gwFit);window.addEventListener('orientationchange',()=>setTimeout(gwFit,250));gwFit();
 
-// v17: finger / mouse-wheel scrolling for the lobby and the shop (same feel as the inventory)
-function fingerScroll(el){if(!el)return;let y=0,on=0;
+// v17/v22: finger / mouse-wheel scrolling. axis 'x' = the lobby (its list runs top-to-bottom on the rotated phone).
+function fingerScroll(el,axis){if(!el)return;let y=0,on=0;const pos=()=>axis=='x'?'scrollLeft':'scrollTop';
 el.addEventListener('touchstart',e=>{y=e.touches[0].clientY;on=1},{passive:true});
-el.addEventListener('touchmove',e=>{if(!on)return;const cy=e.touches[0].clientY;el.scrollTop+=y-cy;y=cy;if(e.cancelable)e.preventDefault()},{passive:false});
+el.addEventListener('touchmove',e=>{if(!on)return;const cy=e.touches[0].clientY;el[pos()]+=y-cy;y=cy;if(e.cancelable)e.preventDefault()},{passive:false});
 el.addEventListener('touchend',()=>on=0,{passive:true});el.addEventListener('touchcancel',()=>on=0,{passive:true});
-el.addEventListener('wheel',e=>{el.scrollTop+=e.deltaY;e.preventDefault()},{passive:false})}
-fingerScroll(document.querySelector('#menu .mc'));fingerScroll($('sk')&&$('sk').firstElementChild);
-
-// v19: admin lobby (password is checked on the server; this only changes what the local game gives)
-let ADMIN_ON=LG('dz_adm',0)|0;
-function admOpen(){SND.ui();$('admp').value='';$('admm').textContent='';op('adm');setTimeout(()=>$('admp').focus(),60)}
-async function admLogin(){const p=$('admp').value;$('admp').value='';$('admm').textContent='CHECKING...';
-try{const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:p})});const j=await r.json();
-if(j.ok){ADMIN_ON=1;LS('dz_adm',1);applyAdm();cp('adm');SND.ui();note('ADMIN LOBBY UNLOCKED','l')}else $('admm').textContent='WRONG PASSWORD'}
-catch(e){$('admm').textContent='SERVER NOT REACHABLE'}}
-function applyAdm(){if(!ADMIN_ON)return;MEAT=999999999;SK.own=SKS.map(s=>s.id);meatUpd();const t=document.querySelector('#menu .mc h3');if(t)t.textContent='ADMIN LOBBY - UNLIMITED';if(typeof shR==='function')shR()}
-applyAdm();
+el.addEventListener('wheel',e=>{el[pos()]+=(axis=='x'?(e.deltaY||e.deltaX):e.deltaY);e.preventDefault()},{passive:false})}
+fingerScroll(document.querySelector('#menu .mc'),'x');fingerScroll($('sk')&&$('sk').firstElementChild);

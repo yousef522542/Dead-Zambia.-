@@ -206,3 +206,26 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #sk{overflow:hidden!important;touch-action:pan-y!important}
 #sk>div{max-height:100%!important;height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y!important;padding:10px 12px 50px!important;box-sizing:border-box!important}
 #sk>div>.bk{position:sticky!important;top:0;z-index:4;display:inline-block;background:#000!important;margin:0 0 10px!important}
+
+/* v21: round icon buttons in a 4x3 block at bottom-right, matching the reference layout */
+#mc .mb:not([style*="left"]){width:52px!important;height:52px!important;font-size:22px!important;line-height:1;border-width:2px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;background:rgba(0,0,0,.55)!important}
+#mc .mb[data-a=shoot]:not([style*="left"]){right:10px!important;bottom:10px!important;width:64px!important;height:64px!important;font-size:28px!important}
+#mc .mb[data-a=jump]:not([style*="left"]){right:82px!important;bottom:10px!important}
+#mc .mb[data-a=reload]:not([style*="left"]){right:154px!important;bottom:10px!important}
+#mc .mb[data-a=gren]:not([style*="left"]){right:226px!important;bottom:10px!important}
+#mc .mb[data-a=use]:not([style*="left"]){right:10px!important;bottom:82px!important}
+#mc .mb[data-a=light]:not([style*="left"]){right:82px!important;bottom:82px!important}
+#mc .mb[data-a=aim]:not([style*="left"]){right:154px!important;bottom:82px!important}
+#mc .mb[data-a=crouch]:not([style*="left"]){right:226px!important;bottom:82px!important}
+#mc .mb[data-a=sprint]:not([style*="left"]){right:10px!important;bottom:154px!important}
+#mc .mb[data-a=dash]:not([style*="left"]){right:82px!important;bottom:154px!important}
+#mc .mb[data-a=craft]:not([style*="left"]){right:154px!important;bottom:154px!important}
+#mc .mb[data-a=view]:not([style*="left"]){right:226px!important;bottom:154px!important}
+
+/* v22: lobby buttons in ONE vertical column (top to bottom), chat box in the middle, chat button clickable */
+#menu .mc{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:6px 8px!important;height:100%!important;width:100%!important;max-width:100%!important;scroll-snap-type:none}
+#menu .mc h1,#menu .mc h3{flex:0 0 auto!important;white-space:nowrap}
+#menu .mc>.b{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;padding:10px 8px!important;font-size:12px!important;writing-mode:vertical-rl;text-orientation:mixed;min-width:44px!important;max-height:none!important}
+#cbtn{z-index:60!important;pointer-events:auto!important;touch-action:manipulation}
+#cb{top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;z-index:61!important;width:min(520px,90vw)!important;padding:10px;background:#000d;border:1px solid #f2c200;border-radius:10px}
+#cb input{font-size:16px}
