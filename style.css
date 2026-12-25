@@ -290,3 +290,7 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 /* v40: chat button takes the SPRINT place (bottom right, same spot); the typing box sits above it */
 #cbtn,.rot #cbtn{top:auto!important;bottom:154px!important;right:10px!important;left:auto!important;transform:none!important;width:50px!important;height:50px!important;font-size:20px!important;border:2px solid #f2c200!important;background:rgba(0,0,0,.55)!important;border-radius:50%!important}
 #cb,.rot #cb{top:auto!important;bottom:218px!important;right:10px!important;left:auto!important;transform:none!important;width:min(380px,62vw)!important}
+
+/* v41: in-game controls show icons instead of text. Same size and position as before. */
+#mc .mb svg,#hud button svg,#mc button svg{width:58%;height:58%;display:block;margin:auto}
+#mc .mb[data-a=shoot] svg{width:60%;height:60%}
