@@ -306,3 +306,22 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #mc .mb .stk,#mc button .stk,#hud button .stk,#cbtn .stk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86%;height:86%;object-fit:contain;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
 #mc .mb:not([data-a=shoot]) .stk{width:92%;height:92%}
 #cbtn img.stk{width:90%;height:90%}
+
+/* v45: crafting panel */
+#crf{position:fixed;inset:0;z-index:85;background:#000e;align-items:flex-start;justify-content:center;overflow:hidden;touch-action:pan-y}
+#crf>div{width:min(900px,100%);height:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:10px 12px 60px}
+#crf .bk{position:sticky;top:0;z-index:4;background:#000!important;border:2px solid #f2c200!important;color:#f2c200!important;margin-bottom:8px}
+#crf h4{color:#f2c200;margin:12px 0 6px}
+#crf .ir{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #333;padding:6px 0;color:#fff;font-size:13px}
+#crf .ir b{cursor:pointer}
+
+/* v48: message button back under the minimap (its first place). Only its position is changed here. */
+#cbtn,.rot #cbtn{top:190px!important;bottom:auto!important;right:12px!important;left:auto!important;transform:none!important;width:42px!important;height:42px!important;font-size:19px!important}
+
+/* v49: back to the text labels and the layout from the screenshot. Chat button sits above the joystick, on the left, so it does not touch the grid. */
+#cbtn,.rot #cbtn{top:auto!important;bottom:186px!important;left:12px!important;right:auto!important;transform:none!important;width:42px!important;height:42px!important;font-size:19px!important;display:none}
+
+/* v51: chat controls live in the game box. Message button takes the old SPRINT place (bottom right); the typing box sits above it. */
+#cbtn,.rot #cbtn{position:fixed!important;top:auto!important;left:auto!important;right:10px!important;bottom:154px!important;transform:none!important;width:50px!important;height:50px!important;z-index:300!important;border-radius:50%!important;border:2px solid #f2c200!important;background:rgba(0,0,0,.55)!important;font-size:20px!important}
+#cb,.rot #cb{position:fixed!important;top:auto!important;left:auto!important;right:10px!important;bottom:218px!important;transform:none!important;width:min(380px,62vw)!important;z-index:310!important}
+#cl,.rot #cl{position:fixed!important;top:36%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:300!important;max-width:58vw!important;pointer-events:none!important}

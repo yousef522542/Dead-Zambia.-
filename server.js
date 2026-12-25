@@ -10,7 +10,7 @@ const PORT = process.env.PORT || 8080;
 const ROOT = path.join(__dirname, 'public');
 const THREE = path.join(__dirname, 'node_modules/three/build/three.min.js');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
-  '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif' };
+  '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
