@@ -286,3 +286,7 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 /* v39: chat button just under the minimap, easy to tap; the typing box sits under it */
 #cbtn,.rot #cbtn{top:500px!important;right:12px!important;left:auto!important;bottom:auto!important;transform:none!important;width:58px!important;height:58px!important;font-size:24px!important;display:none}
 #cb,.rot #cb{top:575px!important;right:12px!important;left:auto!important;width:min(440px,60vw)!important}
+
+/* v40: chat button takes the SPRINT place (bottom right, same spot); the typing box sits above it */
+#cbtn,.rot #cbtn{top:auto!important;bottom:154px!important;right:10px!important;left:auto!important;transform:none!important;width:50px!important;height:50px!important;font-size:20px!important;border:2px solid #f2c200!important;background:rgba(0,0,0,.55)!important;border-radius:50%!important}
+#cb,.rot #cb{top:auto!important;bottom:218px!important;right:10px!important;left:auto!important;transform:none!important;width:min(380px,62vw)!important}
