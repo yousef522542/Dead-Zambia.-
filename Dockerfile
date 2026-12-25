@@ -3,9 +3,8 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install --omit=dev
 COPY server.js ./
-COPY index.html game.js style.css ./public/
-COPY f171c204.jpg ./public/assets/
+COPY public ./public
 ENV PORT=8080
 EXPOSE 8080
 USER node
-CMD ["node", "server.js"]
+CMD ["node", "server.js"] 
