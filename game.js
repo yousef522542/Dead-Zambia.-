@@ -44,7 +44,7 @@ function award(k,xp,l){const c=PR.cl[G.sid]||(PR.cl[G.sid]={});if(c[k])return;c[
 function note(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;const n=$('nt');n.appendChild(d);while(n.children.length>5)n.removeChild(n.firstChild);setTimeout(()=>d.remove(),3500)}
 const op=i=>$(i).style.display='flex',cp=i=>$(i).style.display='none';
 // ---------- state
-const mk=d=>({v:2,sid:Date.now(),df:d,t:8,hp:100,sta:100,hun:90,thi:90,bat:100,arm:null,cur:6,fl:0,inv:{knife:1},mag:[12,0,0,0,0,0,0,0,0,0,0,1],nav:null,disc:{},op:{},od:{},nd:0,kills:0,items:0,xpe:0,fin:0,lc:0,pos:null,sl:0});
+const mk=d=>({v:2,sid:Date.now(),df:d,t:8,hp:100,sta:100,hun:90,thi:90,bat:100,arm:null,cur:6,fl:0,inv:{knife:1,pick_w:1},mag:[12,0,0,0,0,0,0,0,0,0,0,1],nav:null,disc:{},op:{},od:{},nd:0,kills:0,items:0,xpe:0,fin:0,lc:0,pos:null,sl:0});
 const validG=s=>s&&typeof s=='object'&&s.v==2&&s.inv&&typeof s.t=='number'&&typeof s.hp=='number'&&Array.isArray(s.mag)&&s.mag.length>=4&&s.disc&&s.op&&s.od;
 const dayN=()=>M.min(10,M.floor((G.t-6)/24)+1);
 function showMenu(){mode='menu';UI=null;$('c').style.display='none';$('hud').style.display='none';$('vg').style.display='none';$('mc').style.display='none';op('menu');['pause','inv','map','vic','dead','set','shop','about','mp'].forEach(cp);const s=LG('dz_save',null),ok=validG(s);$('bc').textContent='CONTINUE GAME'+(ok?'  (DAY '+p2(M.min(10,M.max(1,M.floor((s.t-6)/24)+1)))+')':'');
@@ -819,3 +819,43 @@ function edReset(){askC('RESET ALL CONTROLS TO THE ORIGINAL LAYOUT?',()=>{for(co
 // v39: chat button is always there while playing (chat itself works in multiplayer). Character limit 400.
 function chShow(on){const b=$('cbtn');if(b)b.style.display=(on||mode=='play')?'block':'none';if(!on){CHATON=0;const c=$('cb');if(c)c.style.display='none';const l=$('cl');if(l)l.textContent=''}}
 setInterval(()=>{const b=$('cbtn');if(b&&mode!='play')b.style.display='none';else if(b&&mode=='play')b.style.display='block'},400);
+
+// v45: CRAFTING panel. Tap CRAFT (or press X): shows your materials and every recipe; tap CRAFT on a recipe to make it.
+(function(){const host=document.getElementById('gw')||document.body;const p=document.createElement('div');p.id='crf';p.className='pn';p.style.display='none';
+p.innerHTML='<div><button class="b bk" onclick="closeCraft()">&#10005; BACK</button><h2>CRAFTING</h2><div id=crfR></div><div id=crfL></div></div>';host.appendChild(p)})();
+const CRF_ICN={wood:'🪵',stone:'🪨',ore:'⛏️',coal:'⚫',ingot:'🧱',fiber:'🌿',leather:'🟫',material:'🔩'};
+function renderCraft(){const r=$('crfR'),l=$('crfL');if(!r||!l||!G)return;
+r.innerHTML='<p>'+Object.keys(CRF_ICN).map(k=>CRF_ICN[k]+' '+k.toUpperCase()+': <b>'+(G.inv[k]||0)+'</b>').join(' &nbsp; ')+'</p>';
+let h='';CR.forEach((row,i)=>{if(typeof row=='string'){h+='<h4>'+row+'</h4>';return}
+const[id,q,c]=row;const own=WI.includes(id)&&G.inv[id];const ok=can(c)&&!own;
+h+='<div class=ir style="opacity:'+(ok?1:.5)+'"><span>'+IT[id][2]+' '+IT[id][1]+(q>1?' x'+q:'')+(own?' [OWNED]':'')+'</span><b>'+Object.keys(c).map(k=>CRF_ICN[k]+c[k]).join(' ')+'</b><b onclick="craftNow('+i+')">CRAFT</b></div>'});
+l.innerHTML=h}
+function craftNow(i){craftI(i);renderCraft()}
+function openCraft(){if(mode!='play')return;if(UI&&UI!='craft')return;UI='craft';renderCraft();op('crf');SND.ui()}
+function closeCraft(){SND.ui();cp('crf');if(UI=='craft')UI=null}
+setInterval(()=>{if(UI=='craft'&&mode!='play'){UI=null;cp('crf')}},500);
+
+// v46: swords (melee weapons) are shown in the SHOP in the lobby too. Bought swords are saved and given to you in every game.
+const OWN_KEY='dz_own';
+const ownList=()=>LG(OWN_KEY,[]);
+function lobbyBuy(id,q,p){if(ownList().includes(id)){gshR('YOU ALREADY HAVE THIS');return}
+ if(MEAT<p){gshR('NOT ENOUGH ZOMBIE MEAT');return}
+ MEAT-=p;LS('dz_meat',MEAT);LS(OWN_KEY,[...ownList(),id]);meatUpd();gshR('BOUGHT '+IT[id][1]+' - IT WILL BE IN YOUR BAG IN EVERY GAME')}
+function gshR(msg){const f=n=>(n|0).toLocaleString('en-US');const w=LG('dz_wallet',{bal:0,dep:0});
+ $('gshw').innerHTML='<p>&#129385; ZOMBIE MEAT: <b id=gshb>'+f(MEAT)+'</b> &nbsp; WALLET: <b>'+f(w.bal)+' TOMAN</b></p><button class=b onclick="walDeposit2()">DEPOSIT / ADD FUNDS</button>';
+ const play=mode=='play';const sec=play?GSH:GSH.filter(s=>s[0]=='MELEE WEAPONS');
+ $('gshg').innerHTML=sec.map(([t,items])=>'<h4>'+t+'</h4><div class=gg>'+items.map(([id,q,p])=>{
+   const owned=play?((WI.includes(id)||id in MELEE_NEW)&&G.inv[id]):ownList().includes(id);
+   const act=play?"gshBuy('"+id+"',"+q+","+p+")":"lobbyBuy('"+id+"',"+q+","+p+")";
+   return '<div class=gi><b>'+IT[id][1]+(q>1?' x'+q:'')+'</b><span>&#129385; '+f(p)+(owned?' - OWNED':'')+'</span><button class=b onclick="'+act+'">'+(owned?'OWNED':'BUY')+'</button></div>'}).join('')+'</div>').join('')
+   +(play?'':'<p style="color:#aaa">GUNS AND TOOLS ARE SOLD IN THE PAUSE MENU SHOP DURING A GAME.</p>');
+ $('gshm').textContent=msg||''}
+// in-game melee purchases are saved too
+(function(){const _gb=gshBuy;gshBuy=function(id,q,p){const had=G&&G.inv[id];_gb(id,q,p);if(MELEE_NEW[id]&&!had&&G.inv[id]&&!ownList().includes(id))LS(OWN_KEY,[...ownList(),id])}})();
+// every game (new or continued) gives back the swords you own
+(function(){const give=()=>{try{if(!G)return;for(const id of ownList())if(!G.inv[id])G.inv[id]=1}catch(e){}};
+ if(typeof startNew==='function'){const s=startNew;startNew=function(d){const r=s.apply(this,arguments);give();return r}}
+ if(typeof begin==='function'){const b=begin;begin=function(){const r=b.apply(this,arguments);give();return r}}})();
+
+// v47: CRAFT button goes back to the previous behaviour: it opens the inventory and jumps to the CRAFTING section.
+function openCraft(){if(mode!='play')return;try{if(UI!='inv')togInv();setTimeout(()=>{const e=$('crh');if(e)e.scrollIntoView()},60)}catch(err){note('CRAFT ERROR: '+err.message,'w')}}
