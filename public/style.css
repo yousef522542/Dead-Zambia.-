@@ -250,13 +250,7 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #gsh .gi{border:1px solid #f2c200;padding:6px;display:flex;flex-direction:column;gap:4px;color:#fff;font-size:12px;background:#0a0a0a}
 #gsh .gi span{color:#f2c200}
 
-/* v52: stickers fill the buttons; chat sits in the SPRINT place; lobby picture flickers now and then */
-#mc .mb .stk,#mc button .stk,#hud button .stk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84%;height:84%;object-fit:contain;pointer-events:none}
-#hud button .stk,button[data-a=inv] .stk,button[data-a=swap] .stk,button[data-a=map] .stk,button[data-a=pause] .stk,button[data-a=set] .stk{width:70%;height:70%}
-#hud button,#mc .mb{position:relative}
-#cbtn,.rot #cbtn{position:fixed!important;top:auto!important;left:auto!important;right:10px!important;bottom:154px!important;transform:none!important;width:50px!important;height:50px!important;z-index:300!important;border-radius:50%!important;border:2px solid #f2c200!important;background:rgba(0,0,0,.55)!important;display:none}
-#cbtn .stk{width:80%;height:80%}
-#cb,.rot #cb{position:fixed!important;top:auto!important;left:auto!important;right:10px!important;bottom:218px!important;transform:none!important;width:min(380px,62vw)!important;z-index:310!important}
+/* v53: layout as in the reference screenshot (text labels, SPRINT in place). Message button sits above the joystick, on the left, clear of the grid. */
+#cbtn,.rot #cbtn{position:fixed!important;top:auto!important;right:auto!important;left:12px!important;bottom:186px!important;transform:none!important;width:42px!important;height:42px!important;font-size:19px!important;z-index:300!important;display:none}
+#cb,.rot #cb{position:fixed!important;top:auto!important;right:auto!important;left:12px!important;bottom:236px!important;transform:none!important;width:min(380px,62vw)!important;z-index:310!important}
 #cl,.rot #cl{position:fixed!important;top:36%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:300!important;max-width:58vw!important;pointer-events:none!important}
-@keyframes dzflick{0%,88%,100%{opacity:1}89%{opacity:.25}90%{opacity:1}92%{opacity:.4}93%,100%{opacity:1}}
-#mbg{animation:kb 40s ease-in-out infinite alternate,dzflick 7s steps(1,end) infinite!important}
