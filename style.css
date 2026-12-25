@@ -317,3 +317,6 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 
 /* v48: message button back under the minimap (its first place). Only its position is changed here. */
 #cbtn,.rot #cbtn{top:190px!important;bottom:auto!important;right:12px!important;left:auto!important;transform:none!important;width:42px!important;height:42px!important;font-size:19px!important}
+
+/* v49: back to the text labels and the layout from the screenshot. Chat button sits above the joystick, on the left, so it does not touch the grid. */
+#cbtn,.rot #cbtn{top:auto!important;bottom:186px!important;left:12px!important;right:auto!important;transform:none!important;width:42px!important;height:42px!important;font-size:19px!important;display:none}
