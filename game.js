@@ -541,7 +541,7 @@ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(
 return{id,name:nm,g,x:0,y:0,z:0,yaw:0,tx:0,ty:0,tz:0,tyaw:0,hp:100,spr:0,crh:0,fl:0,w:0,first:1}}
 function mpRel(from,d){if(!MP.on||!d)return;switch(d.t){
 case'p':{let p=MP.peers[from];if(!p)p=MP.peers[from]=mkPeer(from,d.k);p.tx=d.x;p.ty=d.y;p.tz=d.z;p.tyaw=d.yw;p.w=d.w;p.crh=d.c;p.spr=d.s;p.fl=d.f;p.hp=d.h;if(p.first){p.x=d.x;p.y=d.y;p.z=d.z;p.yaw=d.yw;p.first=0}break}
-case'ch':{const i=MP.players.findIndex(p=>p.id==from);if(i>=0&&typeof d.m=='string'){chAdd(MP.players[i].name,d.m.slice(0,140),i);SND.ui()}break}
+case'ch':{const i=MP.players.findIndex(p=>p.id==from);if(i>=0&&typeof d.m=='string'){chAdd(MP.players[i].name,d.m.slice(0,400),i);SND.ui()}break}
 case'tm':if(!MP.host&&M.abs(G.t-d.tm)>.3)G.t=d.tm;break;
 case'z':if(!MP.host)netZ(d.a);break;
 case'hz':if(MP.host){const z=ZS.find(q=>q.nid==d.id);if(z&&!z.dead&&typeof d.d=='number')dmgZ(z,M.min(d.d,400),from)}break;
@@ -651,7 +651,7 @@ let CHATON=0,chT=0;const CHCOL=['#ff6b6b','#5ec8ff','#7dff7d','#ffd24a','#d38bff
 function chAdd(name,txt,ci){const l=$('cl');if(!l)return;const r=document.createElement('div');r.className='cm';const b=document.createElement('b');b.textContent=name;b.style.color=CHCOL[ci%6]||'#fff';const t=document.createElement('span');t.dir='auto';t.textContent=txt;r.appendChild(b);r.appendChild(t);l.appendChild(r);while(l.children.length>8)l.removeChild(l.firstChild);setTimeout(()=>r.remove(),16000)}
 function chOpen(){if(!MP.on||mode!='play'||UI||CHATON)return;CHATON=1;for(const k in keys)keys[k]=0;mv.x=mv.y=0;fire=0;spB=0;exitLock();$('cb').style.display='flex';$('ci').value='';$('ci').focus()}
 function chClose(){if(!CHATON)return;CHATON=0;$('ci').blur();$('cb').style.display='none';reLock()}
-function chSend(){const v=$('ci').value.replace(/[\u0000-\u001f\u200e\u200f\u202a-\u202e]/g,'').trim().slice(0,140),n=performance.now();if(v&&n-chT>600){chT=n;chAdd(MP.name||'Me',v,M.max(0,MP.players.findIndex(p=>p.id==MP.id)));rel({t:'ch',m:v})}chClose()}
+function chSend(){const v=$('ci').value.replace(/[\u0000-\u001f\u200e\u200f\u202a-\u202e]/g,'').trim().slice(0,400),n=performance.now();if(v&&n-chT>600){chT=n;chAdd(MP.name||'Me',v,M.max(0,MP.players.findIndex(p=>p.id==MP.id)));rel({t:'ch',m:v})}chClose()}
 function chShow(on){const b=$('cbtn');if(b)b.style.display=on&&isM()?'block':'none';if(!on){CHATON=0;const c=$('cb');if(c)c.style.display='none';const l=$('cl');if(l)l.textContent=''}}
 $('ci').addEventListener('keydown',e=>{e.stopPropagation();if(e.isComposing)return;if(e.key=='Enter'){e.preventDefault();chSend()}else if(e.key=='Escape')chClose()});
 $('cs').addEventListener('click',chSend);$('cbtn').addEventListener('click',()=>CHATON?chClose():chOpen());
@@ -815,3 +815,7 @@ function rInv(){
 }
 // v38: RESET returns every control to its first-day position, size and style
 function edReset(){askC('RESET ALL CONTROLS TO THE ORIGINAL LAYOUT?',()=>{for(const b of EDS()){b.removeAttribute('style');b.style.cssText='';delete b.dataset.scale;b.classList.remove('selected')}setSelectedControl(null);try{localStorage.removeItem(LAYK)}catch(e){}dirty=0;clampB();note('ORIGINAL LAYOUT RESTORED','x')})}
+
+// v39: chat button is always there while playing (chat itself works in multiplayer). Character limit 400.
+function chShow(on){const b=$('cbtn');if(b)b.style.display=(on||mode=='play')?'block':'none';if(!on){CHATON=0;const c=$('cb');if(c)c.style.display='none';const l=$('cl');if(l)l.textContent=''}}
+setInterval(()=>{const b=$('cbtn');if(b&&mode!='play')b.style.display='none';else if(b&&mode=='play')b.style.display='block'},400);
