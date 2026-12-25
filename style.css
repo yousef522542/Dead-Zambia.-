@@ -314,3 +314,6 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #crf h4{color:#f2c200;margin:12px 0 6px}
 #crf .ir{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #333;padding:6px 0;color:#fff;font-size:13px}
 #crf .ir b{cursor:pointer}
+
+/* v48: message button back under the minimap (its first place). Only its position is changed here. */
+#cbtn,.rot #cbtn{top:190px!important;bottom:auto!important;right:12px!important;left:auto!important;transform:none!important;width:42px!important;height:42px!important;font-size:19px!important}
