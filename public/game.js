@@ -97,7 +97,7 @@ function bH(x,z){const r=M.hypot(x,z);let h=3+M.sin(x*.021)*M.cos(z*.026)*2.5+M.
 ST.forEach(s=>s.y=M.round(bH(s[0],s[1])));
 function H(x,z){let h=bH(x,z);for(const s of ST){const d=M.max(M.abs(x-s[0])-s[2]/2,M.abs(z-s[1])-s[3]/2);if(d<7)h=lp(h,s.y,1-ss(0,7,d))}h-=7*M.exp(-M.pow(x-RV(z),2)/30);const q=M.hypot(x-LK[0],z-LK[1]);return h-7*M.exp(-M.pow(q/22,2))}
 const BR=ST[TI+2].y+.15,UGY=-40;let HQ;const gi=v=>cl(M.floor((v+WR)/VX),0,NC-1);
-const GY=(x,z)=>{if(x>440)return UGY;let h=HQ[gi(z)*NC+gi(x)];if(x>49&&x<71&&M.abs(z)<2.1)h=M.max(h,BR);return h};
+const GY=(x,z)=>{if(x>440)return UGY;let h=HQ[gi(z)*NC+gi(x)];if(x>49&&x<71&&M.abs(z)<2.1)h=M.max(h,BR);return ROCKH(x,z,h)};
 function rd(x,z){let m=99;for(const[a,b,c,d]of RDS){const vx=c-a,vz=d-b,t=cl(((x-a)*vx+(z-b)*vz)/(vx*vx+vz*vz),0,1);m=M.min(m,M.hypot(x-a-vx*t,z-b-vz*t))}return m}
 function free(x,z,m){if(M.hypot(x,z)>WR-8||H(x,z)<-.6)return 0;for(const s of ST)if(M.abs(x-s[0])<s[2]/2+m&&M.abs(z-s[1])<s[3]/2+m)return 0;return 1}
 const W=[],F=[],IA=[],IZ=[],ZS=[],ZG=[],FX=[],GR=[],ACID=[],ADM=[],AIRD=[];
@@ -266,7 +266,7 @@ CN=new THREE.Color(0x03050a);CD=new THREE.Color(0x7d98a8);CK=new THREE.Color(0xc
 BG=new THREE.BoxGeometry(1,1,1);CG=new THREE.ConeGeometry(1,1,4);T1=ntex(1,1,32);T2=ntex(1,2,32);
 build();weapons();rs();applyQ();requestAnimationFrame(loop)}
 const ROT=()=>matchMedia('(orientation:portrait) and (pointer:coarse)').matches;
-function rs(){if(!renderer)return;const r=ROT(),W_=r?innerHeight:innerWidth,H_=r?innerWidth:innerHeight,k=S.res/100/S.pix;renderer.setPixelRatio(M.min(window.devicePixelRatio||1,isM()?1.5:2));renderer.setSize(M.max(160,W_*k|0),M.max(90,H_*k|0),false);cam.aspect=W_/H_;cam.updateProjectionMatrix()}
+function rs(){if(!renderer)return;const r=ROT(),W_=r?innerHeight:innerWidth,H_=r?innerWidth:innerHeight,k=S.res/100/S.pix*(window.ADR||1);renderer.setPixelRatio(M.min(window.devicePixelRatio||1,isM()?1.5:2));renderer.setSize(M.max(160,W_*k|0),M.max(90,H_*k|0),false);cam.aspect=W_/H_;cam.updateProjectionMatrix()}
 function applyQ(){const q=S.gfx;renderer.shadowMap.enabled=q>0;sun.castShadow=q>0;const n=M.min(TN,[500,1000,1600][q]);TM.count=TL.count=n;TC.forEach((b,i)=>b.on=i<n);scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}
 addEventListener('resize',()=>{rs();mctl();clampB()});addEventListener('orientationchange',()=>setTimeout(rs,250));
 // ---------- day / night
@@ -1005,4 +1005,190 @@ let TLIGHT=null,TIMER=0;
   if(TIMER>0){TIMER-=0.25;if(TLIGHT&&pl){TLIGHT.position.set(pl.x,(pl.y||0)+1.6,pl.z);TLIGHT.intensity=2.2+0.4*Math.sin(Date.now()/90)}
    if(TIMER<=0){TIMER=0;if(TLIGHT&&scene){scene.remove(TLIGHT);TLIGHT=null}note('TORCH BURNED OUT','w')}}
  },250);
+})();
+
+// v63: DEATH. The free spawn is gone. Pay zombie meat to continue from the place you died, or start over from the beginning.
+const CONT_COST=2000;
+function die(){
+ if(UI=='dead')return;
+ UI='dead';exitLock();
+ G.deathPos=[pl.x,pl.y,pl.z,yaw,pit];
+ const d=$('dead');
+ d.querySelector('div').innerHTML='<h2 style="color:#ff2a2a">YOU DIED</h2>'+
+  '<p>Pay '+CONT_COST.toLocaleString('en-US')+' ZOMBIE MEAT to continue from where you fell, or start over from the beginning.</p>'+
+  '<p>Your ZOMBIE MEAT: <b>'+(MEAT|0).toLocaleString('en-US')+'</b></p>'+
+  '<button class=b id=dpay onclick="payContinue()">CONTINUE (PAY '+CONT_COST.toLocaleString('en-US')+')</button>'+
+  '<button class=b onclick="startOver()">START OVER FROM THE BEGINNING</button>'+
+  '<button class=b onclick="toMenu()">MAIN MENU</button>';
+ const p=$('dpay');if(p&&MEAT<CONT_COST){p.disabled=true;p.style.opacity='.4'}
+ op('dead')}
+function payContinue(){
+ if(MEAT<CONT_COST){note('NOT ENOUGH ZOMBIE MEAT - START OVER OR BUY MORE IN THE SHOP','w');return}
+ MEAT-=CONT_COST;LS('dz_meat',MEAT);meatUpd();
+ const p=G.deathPos||[pl.x,pl.y,pl.z,yaw,pit];
+ G.hp=60;G.sta=100;G.hun=M.max(G.hun,40);G.thi=M.max(G.thi,40);
+ pl.x=p[0];pl.y=p[1];pl.z=p[2];yaw=p[3];pit=p[4];pl.vy=0;
+ UI=null;cp('dead');reLock();note('YOU CONTINUED FROM WHERE YOU FELL','x')}
+function startOver(){
+ cp('dead');UI=null;
+ if(MP.on){toMenu();return}
+ startNew(G&&G.df!==undefined?G.df:1)}
+
+// v64: SWIMMING, OXYGEN and RIVER ROCKS. The river is the channel already in the map (x = RV(z)).
+let WL_=null,OXY=100,ROCKS=null,WATER_BUILT=0;
+function WLEVEL(){if(WL_===null){const c=GY(RV(0),0),b=GY(RV(0)+14,0);WL_=(c+b)/2+(b-c)*.3}return WL_}
+function ROCKS_LIST(){if(!ROCKS){ROCKS=[];for(let z=-80;z<=80;z+=9){const x=RV(z)+3*Math.sin(z*.7);ROCKS.push([x,z,1.1])}}return ROCKS}
+function ROCKH(x,z,h){for(const r of ROCKS_LIST()){if(M.hypot(x-r[0],z-r[1])<r[2]+.4){const top=WLEVEL()+.7;if(top>h)return top}}return h}
+function inRiver(x,z){return M.abs(x-RV(z))<12}
+function inWater(){if(!pl||!inRiver(pl.x,pl.z))return false;if(ROCKS_LIST().some(r=>M.hypot(pl.x-r[0],pl.z-r[1])<r[2]+.2))return false;return GY(pl.x,pl.z)<WLEVEL()-.2}
+(function(){
+ // water surface + stepping rocks (built once the world exists)
+ const tryBuild=()=>{if(WATER_BUILT||typeof scene==='undefined'||!scene||typeof GY!=='function')return;WATER_BUILT=1;
+  const wm=new THREE.MeshStandardMaterial({color:0x2a6f9a,transparent:true,opacity:.62,roughness:.15,metalness:.2});
+  for(let z=-100;z<=100;z+=4){const m=new THREE.Mesh(new THREE.BoxGeometry(1,.05,1),wm);m.scale.set(22,1,4.2);m.position.set(RV(z),WLEVEL(),z);scene.add(m)}
+  const rm=new THREE.MeshStandardMaterial({color:0x6b6660,roughness:.9});
+  for(const r of ROCKS_LIST()){const m=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.6,2.2),rm);m.position.set(r[0],WLEVEL()+.1,r[1]);scene.add(m)}
+ };
+ setTimeout(tryBuild,1200);setTimeout(tryBuild,3000);
+ // oxygen HUD bar
+ const gw=document.getElementById('gw')||document.body;
+ const ox=document.createElement('div');ox.id='oxy';ox.innerHTML='<span>OXYGEN</span><div><i></i></div>';gw.appendChild(ox);
+ setInterval(()=>{
+  if(mode!='play'||!G||UI){ox.style.display='none';return}
+  const w=inWater();
+  if(w){OXY=M.max(0,OXY-100/60*.1)}else{OXY=M.min(100,OXY+100/5*.1)}
+  if(OXY<=0&&w){hurt(.9)}
+  ox.style.display=(w||OXY<100)?'block':'none';
+  ox.querySelector('i').style.width=OXY.toFixed(0)+'%';
+  ox.classList.toggle('low',OXY<25);
+ },100);
+})();
+
+// v65: in-game atmosphere and sound effects (made in the browser). Press M to mute everything.
+(function(){try{
+ let ac=null,bus=null,wind=null,windG=null,mute=0,lastW=0,lastBeep=0,nextGroan=0;
+ const ctx=()=>{if(!ac){ac=window.__dzAC||null}
+   if(!ac)return null;
+   if(!bus){bus=ac.createGain();bus.gain.value=0.9;bus.connect(ac.destination)}
+   return ac};
+ const noiseBuf=()=>{const c=ctx();const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
+ const startWind=()=>{const c=ctx();if(!c||wind)return;wind=c.createBufferSource();wind.buffer=noiseBuf();wind.loop=true;
+   const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=420;f.Q.value=.7;windG=c.createGain();windG.gain.value=0;
+   wind.connect(f);f.connect(windG);windG.connect(bus);wind.start()};
+ const burst=(dur,type,f0,f1,vol)=>{const c=ctx();if(!c||mute)return;const t=c.currentTime;const o=c.createOscillator(),g2=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g2.gain.setValueAtTime(vol,t);g2.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g2);g2.connect(bus);o.start(t);o.stop(t+dur+.05)};
+ const splash=()=>{const c=ctx();if(!c||mute)return;const s=c.createBufferSource();s.buffer=noiseBuf();const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=900;const g2=c.createGain();const t=c.currentTime;g2.gain.setValueAtTime(.35,t);g2.gain.exponentialRampToValueAtTime(.001,t+.6);s.connect(f);f.connect(g2);g2.connect(bus);s.start(t,0,.6)};
+ window.addEventListener('keydown',e=>{if(e.code=='KeyM'){mute=!mute;if(bus)bus.gain.value=mute?0:.9}});
+ setInterval(()=>{
+  const c=ctx();if(!c)return;startWind();
+  const playing=mode=='play'&&G&&!UI;
+  if(windG)windG.gain.linearRampToValueAtTime(playing&&!mute?.05:0,c.currentTime+.6);
+  if(!playing)return;
+  const now=Date.now();
+  const w=(typeof inWater==='function')&&inWater();
+  if(w&&!lastW)splash();
+  lastW=w;
+  if(w&&OXY<25&&now-lastBeep>1000){lastBeep=now;burst(.15,'sine',880,880,.06)}
+  if(now>nextGroan){nextGroan=now+15000+Math.random()*20000;burst(1.6,'sawtooth',90,40,.07)}
+ },250);
+}catch(e){}})();
+
+// v67: PERFORMANCE. Measures the real frame rate and adapts the render resolution, so the game stays smooth on weak phones.
+// It lowers the resolution when frames drop and raises it again when there is room. It never changes your saved settings.
+(function(){
+ window.ADR=1;let frames=0,good=0,bad=0,lastCheck=performance.now();
+ const count=()=>{frames++;requestAnimationFrame(count)};requestAnimationFrame(count);
+ setInterval(()=>{
+  const now=performance.now(),secs=(now-lastCheck)/1000;lastCheck=now;
+  const fps=frames/secs;frames=0;
+  if(mode!='play'||!renderer||!G){good=bad=0;return}
+  if(fps<26){bad++;good=0}else if(fps>52){good++;bad=0}else{good=bad=0}
+  let changed=false;
+  if(bad>=2&&window.ADR>.6){window.ADR=Math.round((window.ADR-.1)*100)/100;bad=0;changed=true}
+  if(good>=6&&window.ADR<1){window.ADR=Math.round((window.ADR+.05)*100)/100;good=0;changed=true}
+  if(changed){rs();if(S.fps)$('fps').textContent='FPS: '+Math.round(fps)+' (RES '+Math.round(window.ADR*100)+'%)'}
+ },2000);
+})();
+
+// v68: lighting and atmosphere. Soft distance fog that follows the time of day, and a cinematic vignette at the screen edges.
+(function(){
+ const tick=()=>{
+  if(typeof scene==='undefined'||!scene||typeof THREE==='undefined')return;
+  if(!scene.fog){scene.fog=new THREE.FogExp2(0x9fb8c8,.0105)}
+  const d=(typeof dayF==='number')?dayF:1;
+  const day=new THREE.Color(0x9fb8c8),night=new THREE.Color(0x1a2330);
+  scene.fog.color.copy(night).lerp(day,M.max(0,M.min(1,d)));
+  scene.fog.density=d>.5?.0095:.0135;
+ };
+ setInterval(tick,700);
+})();
+
+// v69: logical particle effects. Chips and dust when you chop wood or mine stone, splashes when you enter the river.
+(function(){
+ const FX_ITEMS={wood:'wood',stone:'stone',ore:'ore',coal:'coal',fiber:'fiber'};
+ const _add=add;
+ add=function(id,n){
+  try{if(FX_ITEMS[id]&&mode=='play'&&pl&&typeof fxs==='function'&&typeof THREE!=='undefined'){
+    const fx=-M.sin(yaw),fz=-M.cos(yaw);
+    const p=new THREE.Vector3(pl.x+fx*1.8,GY(pl.x+fx*1.8,pl.z+fz*1.8)+.8,pl.z+fz*1.8);
+    if(id=='wood')fxs('d',p,10,2.5,.7);   // wood chips
+    else if(id=='fiber')fxs('d',p,6,1.5,.5); // grass bits
+    else fxs('d',p,12,2.2,.8);            // rock dust and sparks
+  }}catch(e){}
+  return _add.apply(this,arguments)};
+ let wasW=0;
+ setInterval(()=>{
+  try{if(mode!='play'||!G||typeof inWater!=='function'||typeof fxs!=='function')return;
+   const w=inWater();
+   if(w&&!wasW&&pl){const p=new THREE.Vector3(pl.x,WLEVEL()+.1,pl.z);fxs('d',p,18,3,.9)}
+   wasW=w;
+  }catch(e){}
+ },200);
+})();
+
+// v70: better water. The river surface gently rises and falls, shimmers, and is a clearer blue.
+(function(){
+ let W=[];
+ setTimeout(()=>{try{if(typeof scene==='undefined'||!scene)return;
+   scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.transparent&&o.material.color&&o.material.color.getHex()==0x2a6f9a){o.material.color.setHex(0x2f9bc9);W.push(o)}});
+ }catch(e){}},4500);
+ setInterval(()=>{
+  if(!W.length||typeof WLEVEL!=='function')return;
+  const t=Date.now();const base=WLEVEL();
+  for(const o of W){o.position.y=base+.035*Math.sin(t/650+o.position.z*.35)+.01;o.material.opacity=.52+.12*Math.sin(t/950+o.position.x*.18)}
+ },90);
+})();
+
+// v71: SHADOWS and WATER REFLECTIONS.
+// Shadows: soft PCF shadows, sharper shadow map on high quality, and a shadow box that covers the area around you.
+// Reflections: the river surface reflects the sky and nearby trees, refreshed every few seconds (off on low quality).
+(function(){
+ let shadowDone=0,cube=null,cubeCam=null,WR=[],lastCube=0;
+ setInterval(()=>{try{
+  if(typeof renderer==='undefined'||!renderer||typeof scene==='undefined'||!scene||typeof sun==='undefined'||!sun||typeof THREE==='undefined')return;
+  // 1) shadows (done once; rebuilt when quality changes)
+  const want=(S.gfx>=2?2048:1024)+'|'+S.gfx;
+  if(shadowDone!==want&&S.gfx>0){
+   shadowDone=want;
+   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+   sun.castShadow=true;sun.shadow.mapSize.set(S.gfx>=2?2048:1024,S.gfx>=2?2048:1024);
+   const c=sun.shadow.camera;c.left=-45;c.right=45;c.top=45;c.bottom=-45;c.near=.5;c.far=260;c.updateProjectionMatrix();
+   sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=3;
+   if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+  }
+  if(S.gfx===0){renderer.shadowMap.enabled=false}
+  // 2) water reflections
+  if(!WR.length&&Date.now()>5000){scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.transparent&&o.material.color&&o.material.color.getHex()==0x2f9bc9)WR.push(o)})}
+  if(!WR.length)return;
+  if(!cube){cube=new THREE.WebGLCubeRenderTarget(64);cubeCam=new THREE.CubeCamera(.5,400,cube);scene.add(cubeCam);
+    for(const o of WR){o.material.envMap=cube.texture;o.material.envMapIntensity=.9;o.material.metalness=.45;o.material.roughness=.08;o.material.needsUpdate=true}}
+  const now=Date.now();
+  if(S.gfx>=1&&mode=='play'&&!UI&&ADR_OK()&&now-lastCube>2500&&pl){
+   lastCube=now;
+   WR.forEach(o=>o.visible=false);
+   cubeCam.position.set(pl.x,WLEVEL()+.3,pl.z);
+   cubeCam.update(renderer,scene);
+   WR.forEach(o=>o.visible=true);
+  }
+ }catch(e){}},700);
+ function ADR_OK(){return (window.ADR||1)>=.8}
 })();

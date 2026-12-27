@@ -321,3 +321,12 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 .crow.need{color:#ff5555}
 .cbtn{display:block;width:100%;background:#ff2a2a;color:#fff;border:1px solid #000;padding:8px;border-radius:6px;font-weight:700;font-size:14px}
 .cbtn:disabled{background:#2e2e32;color:#888}
+
+/* v64: oxygen bar */
+#oxy{display:none;position:fixed;left:12px;top:235px;z-index:260;color:#fff;font:700 11px Tahoma,Arial,sans-serif;text-shadow:0 0 2px #000,0 0 2px #000}
+#oxy div{width:150px;height:10px;background:#111;border:1px solid #000;border-radius:4px;overflow:hidden;margin-top:3px}
+#oxy i{display:block;height:100%;background:#4fc3ff;width:100%}
+#oxy.low i{background:#ff2a2a}
+
+/* v68: cinematic vignette over the game (does not block touches) */
+#gw::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:40;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
