@@ -254,3 +254,11 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #cbtn,.rot #cbtn{position:fixed!important;top:auto!important;right:auto!important;left:12px!important;bottom:186px!important;transform:none!important;width:42px!important;height:42px!important;font-size:19px!important;z-index:300!important;display:none}
 #cb,.rot #cb{position:fixed!important;top:auto!important;right:auto!important;left:12px!important;bottom:236px!important;transform:none!important;width:min(380px,62vw)!important;z-index:310!important}
 #cl,.rot #cl{position:fixed!important;top:36%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:300!important;max-width:58vw!important;pointer-events:none!important}
+
+/* v55: hotbar (12 slots, bottom centre of the game box) */
+#hotbar{display:none;position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:250;gap:4px;padding:4px;background:rgba(0,0,0,.55);border:1px solid rgba(242,194,0,.5);border-radius:10px;touch-action:manipulation}
+.hbs{width:52px;height:52px;border:2px solid #555;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font:10px Tahoma,Arial,sans-serif}
+.hbs .hi{font-size:20px;line-height:1}
+.hbs .hn{font-size:8px;color:#bbb;overflow:hidden;white-space:nowrap;max-width:48px}
+.hbs.on{border-color:#f2c200;box-shadow:0 0 8px #f2c200;background:rgba(242,194,0,.25)}
+.hbs.empty{opacity:.4}

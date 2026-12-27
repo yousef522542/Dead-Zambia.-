@@ -864,3 +864,27 @@ function openCraft(){if(mode!='play')return;try{if(UI!='inv')togInv();setTimeout
 // and sit in the same places as the controls. Also clear a saved button layout once, so the grid returns to its normal place.
 (function(){try{const gw=document.getElementById('gw');if(gw){['cbtn','cb','cl'].forEach(id=>{const e=document.getElementById(id);if(e)gw.appendChild(e)})}
  if(!localStorage.getItem('dz_v51')){localStorage.removeItem(LAYK);localStorage.setItem('dz_v51','1')}}catch(e){}})();
+
+// v54: shop fixes. Opening the shop never depends on a render step succeeding; the game pauses while the shop is open and resumes when it closes.
+function openShop(){try{SND.ui()}catch(e){};SHOP_FROM_PAUSE=0;UI='sk';op('sk');try{shR()}catch(e){};try{gshR()}catch(e){}}
+function openGameShop(){try{SND.ui()}catch(e){};SHOP_FROM_PAUSE=1;cp('pause');UI='sk';op('sk');try{shR()}catch(e){};try{gshR()}catch(e){}}
+function shClose(){try{SND.ui()}catch(e){};cp('sk');UI=null;if(SHOP_FROM_PAUSE){SHOP_FROM_PAUSE=0;UI='pause';op('pause')}}
+function gshBack(){shClose()}
+
+// v55: separate saves. Single-player keeps the old 'dz_save' (your existing saves stay). Multiplayer host saves to 'dz_save_mp'.
+let LAST_MP=0,LAST_HOST=0;
+(function(){const _mb=mpBegin;mpBegin=function(df){const r=_mb.apply(this,arguments);LAST_MP=1;LAST_HOST=MP.host?1:0;return r};
+ const _sn=startNew;startNew=function(d){if(!MP.on)LAST_MP=0;return _sn.apply(this,arguments)}})();
+function save(q){
+ if(LAST_MP&&!LAST_HOST){if(!q)note('ONLY THE HOST CAN SAVE THE MULTIPLAYER WORLD','w');return}
+ G.pos=[pl.x,pl.y,pl.z,yaw,pit];
+ LS(LAST_MP?'dz_save_mp':'dz_save',G);
+ if(!q)note(LAST_MP?'MULTIPLAYER WORLD SAVED':'GAME SAVED')}
+// v55: HOTBAR - 12 slots at the bottom of the screen; tap a slot to switch to that item
+(function(){try{const gw=document.getElementById('gw')||document.body;const hb=document.createElement('div');hb.id='hotbar';
+ for(let i=0;i<12;i++){const b=document.createElement('button');b.className='hbs';b.dataset.i=i;b.innerHTML='<span class=hi></span><small class=hn></small>';b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(typeof setW==='function'&&WI[i]&&G&&G.inv[WI[i]])setW(i)});hb.appendChild(b)}
+ gw.appendChild(hb);
+ setInterval(()=>{if(!hb)return;const on=mode=='play'&&G&&!UI;hb.style.display=on?'flex':'none';if(!on||!G)return;
+  [...hb.children].forEach((b,i)=>{const id=WI[i];const has=!!(id&&G.inv[id]);b.classList.toggle('on',has&&G.cur===i);b.classList.toggle('empty',!has);
+   b.querySelector('.hi').textContent=has?IT[id][2]:'';b.querySelector('.hn').textContent=has?(IT[id][1]||'').slice(0,9):(i+1)})},250);
+}catch(e){}})();
