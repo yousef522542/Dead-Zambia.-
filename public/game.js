@@ -944,3 +944,6 @@ function craftH(){
    b.classList.toggle('pend',!!ARR&&!!PEND)});
  },250);
 }catch(e){}})();
+
+// v59: inventory scrolls up and down with a finger or the mouse wheel, like before
+fingerScroll(document.querySelector('#inv>div'));

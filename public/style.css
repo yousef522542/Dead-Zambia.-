@@ -286,3 +286,22 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #hbRow,#hbStrip{box-shadow:0 0 10px rgba(255,42,42,.55),inset 0 0 8px rgba(255,42,42,.25)}
 #hbSide button{box-shadow:0 0 6px rgba(255,42,42,.5)}
 .hbs.on{box-shadow:0 0 10px #ff2a2a}
+
+/* v59: grey controls, white stats with a thin black edge, red selection, bigger ammo counter, smaller hotbar, scrolling inventory */
+#mc .mb,#hud button,#hbSide button{background:#2e2e32!important;color:#e6e6e6!important;border-color:#8a8a8a!important;box-shadow:0 0 0 1px #000!important}
+#mc .mb.on,#mc .mb:active,#hud button:active,#hud button.on{background:#ff2a2a!important;color:#fff!important;border-color:#ff2a2a!important}
+#hud,#hud *:not(button){color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}
+#fps,#hud .stat,#hud span{color:#fff!important}
+#wi,#am,#gr,#wp{z-index:300!important;position:relative}
+#hbRow,#hbStrip{background:#1c1c1f!important;border-color:#000!important;box-shadow:0 0 0 1px #000!important}
+.hbs{width:30px!important;height:30px!important;background:#2e2e32!important;border:1px solid #000!important;color:#fff}
+.hbs .hi{font-size:12px!important}
+.hbs .hn{display:none}
+.hbs.on{background:#ff2a2a!important;border-color:#000!important}
+#hbRow{gap:2px!important;padding:2px!important}
+#inv{align-items:flex-start!important}
+#inv>div{max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y!important;width:min(900px,100%)!important;box-sizing:border-box;padding-bottom:60px}
+#inv .ir{border-left:3px solid #ff2a2a;background:#17171a;color:#fff;margin:3px 0}
+#inv .ir b{background:#ff2a2a;color:#fff;border:1px solid #000}
+#il .ir span{color:#fff}
+#inv h4{color:#ff2a2a!important}
