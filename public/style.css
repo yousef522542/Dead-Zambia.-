@@ -305,3 +305,19 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #inv .ir b{background:#ff2a2a;color:#fff;border:1px solid #000}
 #il .ir span{color:#fff}
 #inv h4{color:#ff2a2a!important}
+
+/* v61: visual crafting cards */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:6px 0}
+.chead{grid-column:1/-1;color:#ff2a2a;font-weight:700;font-size:12px;margin-top:6px}
+.cc{background:#17171a;border:1px solid #000;border-radius:8px;padding:6px 4px;text-align:center;color:#fff;cursor:pointer;box-shadow:0 0 0 1px #000}
+.cc.sel{border-color:#ff2a2a;box-shadow:0 0 8px #ff2a2a}
+.cc .ci{font-size:26px;line-height:1.2}
+.cc b{display:block;font-size:10px;line-height:1.2;margin-top:2px}
+.cc small{color:#bbb;font-size:9px}
+#cdet{background:#17171a;border:1px solid #000;border-radius:10px;padding:10px;margin-top:8px;color:#fff}
+#cdet .big{font-size:52px;text-align:center;line-height:1.1}
+.crow{font-size:12px;padding:2px 0}
+.crow.have{color:#fff}
+.crow.need{color:#ff5555}
+.cbtn{display:block;width:100%;background:#ff2a2a;color:#fff;border:1px solid #000;padding:8px;border-radius:6px;font-weight:700;font-size:14px}
+.cbtn:disabled{background:#2e2e32;color:#888}

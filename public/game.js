@@ -947,3 +947,62 @@ function craftH(){
 
 // v59: inventory scrolls up and down with a finger or the mouse wheel, like before
 fingerScroll(document.querySelector('#inv>div'));
+
+// v60: multiplayer world load. When the HOST starts a multiplayer session, the saved multiplayer world ('dz_save_mp') is restored.
+let MP_LOAD=0;
+(function(){
+ const _mk=mk;
+ mk=function(d){if(MP_LOAD){MP_LOAD=0;const s=LG('dz_save_mp',null);if(validG(s)){const g=Object.assign(_mk(s.df),s);g.__mpLoaded=1;return g}}return _mk.apply(this,arguments)};
+ const _mb=mpBegin;
+ mpBegin=function(df){MP_LOAD=(MP.host?1:0);const r=_mb.apply(this,arguments);MP_LOAD=0;
+  try{if(G&&G.__mpLoaded){note('MULTIPLAYER WORLD LOADED','l');if(G.pos){pl.x=G.pos[0];pl.y=G.pos[1];pl.z=G.pos[2];yaw=G.pos[3];pit=G.pos[4]}}}catch(e){}
+  return r};
+})();
+
+// v61: VISUAL CRAFTING MENU. Recipes are cards. Tap a card to see its picture, what it needs, what you have, and CRAFT.
+let CSEL=-1;
+const CNAME=k=>({water:'WATER',apple:'APPLE',banana:'BANANA',steak:'STEAK',wood:'WOOD',stone:'STONE',ore:'IRON ORE',coal:'COAL',ingot:'INGOT',fiber:'FIBER',leather:'LEATHER',material:'SCRAP'})[k]||k.toUpperCase();
+function craftH(){
+ let cards='';let cur=null;
+ CR.forEach((r,i)=>{
+   if(typeof r=='string'){cur=r;return}
+   const[id,q,c]=r;const own=single(id)&&G.inv[id];
+   if(!(own||can(c)))return;
+   if(cur){cards+='<div class=chead>'+cur+'</div>';cur=null}
+   cards+='<div class="cc'+(CSEL==i?' sel':'')+'" onclick="craftSel('+i+')"><div class=ci>'+IT[id][2]+'</div><b>'+IT[id][1]+'</b><small>'+(own?'OWNED':(q>1?'x'+q:'READY'))+'</small></div>';
+ });
+ if(!cards)cards='<p style="color:#aaa">NOTHING YOU CAN CRAFT YET. GATHER WOOD, STONE, IRON, WATER OR FOOD.</p>';
+ return '<h4 id=crh>CRAFTING</h4><div class=cgrid>'+cards+'</div><div id=cdet>'+craftDet()+'</div>';
+}
+function craftSel(i){CSEL=i;const e=$('cdet');if(e)e.innerHTML=craftDet();document.querySelectorAll('.cc').forEach(b=>b.classList.remove('sel'));const cc=[...document.querySelectorAll('.cc')].find(b=>b.getAttribute('onclick')=='craftSel('+i+')');if(cc)cc.classList.add('sel');SND.ui&&SND.ui()}
+function craftDet(){
+ if(CSEL<0||!CR[CSEL]||typeof CR[CSEL]=='string')return '<p style="color:#aaa">TAP AN ITEM TO SEE WHAT IT NEEDS.</p>';
+ const[id,q,c]=CR[CSEL];const own=single(id)&&G.inv[id];const ok=can(c)&&!own;
+ const rows=Object.keys(c).map(k=>{const have=G.inv[k]||0,need=c[k];return '<div class="crow '+(have>=need?'have':'need')+'">'+(CI[k]||'')+' '+CNAME(k)+': '+have+' / '+need+'</div>'}).join('');
+ return '<div class=big>'+IT[id][2]+'</div><b style="display:block;text-align:center;font-size:15px">'+IT[id][1]+(q>1?' x'+q:'')+'</b><p style="color:#ccc;font-size:12px;text-align:center">'+(IT[id][3]||'')+'</p>'+rows+'<p></p>'+(own?'<p style="text-align:center;color:#ff2a2a">YOU ALREADY HAVE THIS</p>':'<button class=cbtn onclick="craftNowV('+CSEL+')" '+(ok?'':'disabled style="opacity:.4"')+'>CRAFT</button>')
+}
+function craftNowV(i){craftI(i);const e=$('cdet');if(e)e.innerHTML=craftDet()}
+
+// v62: TORCH and IRON BUCKET. Torch: craft from wood + coal, use it from the bag to light the area around you for a few minutes.
+// Bucket: craft from iron ingots. Filling it with water and digging come in the next step.
+IT.torch=['Tools','Torch','🔥','Light for dark places. Use it from your bag. Lasts about 3 minutes.'];
+IT.bucket=['Tools','Iron Bucket','🪣','Empty iron bucket. Fill it with water (next step).'];
+CR.push('LIGHT & TOOLS',['torch',2,{wood:1,coal:1}],['bucket',1,{ingot:3}]);
+let TLIGHT=null,TIMER=0;
+(function(){
+ const _ui=useI;
+ useI=function(id){
+  if(id=='torch'){
+   if(!G.inv.torch){note('NO TORCH','w');return}
+   G.inv.torch--;if(!G.inv.torch)delete G.inv.torch;
+   TIMER=180;
+   if(!TLIGHT&&typeof THREE!=='undefined'&&scene){TLIGHT=new THREE.PointLight(0xffa640,2.4,16,1.6);scene.add(TLIGHT)}
+   note('TORCH LIT - 3 MINUTES','l');
+   rInv();return}
+  if(id=='bucket'){note('IRON BUCKET - FILL IT AT WATER (NEXT STEP)','l');return}
+  return _ui.apply(this,arguments)};
+ setInterval(()=>{
+  if(TIMER>0){TIMER-=0.25;if(TLIGHT&&pl){TLIGHT.position.set(pl.x,(pl.y||0)+1.6,pl.z);TLIGHT.intensity=2.2+0.4*Math.sin(Date.now()/90)}
+   if(TIMER<=0){TIMER=0;if(TLIGHT&&scene){scene.remove(TLIGHT);TLIGHT=null}note('TORCH BURNED OUT','w')}}
+ },250);
+})();
