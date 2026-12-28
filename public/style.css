@@ -347,3 +347,27 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 .hpI small{position:absolute;bottom:0;right:1px;font-size:7px;color:#fff}
 .hpI.on{background:#ff2a2a}
 #wi{bottom:44px!important;top:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;font-size:11px!important;text-align:center}
+
+/* v82: grey buttons, lower top-right buttons, cleaner inventory rows, items button mid-right */
+#hud button,#mc .mb,#hbSide button{background:#3a3a3e!important;color:#ececec!important;border-color:#8a8a8a!important}
+#hud{top:22px!important}
+#hud button{margin-top:0}
+#inv .ir b:not(:first-of-type){display:none}
+#itemsBtn{display:none;position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:270;width:44px;height:44px;border-radius:50%;background:#3a3a3e;color:#ececec;border:2px solid #000;font:700 20px Tahoma,Arial,sans-serif}
+#itemsP{display:none;position:fixed;right:64px;top:50%;transform:translateY(-50%);z-index:280;width:min(300px,62vw);max-height:70vh;flex-direction:column;background:#111114;border:2px solid #000;border-radius:10px;color:#ececec;font:12px Tahoma,Arial,sans-serif;overflow:hidden}
+#itemsP .ipH{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #000}
+#itemsP .ipH button{background:#3a3a3e;color:#ececec;border:1px solid #000;border-radius:4px;padding:2px 8px}
+#itemsP .ipT{display:flex;gap:4px;flex-wrap:wrap;padding:6px}
+#itemsP .ipc{background:#3a3a3e;color:#ececec;border:1px solid #000;border-radius:5px;padding:4px 6px;font-size:11px}
+#itemsP .ipc.on{background:#ff2a2a;color:#fff}
+#itemsP .ipL{overflow-y:auto;padding:6px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#itemsP .ipI{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px;border-bottom:1px solid #222}
+#itemsP .ipI button{background:#3a3a3e;color:#ececec;border:1px solid #000;border-radius:4px;padding:3px 8px}
+#itemsP .ipI button:active{background:#ff2a2a}
+
+/* v83: the 3-dot button sits in the bottom-right corner; the item slots run from the right edge to the left; the old ⋯ slot is hidden */
+#itemsBtn{top:auto!important;bottom:8px!important;right:8px!important;transform:none!important}
+#itemsP{top:auto!important;bottom:62px!important;right:8px!important;transform:none!important}
+#hotbar{left:auto!important;right:58px!important;transform:none!important;bottom:8px!important;align-items:flex-end!important}
+#hbRow{flex-direction:row-reverse!important}
+#hbMore{display:none!important}

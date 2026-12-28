@@ -1305,3 +1305,27 @@ function ROCKH(x,z,h){
  }catch(e){return h}
  finally{ROCKH_BUSY--}
 }
+
+// v82: ITEMS button in the middle of the right side. Opens your items sorted by category. Tap an item to equip or use it.
+(function(){try{
+ const gw=document.getElementById('gw')||document.body;
+ const btn=document.createElement('button');btn.id='itemsBtn';btn.textContent='⋯';gw.appendChild(btn);
+ const p=document.createElement('div');p.id='itemsP';p.style.display='none';
+ p.innerHTML='<div class=ipH><b>ITEMS</b><button id=ipX>X</button></div><div class=ipT></div><div class=ipL></div>';
+ gw.appendChild(p);
+ const CATS=[['Food','FOOD'],['Weapons','WEAPONS'],['Armor','ARMOR'],['Tools','TOOLS'],['Other','OTHER']];
+ let cat='Food';
+ const catOf=id=>{const c=IT[id][0];if(c=='Food'||c=='Medical')return 'Food';if(WI.includes(id)||c=='Weapons')return 'Weapons';if(c=='Armor')return 'Armor';if(c=='Tools')return 'Tools';return 'Other'};
+ function render(){
+  if(!G)return;
+  p.querySelector('.ipT').innerHTML=CATS.map(([k,l])=>'<button class="ipc'+(k==cat?' on':'')+'" data-c="'+k+'">'+l+'</button>').join('');
+  const ids=Object.keys(G.inv).filter(id=>G.inv[id]>0&&IT[id]&&catOf(id)==cat&&!(cat=='Other'&&/ammo_/.test(id)&&!G.inv[id]));
+  p.querySelector('.ipL').innerHTML=ids.map(id=>{const eq=(WI.includes(id)&&G.cur===WI.indexOf(id))?' [EQUIPPED]':'';return '<div class=ipI><span>'+IT[id][2]+' '+IT[id][1]+' x'+G.inv[id]+eq+'</span><button data-id="'+id+'">'+(WI.includes(id)?'EQUIP':(cat=='Food'?'EAT':(cat=='Armor'?'WEAR':'USE')))+'</button></div>'}).join('')||'<p style="color:#aaa">NOTHING HERE YET.</p>';
+  [...p.querySelectorAll('.ipc')].forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();cat=b.dataset.c;render()}));
+  [...p.querySelectorAll('.ipI button')].forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.id;
+   if(WI.includes(id)){setW(WI.indexOf(id))}else{useI(id)}render()}));
+ }
+ btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();p.style.display=p.style.display=='none'?'flex':'none';render()});
+ p.querySelector('#ipX').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();p.style.display='none'});
+ setInterval(()=>{const on=mode=='play'&&G&&!UI;btn.style.display=on?'block':'none';if(!on)p.style.display='none';else if(p.style.display!='none')render()},300);
+}catch(e){}})();
