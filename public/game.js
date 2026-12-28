@@ -1109,3 +1109,184 @@ function inWater(){if(!pl||!inRiver(pl.x,pl.z))return false;if(ROCKS_LIST().some
  },2000);
 })();
 
+
+// v75: simpler hotbar. 11 item slots + a ⋯ button. ⋯ opens your items; tap an item, then tap an empty slot to place it.
+(function(){try{
+ const dummy=document.createElement('div');dummy.id='hbArr';dummy.style.display='none';document.body.appendChild(dummy);
+ const old=document.getElementById('hotbar');if(old)old.remove();
+ const gw=document.getElementById('gw')||document.body;
+ const wrap=document.createElement('div');wrap.id='hotbar';
+ const panel=document.createElement('div');panel.id='hbPanel';panel.style.display='none';
+ panel.innerHTML='<div class=hpH>YOUR ITEMS - TAP ONE, THEN TAP A SLOT <button id=hpX>X</button></div><div class=hpG></div>';
+ const row=document.createElement('div');row.id='hbRow';
+ for(let i=0;i<11;i++){const b=document.createElement('button');b.className='hbs';b.dataset.i=i;b.innerHTML='<span class=hi></span>';row.appendChild(b)}
+ const more=document.createElement('button');more.className='hbs hbm';more.id='hbMore';more.textContent='⋯';row.appendChild(more);
+ wrap.appendChild(panel);wrap.appendChild(row);gw.appendChild(wrap);
+ let PEND=null;window.getPEND=()=>PEND;
+ const map=()=>{let m=LG('dz_hb',null);if(!Array.isArray(m)||m.length!==11)m=WI.slice(0,11);return m};
+ const setMap=m=>LS('dz_hb',m);
+ window.slotTap=function slotTap(i){
+  const m=map();
+  if(PEND){m[i]=PEND;PEND=null;setMap(m);renderPanel();return}
+  const id=m[i];
+  if(!id||!G.inv[id]){HANDACT();return}
+  if(WI.includes(id)){setW(WI.indexOf(id));return}
+  if(IT[id][0]=='Food'||IT[id][0]=='Medical'){useI(id);return}
+  if(id=='stone'||id=='wood'){placeBlock(id);return}note(IT[id][1]+' - USE IT FROM THE BAG','l')}
+ ;[...row.children].forEach((b,i)=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(i==11){panel.style.display=panel.style.display=='none'?'block':'none';renderPanel();return}slotTap(i)}));
+ panel.querySelector('#hpX').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();panel.style.display='none';PEND=null});
+ function renderPanel(){
+  const g=panel.querySelector('.hpG');
+  const ids=Object.keys(G.inv).filter(id=>G.inv[id]>0&&IT[id]);
+  g.innerHTML=ids.map(id=>'<button class="hpI'+(PEND===id?' on':'')+'" data-id="'+id+'">'+IT[id][2]+'<small>'+(G.inv[id]>1?'x'+G.inv[id]:'')+'</small></button>').join('')||'<span style="color:#aaa">NO ITEMS YET</span>';
+  [...g.querySelectorAll('.hpI')].forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.id;PEND=(PEND===id)?null:id;renderPanel()}));
+ }
+ setInterval(()=>{
+  const on=mode=='play'&&G&&!UI;wrap.style.display=on?'flex':'none';if(!on){panel.style.display='none';return}
+  if(panel.style.display!='none')renderPanel();
+  const m=map();
+  [...row.children].slice(0,11).forEach((b,i)=>{const id=m[i];const has=!!(id&&G.inv[id]);
+   b.classList.toggle('on',has&&WI.includes(id)&&G.cur===WI.indexOf(id));
+   b.classList.toggle('empty',!has);
+   b.classList.toggle('pend',!!PEND&&!has);
+   b.querySelector('.hi').textContent=has?IT[id][2]:(PEND?'+':'✋')});
+ },250);
+}catch(e){}})();
+
+// v76: DIG AND PLACE. The empty hand (✋) slot digs the block in front of you, or places a stone/wood block if there is nothing to dig.
+// Placed blocks block your movement and can be dug back. Blocks sit on a 1-metre grid.
+const PLACED=[];
+function blockMat(id){return new THREE.MeshStandardMaterial({color:id=='stone'?0x8a8f98:0x8a5a2a,roughness:.9})}
+function placeBlock(id){
+ if(!G||!G.inv[id]){note('YOU HAVE NO '+(id=='stone'?'STONE':'WOOD')+'. MINE OR CHOP FIRST','w');return}
+ const fx=-M.sin(yaw),fz=-M.cos(yaw);
+ const x=Math.round(pl.x+fx*2.2),z=Math.round(pl.z+fz*2.2);
+ if(M.hypot(x-pl.x,z-pl.z)<1.4){note('TOO CLOSE TO PLACE HERE','w');return}
+ if(PLACED.some(b=>b.x==x&&b.z==z)){note('THIS SPACE IS ALREADY USED','w');return}
+ const y=GY(x,z);
+ const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),blockMat(id));
+ m.position.set(x,y+.5,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);
+ const solid=[x-.5,z-.5,x+.5,z+.5];F.push(solid);
+ PLACED.push({x,z,m,id,solid});
+ G.inv[id]--;if(!G.inv[id])delete G.inv[id];
+ SND.step&&SND.step();note('PLACED '+(id=='stone'?'STONE':'WOOD')+' BLOCK','x')}
+function digBlock(){
+ const fx=-M.sin(yaw),fz=-M.cos(yaw);
+ const tx=pl.x+fx*1.8,tz=pl.z+fz*1.8;
+ let best=-1,bd=1.3;
+ PLACED.forEach((b,i)=>{const d=M.hypot(b.x-tx,b.z-tz);if(d<bd){bd=d;best=i}});
+ if(best<0)return false;
+ const b=PLACED[best];
+ scene.remove(b.m);b.m.geometry.dispose();
+ const k=F.indexOf(b.solid);if(k>=0)F.splice(k,1);
+ PLACED.splice(best,1);
+ G.inv[b.id]=(G.inv[b.id]||0)+1;
+ SND.hit&&SND.hit();note('DUG UP A '+(b.id=='stone'?'STONE':'WOOD')+' BLOCK','x');return true}
+function HANDACT(){
+ if(!G){return}
+ if(digBlock())return;
+ placeBlock(G.inv.stone?'stone':'wood')}
+
+// v77: HOLD to dig, TAP to place. Hold any of the 11 slots (or the ✋ empty slot) to dig the block in front of you, again and again.
+// A quick tap places a stone or wood block in front of you (or uses the item you tapped).
+(function(){try{
+ const row=document.getElementById('hbRow');if(!row)return;
+ [...row.children].slice(0,11).forEach((old,i)=>{
+  const b=old.cloneNode(true);old.parentNode.replaceChild(b,old);
+  let t0=0,holdTimer=null,digTimer=null,held=false,lastMsg=0;
+  const stop=()=>{clearTimeout(holdTimer);clearInterval(digTimer);holdTimer=digTimer=null};
+  b.addEventListener('pointerdown',e=>{
+   e.preventDefault();e.stopPropagation();
+   t0=Date.now();held=false;
+   holdTimer=setTimeout(()=>{
+    held=true;
+    const dig=()=>{if(!digBlock()&&Date.now()-lastMsg>1500){lastMsg=Date.now();note('NOTHING TO DIG HERE','l')}};
+    dig();digTimer=setInterval(dig,450);
+   },380);
+  });
+  const up=e=>{
+   e.preventDefault();e.stopPropagation();
+   const wasHeld=held;stop();
+   if(wasHeld){held=false;return}
+   // quick tap
+   const m=(function(){let x=LG('dz_hb',null);if(!Array.isArray(x)||x.length!==11)x=WI.slice(0,11);return x})();
+   const id=m[i];
+   if(window.getPEND&&window.getPEND()){ if(window.slotTap)window.slotTap(i); return }
+   if(id&&(id=='stone'||id=='wood')&&G.inv[id]){placeBlock(id);return}
+   if(!id||!G.inv[id]){placeBlock(G.inv.stone?'stone':'wood');return}
+   if(window.slotTap)window.slotTap(i);
+  };
+  b.addEventListener('pointerup',up);
+  b.addEventListener('pointercancel',()=>{stop();held=false});
+  b.addEventListener('pointerleave',()=>{if(held){stop();held=false}});
+ });
+}catch(e){}})();
+
+// v78: placed blocks are saved with your single-player game and rebuilt when you continue.
+(function(){
+ function makeBlock(x,z,id,lvl){
+  const y=GY(x,z);
+  const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),blockMat(id));
+  m.position.set(x,y+.5+(lvl||0),z);m.castShadow=true;m.receiveShadow=true;scene.add(m);
+  const solid=[x-.5,z-.5,x+.5,z+.5];F.push(solid);
+  return {x,z,m,id,solid,lvl:lvl||0,base:y}}
+ function clearBlocks(){
+  for(const b of PLACED){scene.remove(b.m);try{b.m.geometry.dispose()}catch(e){};const k=F.indexOf(b.solid);if(k>=0)F.splice(k,1)}
+  PLACED.length=0}
+ const _save=save;
+ save=function(q){try{if(G)G.blocks=PLACED.map(b=>({x:b.x,z:b.z,id:b.id,lvl:b.lvl||0}))}catch(e){}return _save.apply(this,arguments)};
+ const _begin=begin;
+ begin=function(){const r=_begin.apply(this,arguments);
+  try{clearBlocks();if(G&&Array.isArray(G.blocks)){for(const s of G.blocks){if(s&&typeof s.x=='number')PLACED.push(makeBlock(s.x,s.z,s.id,s.lvl||0))}}refreshSolids()}catch(e){}
+  return r};
+})();
+
+// v79: STACKING. Placing onto a cell that already has a block stacks a new block on top (up to 4 high).
+// Digging takes the top block of that cell first. Stacked blocks are walls you cannot walk through.
+function makeBlockG(x,z,id,lvl){
+ const y=GY(x,z);
+ const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),blockMat(id));
+ m.position.set(x,y+.5+lvl,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);
+ const solid=[x-.5,z-.5,x+.5,z+.5];F.push(solid);
+ return {x,z,m,id,solid,lvl}}
+function placeBlock(id){
+ if(!G||!G.inv[id]){note('YOU HAVE NO '+(id=='stone'?'STONE':'WOOD')+'. MINE OR CHOP FIRST','w');return}
+ const fx=-M.sin(yaw),fz=-M.cos(yaw);
+ const x=Math.round(pl.x+fx*2.2),z=Math.round(pl.z+fz*2.2);
+ if(M.hypot(x-pl.x,z-pl.z)<1.4){note('TOO CLOSE TO PLACE HERE','w');return}
+ const here=PLACED.filter(b=>b.x==x&&b.z==z);
+ const lvl=here.length?Math.max(...here.map(b=>b.lvl))+1:0;
+ if(lvl>=4){note('THIS COLUMN IS ALREADY 4 BLOCKS HIGH','w');return}
+ PLACED.push(makeBlockG(x,z,id,lvl));refreshSolids();
+ G.inv[id]--;if(!G.inv[id])delete G.inv[id];
+ SND.step&&SND.step();note('PLACED '+(id=='stone'?'STONE':'WOOD')+' BLOCK'+(lvl?' (LAYER '+(lvl+1)+')':''),'x')}
+function digBlock(){
+ const fx=-M.sin(yaw),fz=-M.cos(yaw);
+ const tx=pl.x+fx*1.8,tz=pl.z+fz*1.8;
+ let bestI=-1,bestD=1.3,bestL=-1;
+ PLACED.forEach((b,i)=>{const d=M.hypot(b.x-tx,b.z-tz);if(d<bestD+.01){if(d<bestD-.3||b.lvl>bestL){bestD=d;bestI=i;bestL=b.lvl}}});
+ if(bestI<0)return false;
+ const x=PLACED[bestI].x,z=PLACED[bestI].z;
+ let top=-1,topL=-1;PLACED.forEach((b,i)=>{if(b.x==x&&b.z==z&&b.lvl>topL){topL=b.lvl;top=i}});
+ const b=PLACED[top];
+ scene.remove(b.m);b.m.geometry.dispose();
+ const k=F.indexOf(b.solid);if(k>=0)F.splice(k,1);
+ PLACED.splice(top,1);refreshSolids();
+ G.inv[b.id]=(G.inv[b.id]||0)+1;
+ SND.hit&&SND.hit();note('DUG UP A '+(b.id=='stone'?'STONE':'WOOD')+' BLOCK','x');return true}
+
+// v80: STANDING ON BLOCKS. The top block of each column is walkable (you can step or jump onto it, then stand on it).
+// Lower blocks stay solid walls. The ground height is the top of the block under you.
+function refreshSolids(){
+ const tops={};
+ for(const b of PLACED){const k=b.x+','+b.z;if(!tops[k]||b.lvl>tops[k].lvl)tops[k]=b}
+ for(const b of PLACED){
+  const isTop=tops[b.x+','+b.z]===b;const has=F.indexOf(b.solid)>=0;
+  if(!isTop&&!has)F.push(b.solid);
+  if(isTop&&has)F.splice(F.indexOf(b.solid),1);
+ }}
+function ROCKH(x,z,h){
+ for(const r of ROCKS_LIST()){if(M.hypot(x-r[0],z-r[1])<r[2]+.4){const top=WLEVEL()+.7;if(top>h)return top}}
+ let out=h;
+ for(const b of PLACED){if(M.abs(x-b.x)<=.5&&M.abs(z-b.z)<=.5){const top=(b.base!==undefined?b.base:h)+b.lvl+1;if(top>out)out=top}}
+ return out}

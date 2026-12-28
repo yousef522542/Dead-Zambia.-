@@ -329,3 +329,21 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #oxy.low i{background:#ff2a2a}
 
 /* v68: cinematic vignette over the game (does not block touches) */
+
+/* v75: smaller hotbar, ⋯ button, item panel, ammo counter moved up from the bottom */
+#hotbar{display:none;position:fixed;left:50%;bottom:4px;transform:translateX(-50%);z-index:250;flex-direction:column;align-items:center;gap:3px}
+#hbRow{display:flex;gap:2px;padding:2px;background:#000;border:1px solid #ff2a2a;border-radius:8px}
+.hbs{width:28px!important;height:28px!important;min-width:0!important;padding:0!important;background:#2e2e32!important;border:1px solid #000!important;color:#fff;font:11px Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+.hbs .hi{font-size:14px;line-height:1}
+.hbs.on{background:#ff2a2a!important}
+.hbs.empty{opacity:.45}
+.hbs.pend{outline:2px dashed #ff2a2a;outline-offset:1px}
+.hbm{font-size:16px!important;font-weight:700}
+#hbPanel{background:#000;border:1px solid #ff2a2a;border-radius:8px;padding:4px;width:min(360px,80vw);max-height:120px;overflow-y:auto;color:#fff;margin-bottom:4px;touch-action:pan-y}
+.hpH{font-size:9px;color:#ff2a2a;display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.hpH button{background:#2e2e32;color:#fff;border:1px solid #000;border-radius:4px;font-size:10px;padding:2px 6px}
+.hpG{display:flex;flex-wrap:wrap;gap:3px}
+.hpI{width:34px;height:34px;background:#17171a;border:1px solid #000;border-radius:5px;color:#fff;font-size:16px;padding:0;position:relative}
+.hpI small{position:absolute;bottom:0;right:1px;font-size:7px;color:#fff}
+.hpI.on{background:#ff2a2a}
+#wi{bottom:44px!important;top:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;font-size:11px!important;text-align:center}
