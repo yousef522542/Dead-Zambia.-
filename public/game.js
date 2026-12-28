@@ -1290,3 +1290,18 @@ function ROCKH(x,z,h){
  let out=h;
  for(const b of PLACED){if(M.abs(x-b.x)<=.5&&M.abs(z-b.z)<=.5){const top=(b.base!==undefined?b.base:h)+b.lvl+1;if(top>out)out=top}}
  return out}
+
+// v81: SAFE GROUND. Ground height checks can never crash the game or loop forever (the loading screen was getting stuck).
+var ROCKH_BUSY=0;
+function ROCKH(x,z,h){
+ if(ROCKH_BUSY>2)return h;
+ ROCKH_BUSY++;
+ try{
+  const rl=ROCKS_LIST();
+  for(const r of rl){if(M.hypot(x-r[0],z-r[1])<r[2]+.4){let wl=-99;try{wl=WLEVEL()}catch(e){}const top=wl+.7;if(top>h)return top}}
+  let out=h;
+  if(typeof PLACED!=='undefined'){for(const b of PLACED){if(M.abs(x-b.x)<=.5&&M.abs(z-b.z)<=.5){const top=(b.base!==undefined?b.base:h)+b.lvl+1;if(top>out)out=top}}}
+  return out;
+ }catch(e){return h}
+ finally{ROCKH_BUSY--}
+}
