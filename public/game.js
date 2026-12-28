@@ -1043,13 +1043,13 @@ function inRiver(x,z){return M.abs(x-RV(z))<12}
 function inWater(){if(!pl||!inRiver(pl.x,pl.z))return false;if(ROCKS_LIST().some(r=>M.hypot(pl.x-r[0],pl.z-r[1])<r[2]+.2))return false;return GY(pl.x,pl.z)<WLEVEL()-.2}
 (function(){
  // water surface + stepping rocks (built once the world exists)
- const tryBuild=()=>{if(WATER_BUILT||typeof scene==='undefined'||!scene||typeof GY!=='function')return;WATER_BUILT=1;
+ const tryBuild=()=>{if(true)return;if(WATER_BUILT||typeof scene==='undefined'||!scene||typeof GY!=='function'||mode!='play'||!G)return;WATER_BUILT=1;
   const wm=new THREE.MeshStandardMaterial({color:0x2a6f9a,transparent:true,opacity:.62,roughness:.15,metalness:.2});
-  for(let z=-100;z<=100;z+=4){const m=new THREE.Mesh(new THREE.BoxGeometry(1,.05,1),wm);m.scale.set(22,1,4.2);m.position.set(RV(z),WLEVEL(),z);scene.add(m)}
+  for(let z=-100;z<=100;z+=6){const m=new THREE.Mesh(new THREE.BoxGeometry(1,.05,1),wm);m.scale.set(22,1,6.3);m.position.set(RV(z),WLEVEL(),z);scene.add(m)}
   const rm=new THREE.MeshStandardMaterial({color:0x6b6660,roughness:.9});
   for(const r of ROCKS_LIST()){const m=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.6,2.2),rm);m.position.set(r[0],WLEVEL()+.1,r[1]);scene.add(m)}
  };
- setTimeout(tryBuild,1200);setTimeout(tryBuild,3000);
+ setInterval(tryBuild,1000);
  // oxygen HUD bar
  const gw=document.getElementById('gw')||document.body;
  const ox=document.createElement('div');ox.id='oxy';ox.innerHTML='<span>OXYGEN</span><div><i></i></div>';gw.appendChild(ox);
@@ -1109,86 +1109,3 @@ function inWater(){if(!pl||!inRiver(pl.x,pl.z))return false;if(ROCKS_LIST().some
  },2000);
 })();
 
-// v68: lighting and atmosphere. Soft distance fog that follows the time of day, and a cinematic vignette at the screen edges.
-(function(){
- const tick=()=>{
-  if(typeof scene==='undefined'||!scene||typeof THREE==='undefined')return;
-  if(!scene.fog){scene.fog=new THREE.FogExp2(0x9fb8c8,.0105)}
-  const d=(typeof dayF==='number')?dayF:1;
-  const day=new THREE.Color(0x9fb8c8),night=new THREE.Color(0x1a2330);
-  scene.fog.color.copy(night).lerp(day,M.max(0,M.min(1,d)));
-  scene.fog.density=d>.5?.0095:.0135;
- };
- setInterval(tick,700);
-})();
-
-// v69: logical particle effects. Chips and dust when you chop wood or mine stone, splashes when you enter the river.
-(function(){
- const FX_ITEMS={wood:'wood',stone:'stone',ore:'ore',coal:'coal',fiber:'fiber'};
- const _add=add;
- add=function(id,n){
-  try{if(FX_ITEMS[id]&&mode=='play'&&pl&&typeof fxs==='function'&&typeof THREE!=='undefined'){
-    const fx=-M.sin(yaw),fz=-M.cos(yaw);
-    const p=new THREE.Vector3(pl.x+fx*1.8,GY(pl.x+fx*1.8,pl.z+fz*1.8)+.8,pl.z+fz*1.8);
-    if(id=='wood')fxs('d',p,10,2.5,.7);   // wood chips
-    else if(id=='fiber')fxs('d',p,6,1.5,.5); // grass bits
-    else fxs('d',p,12,2.2,.8);            // rock dust and sparks
-  }}catch(e){}
-  return _add.apply(this,arguments)};
- let wasW=0;
- setInterval(()=>{
-  try{if(mode!='play'||!G||typeof inWater!=='function'||typeof fxs!=='function')return;
-   const w=inWater();
-   if(w&&!wasW&&pl){const p=new THREE.Vector3(pl.x,WLEVEL()+.1,pl.z);fxs('d',p,18,3,.9)}
-   wasW=w;
-  }catch(e){}
- },200);
-})();
-
-// v70: better water. The river surface gently rises and falls, shimmers, and is a clearer blue.
-(function(){
- let W=[];
- setTimeout(()=>{try{if(typeof scene==='undefined'||!scene)return;
-   scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.transparent&&o.material.color&&o.material.color.getHex()==0x2a6f9a){o.material.color.setHex(0x2f9bc9);W.push(o)}});
- }catch(e){}},4500);
- setInterval(()=>{
-  if(!W.length||typeof WLEVEL!=='function')return;
-  const t=Date.now();const base=WLEVEL();
-  for(const o of W){o.position.y=base+.035*Math.sin(t/650+o.position.z*.35)+.01;o.material.opacity=.52+.12*Math.sin(t/950+o.position.x*.18)}
- },90);
-})();
-
-// v71: SHADOWS and WATER REFLECTIONS.
-// Shadows: soft PCF shadows, sharper shadow map on high quality, and a shadow box that covers the area around you.
-// Reflections: the river surface reflects the sky and nearby trees, refreshed every few seconds (off on low quality).
-(function(){
- let shadowDone=0,cube=null,cubeCam=null,WR=[],lastCube=0;
- setInterval(()=>{try{
-  if(typeof renderer==='undefined'||!renderer||typeof scene==='undefined'||!scene||typeof sun==='undefined'||!sun||typeof THREE==='undefined')return;
-  // 1) shadows (done once; rebuilt when quality changes)
-  const want=(S.gfx>=2?2048:1024)+'|'+S.gfx;
-  if(shadowDone!==want&&S.gfx>0){
-   shadowDone=want;
-   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-   sun.castShadow=true;sun.shadow.mapSize.set(S.gfx>=2?2048:1024,S.gfx>=2?2048:1024);
-   const c=sun.shadow.camera;c.left=-45;c.right=45;c.top=45;c.bottom=-45;c.near=.5;c.far=260;c.updateProjectionMatrix();
-   sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=3;
-   if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
-  }
-  if(S.gfx===0){renderer.shadowMap.enabled=false}
-  // 2) water reflections
-  if(!WR.length&&Date.now()>5000){scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.transparent&&o.material.color&&o.material.color.getHex()==0x2f9bc9)WR.push(o)})}
-  if(!WR.length)return;
-  if(!cube){cube=new THREE.WebGLCubeRenderTarget(64);cubeCam=new THREE.CubeCamera(.5,400,cube);scene.add(cubeCam);
-    for(const o of WR){o.material.envMap=cube.texture;o.material.envMapIntensity=.9;o.material.metalness=.45;o.material.roughness=.08;o.material.needsUpdate=true}}
-  const now=Date.now();
-  if(S.gfx>=1&&mode=='play'&&!UI&&ADR_OK()&&now-lastCube>2500&&pl){
-   lastCube=now;
-   WR.forEach(o=>o.visible=false);
-   cubeCam.position.set(pl.x,WLEVEL()+.3,pl.z);
-   cubeCam.update(renderer,scene);
-   WR.forEach(o=>o.visible=true);
-  }
- }catch(e){}},700);
- function ADR_OK(){return (window.ADR||1)>=.8}
-})();

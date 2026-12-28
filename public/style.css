@@ -329,4 +329,3 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #oxy.low i{background:#ff2a2a}
 
 /* v68: cinematic vignette over the game (does not block touches) */
-#gw::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:40;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
