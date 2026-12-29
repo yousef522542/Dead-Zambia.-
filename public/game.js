@@ -1695,3 +1695,104 @@ function openSessions(){
  p.querySelector('.sesL').innerHTML=list.length?list.map(s=>'<div class=sesI><span>['+(s.mode=='mp'?'MULTI':'SOLO')+'] '+s.name+' - DAY '+(s.day||1)+' - '+new Date(s.updated).toLocaleString()+'</span><button onclick="loadSession(\''+s.id+'\')">CONTINUE</button><button onclick="deleteSession(\''+s.id+'\')">DELETE</button></div>').join(''):'<p style="color:#fff">NO SAVED GAMES YET. START A NEW GAME.</p>';
  op('ses')}
 setInterval(()=>{try{if(MP.on&&LAST_HOST&&G&&G.hp>0)sesSave(G,'mp')}catch(e){}},60000);
+
+// v94: QUALITY PACK (light version, safe for phones). Filmic tone mapping, a soft sky gradient, a colour grade,
+// and soft shadows only on high quality on a computer. Frame-rate protection (ADR) stays on.
+(function(){
+ let done=0;
+ setInterval(()=>{try{
+  if(done||typeof renderer==='undefined'||!renderer||typeof scene==='undefined'||!scene||typeof THREE==='undefined')return;
+  if(mode!='play'||!G)return;
+  done=1;
+  // 1) filmic tone mapping (richer highlights, softer shadows)
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.12;
+  // 2) colour grade on the final image (very cheap)
+  renderer.domElement.style.filter='contrast(1.07) saturate(1.12) brightness(1.02)';
+  // 3) soft sky gradient as the background (HDRI-style, but drawn in code)
+  const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d');
+  const gr=x.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#2d4f72');gr.addColorStop(.55,'#8fb6d6');gr.addColorStop(1,'#d6e4ee');
+  x.fillStyle=gr;x.fillRect(0,0,4,256);
+  const tex=new THREE.CanvasTexture(c);tex.magFilter=THREE.LinearFilter;scene.background=tex;
+  // 4) soft shadows (desktop, high quality only)
+  if(!isM()&&S.gfx>=2&&typeof sun!=='undefined'&&sun){
+   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+   sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=3;
+   if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+  }
+ }catch(e){}},1000);
+})();
+
+// v95: NORMAL and ROUGHNESS maps, made in code (no image files). Applied to trees and rocks: the surface gets fine bumps and
+// varied shine. Built once at a small size so it stays light.
+(function(){
+ let done=0,NT=null,RT=null;
+ const hsh=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
+ const vnoise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
+   const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+   const a=hsh(xi,yi),b=hsh(xi+1,yi),c=hsh(xi,yi+1),d=hsh(xi+1,yi+1);
+   return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+ const H=(x,y)=>vnoise(x*.09,y*.09)*.65+vnoise(x*.23,y*.23)*.35;
+ function makeTex(){
+  const S=128;
+  const nc=document.createElement('canvas');nc.width=nc.height=S;const nx=nc.getContext('2d');const ni=nx.createImageData(S,S);
+  const rc=document.createElement('canvas');rc.width=rc.height=S;const rx=rc.getContext('2d');const ri=rx.createImageData(S,S);
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+   const dx=(H(x+1,y)-H(x-1,y))*4,dy=(H(x,y+1)-H(x,y-1))*4;
+   let nxv=-dx,nyv=-dy,nzv=1;const l=Math.hypot(nxv,nyv,nzv);nxv/=l;nyv/=l;nzv/=l;
+   const o=(y*S+x)*4;
+   ni.data[o]=(nxv*.5+.5)*255;ni.data[o+1]=(nyv*.5+.5)*255;ni.data[o+2]=(nzv*.5+.5)*255;ni.data[o+3]=255;
+   const r=H(x,y);const g=Math.round((.55+.35*r)*255);
+   ri.data[o]=0;ri.data[o+1]=g;ri.data[o+2]=0;ri.data[o+3]=255;
+  }
+  nx.putImageData(ni,0,0);rx.putImageData(ri,0,0);
+  NT=new THREE.CanvasTexture(nc);NT.wrapS=NT.wrapT=THREE.RepeatWrapping;NT.repeat.set(2,2);
+  RT=new THREE.CanvasTexture(rc);RT.wrapS=RT.wrapT=THREE.RepeatWrapping;RT.repeat.set(2,2);
+ }
+ setInterval(()=>{try{
+  if(done||mode!='play'||!G||typeof TM==='undefined'||!TM)return;
+  if(S.gfx<1)return;
+  done=1;makeTex();
+  for(const o of [TM,TL,(typeof RK!=='undefined'?RK:null)]){
+   if(!o||!o.material)continue;
+   const m=o.material;
+   m.normalMap=NT;m.normalScale=new THREE.Vector2(.6,.6);
+   m.roughnessMap=RT;m.roughness=1;m.needsUpdate=true;
+  }
+ }catch(e){}},1500);
+})();
+
+// v96: the CRAFT button under the slots is replaced by a ⋯ button in the middle of the bottom (it opens your items to arrange them).
+// New GOLD PICKAXE (craft from cave gold) that gives extra materials. Smoother procedural-noise texture for all blocks and items.
+(function(){try{
+ const w=document.getElementById('hotbar');
+ const cb=document.getElementById('hbCraft');if(cb)cb.remove();
+ if(w&&!document.getElementById('hbDots')){
+  const d=document.createElement('button');d.id='hbDots';d.textContent='⋯';w.appendChild(d);
+  d.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const m=document.getElementById('hbMore');if(m)m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:false}))});
+ }
+}catch(e){}})();
+IT.pick_g=['Tools','Gold Pickaxe','⛏️','A golden pickaxe. Gives one extra material every time you mine or chop.'];
+CI.gold='🥇';CI.copper='🟠';CI.silver='⚪';
+CR.push('PICKAXES',['pick_g',1,{gold:4,wood:4}]);
+(function(){
+ const _add=add;
+ add=function(id,n){
+  if(G&&G.inv&&G.inv.pick_g&&mode=='play'&&['wood','stone','ore','coal','copper','silver','gold'].includes(id))n=(n||1)+1;
+  return _add.call(this,id,n)};
+})();
+// procedural noise texture (several layers of smooth noise), replaces the flat speckle used by blocks and items
+(function(){try{
+ if(typeof T1==='undefined'||!T1)return;
+ const S=128,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),im=x.createImageData(S,S);
+ const h=(a,b)=>{const n=Math.sin(a*127.1+b*311.7)*43758.5453;return n-Math.floor(n)};
+ const vn=(a,b,p)=>{const xi=Math.floor(a),yi=Math.floor(b),xf=a-xi,yf=b-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  const w=k=>((k%p)+p)%p;
+  const A=h(w(xi),w(yi)),B=h(w(xi+1),w(yi)),C=h(w(xi),w(yi+1)),D=h(w(xi+1),w(yi+1));
+  return A+(B-A)*u+(C-A)*v+(A-B-C+D)*u*v};
+ for(let y=0;y<S;y++)for(let X=0;X<S;X++){
+  const n=vn(X/32,y/32,4)*.45+vn(X/16,y/16,8)*.30+vn(X/8,y/8,16)*.17+h(X,y)*.08;
+  const v=Math.round(160+n*95);const o=(y*S+X)*4;im.data[o]=v;im.data[o+1]=v;im.data[o+2]=v;im.data[o+3]=255}
+ x.putImageData(im,0,0);
+ T1.image=c;T1.needsUpdate=true;
+}catch(e){}})();

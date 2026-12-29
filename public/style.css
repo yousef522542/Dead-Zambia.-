@@ -394,3 +394,8 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #ses .bk{position:sticky;top:0;z-index:4;background:#000!important;border:2px solid #444!important;color:#fff!important}
 .sesI{display:flex;align-items:center;gap:6px;justify-content:space-between;border-bottom:1px solid #222;padding:8px 0;color:#fff;font-size:12px}
 .sesI button{background:#3a3a3e;color:#fff;border:1px solid #000;border-radius:5px;padding:5px 8px;font-size:11px}
+
+/* v96: ⋯ under the slots, centred; no CRAFT button; the slot ⋯ is hidden */
+#hbMore{display:none!important}
+#hbDots{background:#3a3a3e;color:#ececec;border:1px solid #000;border-radius:14px;width:64px;height:24px;font:700 18px/1 Tahoma,Arial,sans-serif;margin-top:4px;padding:0}
+#hotbar{left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important}
