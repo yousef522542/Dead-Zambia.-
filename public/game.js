@@ -24,8 +24,8 @@ const SND={ui:()=>tn(660,.08,.15,'square'),shot:i=>{const s=SSND[i]||[.2,2500];i
 ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,ainit));
 setInterval(()=>{if(!AC||mode!='play'||UI)return;if(dayF>.5){if(R()<.5){tn(2400+R()*900,.07,.05,'sine',3600);setTimeout(()=>tn(3000,.06,.05,'sine',3800),120)}}else if(R()<.6)for(let i=0;i<5;i++)setTimeout(()=>tn(4300,.03,.015,'square'),i*60)},1500);
 // ---------- data
-const WP=[{n:'COLT PISTOL',mg:12,dm:28,rt:.28,au:0,pl:1,sp:.012,rc:.5,rg:90,am:'ammo_p',rl:1.1},{n:'SHOTGUN',mg:6,dm:14,rt:.85,au:0,pl:8,sp:.07,rc:1.4,rg:35,am:'ammo_s',rl:2.2},{n:'ASSAULT RIFLE',mg:30,dm:20,rt:.1,au:1,pl:1,sp:.02,rc:.35,rg:110,am:'ammo_a',rl:1.8},{n:'SNIPER RIFLE',mg:5,dm:130,rt:1.1,au:0,pl:1,sp:.002,rc:1.2,rg:230,am:'ammo_h',rl:2.4},{n:'MACHINE PISTOL',mg:25,dm:13,rt:.07,au:1,pl:1,sp:.035,rc:.25,rg:70,am:'ammo_p',rl:1.5},{n:'MAGNUM',mg:6,dm:62,rt:.55,au:0,pl:1,sp:.01,rc:.9,rg:100,am:'ammo_p',rl:2},{n:'COMBAT KNIFE',mg:0,dm:40,rt:.5,au:0,pl:0,sp:0,rc:.3,rg:2.6,am:'none',rl:0,melee:1},{n:'DOUBLE-BARREL',mg:2,dm:20,rt:.45,au:0,pl:12,sp:.09,rc:2.0,rg:28,am:'ammo_s',rl:2.6},{n:'AK-47',mg:30,dm:28,rt:.12,au:1,pl:1,sp:.03,rc:.5,rg:120,am:'ammo_a',rl:2.0},{n:'GLOCK 17',mg:17,dm:20,rt:.14,au:0,pl:1,sp:.015,rc:.3,rg:80,am:'ammo_p',rl:1.0},{n:'MP5',mg:30,dm:15,rt:.075,au:1,pl:1,sp:.028,rc:.2,rg:80,am:'ammo_p',rl:1.7},{n:'RPG-7',mg:1,dm:0,rt:1.6,au:0,pl:1,sp:0,rc:1.5,rg:160,am:'ammo_r',rl:3,rpg:1}];
-const WI=['pistol','shotgun','rifle','hunter','smg','magnum','knife','dbl','ak','glock','mp5','rpg'],AR=[{n:'BASIC VEST',r:.25,dur:60},{n:'TACTICAL VEST',r:.4,dur:100},{n:'MILITARY ARMOR',r:.55,dur:150},{n:'LEATHER CLOTHING',r:.2,dur:50},{n:'WOODEN ARMOR',r:.3,dur:80},{n:'IRON ARMOR',r:.5,dur:140}];
+const WP=[{n:'COLT PISTOL',mg:12,dm:28,rt:.28,au:0,pl:1,sp:.012,rc:.5,rg:90,am:'ammo_p',rl:1.1},{n:'SHOTGUN',mg:6,dm:14,rt:.85,au:0,pl:8,sp:.07,rc:1.4,rg:35,am:'ammo_s',rl:2.2},{n:'ASSAULT RIFLE',mg:30,dm:20,rt:.1,au:1,pl:1,sp:.02,rc:.35,rg:110,am:'ammo_a',rl:1.8},{n:'SNIPER RIFLE',mg:5,dm:130,rt:1.1,au:0,pl:1,sp:.002,rc:1.2,rg:230,am:'ammo_h',rl:2.4},{n:'MACHINE PISTOL',mg:25,dm:13,rt:.07,au:1,pl:1,sp:.035,rc:.25,rg:70,am:'ammo_p',rl:1.5},{n:'MAGNUM',mg:6,dm:62,rt:.55,au:0,pl:1,sp:.01,rc:.9,rg:100,am:'ammo_p',rl:2},{n:'COMBAT KNIFE',mg:0,dm:40,rt:.5,au:0,pl:0,sp:0,rc:.3,rg:2.6,am:'none',rl:0,melee:1},{n:'DOUBLE-BARREL',mg:2,dm:20,rt:.45,au:0,pl:12,sp:.09,rc:2.0,rg:28,am:'ammo_s',rl:2.6},{n:'AK-47',mg:30,dm:28,rt:.12,au:1,pl:1,sp:.03,rc:.5,rg:120,am:'ammo_a',rl:2.0},{n:'GLOCK 17',mg:17,dm:20,rt:.14,au:0,pl:1,sp:.015,rc:.3,rg:80,am:'ammo_p',rl:1.0},{n:'MP5',mg:30,dm:15,rt:.075,au:1,pl:1,sp:.028,rc:.2,rg:80,am:'ammo_p',rl:1.7},{n:'RPG-7',mg:1,dm:0,rt:1.6,au:0,pl:1,sp:0,rc:1.5,rg:160,am:'ammo_r',rl:3,rpg:1},{n:'PICKAXE',mg:0,dm:0,rt:.45,au:0,pl:1,sp:0,rc:0,rg:3.5,am:'none',rl:0,melee:1,pick:1}];
+const WI=['pistol','shotgun','rifle','hunter','smg','magnum','knife','dbl','ak','glock','mp5','rpg','pick_w'],AR=[{n:'BASIC VEST',r:.25,dur:60},{n:'TACTICAL VEST',r:.4,dur:100},{n:'MILITARY ARMOR',r:.55,dur:150},{n:'LEATHER CLOTHING',r:.2,dur:50},{n:'WOODEN ARMOR',r:.3,dur:80},{n:'IRON ARMOR',r:.5,dur:140}];
 const IT={pistol:['Weapons','Colt Pistol','🔫','Reliable sidearm. 12-round magazine.'],shotgun:['Weapons','Shotgun','💥','Devastating up close. 6 shells.'],rifle:['Weapons','Assault Rifle','🔫','Automatic fire. 30 rounds.'],hunter:['Weapons','Sniper Rifle','🎯','Long-range sniper. 5 rounds. RIGHT MOUSE to zoom.'],
 dbl:['Weapons','Double-Barrel','💥','Two huge blasts. 2 shells, slow reload.'],ak:['Weapons','AK-47','🔫','Hard-hitting assault rifle with strong recoil.'],glock:['Weapons','Glock 17','🔫','Fast semi-auto pistol. 17 rounds.'],mp5:['Weapons','MP5','🔫','Controllable SMG, uses pistol ammo.'],knife:['Weapons','Hands / Sword','✊','Punch with bare hands, or swing your best sword. Hits from behind deal triple damage. Key 7.'],smg:['Weapons','Machine Pistol','🔫','Rapid fire, uses pistol ammo. 25 rounds.'],magnum:['Weapons','Magnum','🔫','Heavy revolver, uses pistol ammo. 6 rounds.'],steak:['Food','Steak','🥩','Restores 40 hunger.'],chips:['Food','Chips','🍟','Restores 12 hunger.'],cola:['Water','Energy Drink','🥤','Restores 20 thirst and full stamina.'],adrenaline:['Medical Supplies','Adrenaline','⚡','+30 health and infinite stamina for 25s.'],repair:['Materials','Armor Repair Kit','🛠️','Repairs 50 armor durability.'],ammo_p:['Ammunition','Pistol Rounds','•','Ammo for Colt, Machine Pistol and Magnum.'],ammo_s:['Ammunition','Shotgun Shells','•','Ammo for the Shotgun.'],ammo_a:['Ammunition','Rifle Rounds','•','Ammo for the Assault Rifle.'],ammo_h:['Ammunition','Sniper Rounds','•','Ammo for the Sniper Rifle.'],
 apple:['Food','Apple','🍎','Restores 15 hunger.'],banana:['Food','Banana','🍌','Restores 18 hunger.'],cake:['Food','Cake','🍰','Restores 30 hunger.'],bread:['Food','Bread','🍞','Restores 25 hunger.'],juice:['Water','Juice','🧃','Restores 28 thirst.'],syringe:['Medical Supplies','Healing Injection','💉','Restores 45 health instantly.'],food:['Food','Canned Food','🥫','Restores 35 hunger.'],water:['Water','Water Bottle','💧','Restores 40 thirst.'],bandage:['Medical Supplies','Bandage','🩹','Restores 25 health.'],medkit:['Medical Supplies','Medkit','🧰','Restores 70 health.'],
@@ -44,7 +44,7 @@ function award(k,xp,l){const c=PR.cl[G.sid]||(PR.cl[G.sid]={});if(c[k])return;c[
 function note(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;const n=$('nt');n.appendChild(d);while(n.children.length>5)n.removeChild(n.firstChild);setTimeout(()=>d.remove(),3500)}
 const op=i=>$(i).style.display='flex',cp=i=>$(i).style.display='none';
 // ---------- state
-const mk=d=>({v:2,sid:Date.now(),df:d,t:8,hp:100,sta:100,hun:90,thi:90,bat:100,arm:null,cur:6,fl:0,inv:{knife:1,pick_w:1},mag:[12,0,0,0,0,0,0,0,0,0,0,1],nav:null,disc:{},op:{},od:{},nd:0,kills:0,items:0,xpe:0,fin:0,lc:0,pos:null,sl:0});
+const mk=d=>({v:2,sid:Date.now(),df:d,t:8,hp:100,sta:100,hun:90,thi:90,bat:100,arm:null,cur:6,fl:0,inv:{knife:1,pick_w:1},mag:[12,0,0,0,0,0,0,0,0,0,0,1,0],nav:null,disc:{},op:{},od:{},nd:0,kills:0,items:0,xpe:0,fin:0,lc:0,pos:null,sl:0});
 const validG=s=>s&&typeof s=='object'&&s.v==2&&s.inv&&typeof s.t=='number'&&typeof s.hp=='number'&&Array.isArray(s.mag)&&s.mag.length>=4&&s.disc&&s.op&&s.od;
 const dayN=()=>M.min(10,M.floor((G.t-6)/24)+1);
 function showMenu(){mode='menu';UI=null;$('c').style.display='none';$('hud').style.display='none';$('vg').style.display='none';$('mc').style.display='none';op('menu');['pause','inv','map','vic','dead','set','shop','about','mp'].forEach(cp);const s=LG('dz_save',null),ok=validG(s);$('bc').textContent='CONTINUE GAME'+(ok?'  (DAY '+p2(M.min(10,M.max(1,M.floor((s.t-6)/24)+1)))+')':'');
@@ -86,7 +86,7 @@ function edBack(){if(dirty)askC('LEAVE WITHOUT SAVING? YOUR CHANGES WILL BE LOST
 function setBack(){if(mode=='play')closeUI();else cp('set')}
 function sv(k,v){S[k]=+v;const e=$('v_'+k);if(e)e.textContent=v;LS('dz_set2',S);avol();applyFps();if(renderer){rs();applyQ()}mctl()}
 // ---------- world data
-let sd=1337;const rr=()=>{sd=(sd+0x6D2B79F5)|0;let t=M.imul(sd^sd>>>15,1|sd);t=t+M.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let sd=(parseInt(localStorage.getItem('dz_seed')||'1337',10)||1337);const rr=()=>{sd=(sd+0x6D2B79F5)|0;let t=M.imul(sd^sd>>>15,1|sd);t=t+M.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const WR=300,VX=2.5,NC=240,RV=z=>60+35*M.sin(z/55);
 const BS=[[-62,8,34,22,9,'hosp',4,12],[-30,-75,26,16,7,'lib',0,3],[-18,-12,7,6,3,'house',1,2],[15,-14,7,6,3,'house',1,2],[-14,18,7,6,3,'house',1,2],[18,16,7,6,3,'house',1,2],[0,-28,8,6,3,'house',1,2],[3,34,7,6,3,'house',0,2],[32,0,7,6,3,'house',1,2],[-34,-30,7,6,3,'house',0,2],
 [-120,-40,7,6,3,'cabin',1,2],[110,60,7,6,3,'cabin',1,2],[160,30,7,6,3,'cabin',1,2],[-100,150,7,6,3,'cabin',1,2],[-170,-110,7,6,3,'cabin',1,2],[5,-130,7,6,3,'cabin',1,2],[110,-130,7,6,3,'cabin',1,2],[-150,100,7,6,3,'cabin',1,2],[130,140,7,6,3,'cabin',1,2],[-60,-170,7,6,3,'cabin',1,2],[150,-150,7,6,3,'cabin',1,2],[-190,-30,8,8,3.4,'cave',0,2],[-20,60,16,12,5,'police',0,5],[45,-55,14,10,4,'gas',0,3],[-120,60,14,18,8,'church',0,4],[110,-20,18,12,6,'farm',0,4],[-150,170,12,12,4,'bunker',0,5],[-100,-20,22,14,6,'fire',0,4],[-30,115,22,14,4,'bus',0,3],[30,40,8,8,3.5,'metro',0,1],[-100,-90,8,8,3.5,'metro',0,1]];
@@ -234,7 +234,7 @@ const GUNS=[
 {oy:.07,mz:-.78,pz:-.05,p:[[.03,.03,.7,-.02,.03,-.4,GK.b,'bar'],[.03,.03,.7,.02,.03,-.4,GK.b,'bar'],[.01,.008,.7,0,.052,-.4,GK.l,'bar'],[.07,.045,.22,0,-.045,-.22,GK.w,'bar'],[.01,.012,.01,0,.06,-.74,GK.br,'bar'],[.07,.09,.2,0,-.02,.08,GK.m],[.06,.12,.3,0,-.03,.3,GK.w],[.045,.1,.06,0,-.08,.14,GK.w],[.01,.03,.01,-.01,-.05,.1,GK.l],[.01,.03,.01,.01,-.05,.1,GK.l],gHd(0,-.1,.13),gAm(0,-.1,.13),gHd(0,-.08,-.22)]},
 {oy:.08,mz:-.7,p:[[.055,.09,.45,0,0,0,GK.m],[.05,.025,.42,0,.055,0,GK.l],[.06,.065,.26,0,-.005,-.35,GK.w],[.05,.03,.26,0,.045,-.35,GK.w],[.022,.022,.2,0,.02,-.55,GK.b],[.01,.04,.01,0,.065,-.64,GK.b],[.03,.03,.04,0,.02,-.66,GK.b],[.045,.2,.08,0,-.15,-.12,GK.p,'mag',.35],[.045,.1,.06,0,-.12,.15,GK.w,'',.25],[.05,.11,.3,0,-.03,.35,GK.w],[.03,.02,.04,0,.075,-.15,GK.l],...gTg(-.095,.08),gHd(0,-.12,.15),gAm(0,-.12,.15),gHd(0,-.06,-.35)]},
 {oy:.06,mz:-.2,p:[[.048,.055,.24,0,.025,-.03,GK.b,'slide'],[.05,.045,.2,0,-.02,0,GK.p],[.048,.13,.07,0,-.1,.07,GK.p,'',.1],[.045,.015,.07,0,-.17,.08,GK.l,'mag'],[.03,.015,.01,0,.058,.08,GK.br,'slide'],[.01,.018,.01,0,.058,-.15,0xffffff,'slide'],...gTg(-.04,.0),gHd(0,-.09,.08),gAm(0,-.1,.08)]},
-{oy:.07,mz:-.5,p:[[.06,.09,.36,0,0,0,GK.m],[.04,.04,.26,0,.015,-.3,GK.b],[.06,.06,.16,0,-.01,-.22,GK.p],[.04,.18,.06,0,-.14,-.03,GK.l,'mag',.2],[.045,.1,.06,0,-.12,.1,GK.p,'',.25],[.04,.08,.24,0,-.01,.3,GK.l],[.03,.03,.03,0,.06,.1,GK.b],[.01,.03,.01,0,.065,-.42,GK.b],...gTg(-.09,.06),gHd(0,-.12,.1),gAm(0,-.12,.1),gHd(0,-.07,-.22)]},{oy:.07,mz:-.5,p:[[.11,.11,.7,0,.01,-.2,GK.g],[.08,.08,.22,0,.02,.2,GK.m],[.05,.05,.24,0,.06,-.56,GK.b],[.06,.14,.1,0,-.1,.14,GK.p],[.05,.12,.07,0,-.08,.02,GK.m]]}];
+{oy:.07,mz:-.5,p:[[.06,.09,.36,0,0,0,GK.m],[.04,.04,.26,0,.015,-.3,GK.b],[.06,.06,.16,0,-.01,-.22,GK.p],[.04,.18,.06,0,-.14,-.03,GK.l,'mag',.2],[.045,.1,.06,0,-.12,.1,GK.p,'',.25],[.04,.08,.24,0,-.01,.3,GK.l],[.03,.03,.03,0,.06,.1,GK.b],[.01,.03,.01,0,.065,-.42,GK.b],...gTg(-.09,.06),gHd(0,-.12,.1),gAm(0,-.12,.1),gHd(0,-.07,-.22)]},{oy:.07,mz:-.5,p:[[.11,.11,.7,0,.01,-.2,GK.g],[.08,.08,.22,0,.02,.2,GK.m],[.05,.05,.24,0,.06,-.56,GK.b],[.06,.14,.1,0,-.1,.14,GK.p],[.05,.12,.07,0,-.08,.02,GK.m]]},{oy:.07,mz:-.42,p:[[.05,.05,.7,0,-.02,-.25,GK.w],[.28,.07,.07,0,.14,-.55,GK.m],[.1,.1,.1,0,.14,-.55,GK.p],[.08,.12,.08,0,.14,-.12,GK.l],[.06,.06,.06,0,.07,-.02,GK.b]]}];
 function gunB(s){const g=new THREE.Group(),u=g.userData;u.oy=s.oy;u.mz=s.mz;let pv=null;
 for(const[w,h,d,x,y,z,c,n,rx]of s.p){const m=new THREE.Mesh(BG,mat(c));m.scale.set(w,h,d);m.position.set(x,y,z);if(rx)m.rotation.x=rx;
 if(n=='bar'){if(!pv){pv=new THREE.Group();pv.position.z=s.pz;g.add(pv);u.pv=pv}m.position.z-=s.pz;pv.add(m);continue}
@@ -367,7 +367,7 @@ function gEq(){if(G.gren)G.gren=0;else if(G.inv.grenade>0){G.gren=1;rl=0}else{no
 function reload(){const w=WP[G.cur];if(G.gren||rl>0||G.mag[G.cur]>=w.mg||!(G.inv[w.am]>0))return;rl=w.rl;rlp=1;SND.rel()}
 function flash(){if(G.fl)G.fl=0;else if(G.bat>0)G.fl=1;else note('NO BATTERY','w');SND.ui()}
 function melee(w){fcd=w.rt;rec=1.6;nz(.12,2600,.25,'highpass');const fx=-M.sin(yaw),fz=-M.cos(yaw);for(const z of ZS){if(z.dead)continue;const dx=z.x-pl.x,dz=z.z-pl.z,d=M.hypot(dx,dz);if(d<2.6*(ZT[z.t].sc>1.5?1.4:1)&&(dx*fx+dz*fz)/(d||1)>.4){const sn=z.pass||z.st!='c';dmgZ(z,meleeDm()*(sn?3:1));fxs('b',z.g.position,6,3,.6);SND.hit();if(sn)note('SNEAK ATTACK!','x')}}for(const a of AN){if(a.dead)continue;const dx=a.x-pl.x,dz=a.z-pl.z,d=M.hypot(dx,dz);if(d<2.8&&(dx*fx+dz*fz)/(d||1)>.4){hurtA(a,meleeDm());fxs('b',a.g.position,5,3,.5);SND.hit()}}}
-function shoot(){const w=WP[G.cur];if(w.melee){melee(w);return}if(G.mag[G.cur]<=0){if(G.inv[w.am]>0)reload();else{SND.ui();note('NO AMMO','w')}fcd=.3;return}
+function shoot(){const w=WP[G.cur];if(w.pick){PICKACT();return}if(w.melee){melee(w);return}if(G.mag[G.cur]<=0){if(G.inv[w.am]>0)reload();else{SND.ui();note('NO AMMO','w')}fcd=.3;return}
 G.mag[G.cur]--;if(w.rpg){fcd=w.rt;rec=1;rpgFire();return}fcd=w.rt;rec=1;pit=M.min(1.4,pit+w.rc*.012);yaw+=(R()-.5)*w.rc*.006;mfT=.06;SND.shot(G.cur);if(MP.on)rel({t:'sh',w:G.cur});for(const z of ZS)if(!z.dead&&!z.pass&&M.hypot(z.x-pl.x,z.z-pl.z)<(G.cur==3?38:24)&&z.st!='c'){z.st='c';z.rt=.3}
 const o=cam.position,f=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion),TG=ZG.concat(AG);for(let i=0;i<w.pl;i++){const d=f.clone();d.x+=(R()-.5)*w.sp*2*(aim?.15:1);d.y+=(R()-.5)*w.sp*2*(aim?.15:1);d.z+=(R()-.5)*w.sp*2*(aim?.15:1);d.normalize();const rc=new THREE.Raycaster(o,d,0,w.rg),h=rc.intersectObjects(TG,true);let hz=null;
 if(h.length){let ob=h[0].object;const hd=ob.name=='head';while(ob&&!(ob.userData&&(ob.userData.z||ob.userData.an)))ob=ob.parent;if(ob&&ob.userData.an){hz=1;hurtA(ob.userData.an,w.dm);fxs('b',h[0].point,5,3,.5);SND.hit()}else if(ob){hz=ob.userData.z;dmgZ(hz,w.dm*(hd?2.2:1));fxs('b',h[0].point,6,3,.6);SND.hit()}}
@@ -985,9 +985,9 @@ function craftNowV(i){craftI(i);const e=$('cdet');if(e)e.innerHTML=craftDet()}
 
 // v62: TORCH and IRON BUCKET. Torch: craft from wood + coal, use it from the bag to light the area around you for a few minutes.
 // Bucket: craft from iron ingots. Filling it with water and digging come in the next step.
-IT.torch=['Tools','Torch','🔥','Light for dark places. Use it from your bag. Lasts about 3 minutes.'];
+
 IT.bucket=['Tools','Iron Bucket','🪣','Empty iron bucket. Fill it with water (next step).'];
-CR.push('LIGHT & TOOLS',['torch',2,{wood:1,coal:1}],['bucket',1,{ingot:3}]);
+CR.push('TOOLS',['bucket',1,{ingot:3}]);
 let TLIGHT=null,TIMER=0;
 (function(){
  const _ui=useI;
@@ -1329,3 +1329,369 @@ function ROCKH(x,z,h){
  p.querySelector('#ipX').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();p.style.display='none'});
  setInterval(()=>{const on=mode=='play'&&G&&!UI;btn.style.display=on?'block':'none';if(!on)p.style.display='none';else if(p.style.display!='none')render()},300);
 }catch(e){}})();
+
+// v84: hotbar centred. The ⋯ slot opens the ARRANGE panel. CRAFT sits under the hotbar and opens crafting in the bag.
+// DROP puts the item on the ground; any player can pick it up with INTERACT.
+(function(){try{
+ const wrap=document.getElementById('hotbar');
+ if(wrap&&!document.getElementById('hbCraft')){
+  const cb=document.createElement('button');cb.id='hbCraft';cb.textContent='CRAFT';wrap.appendChild(cb);
+  cb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();openCraft()});
+ }
+ const old=document.getElementById('itemsBtn');if(old)old.style.display='none';
+ const oldP=document.getElementById('itemsP');if(oldP)oldP.style.display='none';
+ // hide the other side buttons (ARRANGE) - the ⋯ in the slots replaces it
+ const ar=document.getElementById('hbArr');if(ar)ar.style.display='none';
+}catch(e){}})();
+var DROPS=[];
+function dropItem(id){
+ if(!G||!G.inv[id]){note('YOU DO NOT HAVE THIS','w');return}
+ const fx=-M.sin(yaw),fz=-M.cos(yaw);
+ const x=pl.x+fx*1.2,z=pl.z+fz*1.2;
+ const y=GY(x,z);
+ const m=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5),new THREE.MeshStandardMaterial({color:0xffd24a,emissive:0x553300,roughness:.5}));
+ m.position.set(x,y+.35,z);scene.add(m);
+ DROPS.push({id,x,z,m});
+ G.inv[id]--;if(!G.inv[id])delete G.inv[id];
+ SND.step&&SND.step();note('DROPPED '+IT[id][1]+' - PRESS INTERACT TO PICK IT UP','l');
+ if(typeof rInv==='function')rInv()}
+function tryPickup(){
+ if(!G||!pl)return false;
+ for(let i=0;i<DROPS.length;i++){
+  const d=DROPS[i];
+  if(M.hypot(d.x-pl.x,d.z-pl.z)<2.2){
+   G.inv[d.id]=(G.inv[d.id]||0)+1;
+   scene.remove(d.m);try{d.m.geometry.dispose()}catch(e){}
+   DROPS.splice(i,1);SND.loot&&SND.loot();
+   note('PICKED UP '+IT[d.id][1],'x');
+   if(typeof rInv==='function')rInv();
+   return true}}
+ return false}
+(function(){const _in=inter;inter=function(){if(tryPickup())return;return _in.apply(this,arguments)}})();
+
+// v85: no torch. Chat button only in multiplayer. Notifications are white. Smaller, centred item menu.
+(function(){try{
+ const cb=document.getElementById('cbtn');
+ setInterval(()=>{if(cb)cb.style.display=(MP.on&&mode=='play'&&!UI)?'block':'none'},300);
+ const note2=document.getElementById('nt');
+ const st=document.createElement('style');st.textContent='#nt div,#nt p,.nt-msg{color:#fff!important}';document.head.appendChild(st);
+}catch(e){}})();
+
+// v86: PICKAXE as a held weapon (weapon slot 12). Fire to mine rocks and iron and to chop trees. Works offline and online.
+function PICKACT(){
+ if(!G)return;
+ const had=!!G.inv.pick_w;
+ if(!had){note('YOU NEED A PICKAXE','w');return}
+ gather();
+}
+
+// v87: HEXAGON CHIPS. Each chop throws six wood hexagons into the tree. When a tree is fully chopped it falls: a bigger burst, and it stops blocking you.
+var HEX=[];
+const HEX_MAT=new THREE.MeshBasicMaterial({color:0xb07a40,side:THREE.DoubleSide,transparent:true,opacity:.95});
+function hexBurst(tx,ty,tz,count,big){
+ if(typeof scene==='undefined'||!scene)return;
+ for(let i=0;i<count;i++){
+  const geo=new THREE.CircleGeometry(big?.22:.12,6);
+  const m=new THREE.Mesh(geo,HEX_MAT.clone());
+  const sx=tx+(Math.random()-.5)*1.6,sy=ty+.6+Math.random()*1.2,sz=tz+(Math.random()-.5)*1.6;
+  m.position.set(sx,sy,sz);m.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
+  scene.add(m);
+  HEX.push({m,sx,sy,sz,tx,ty:ty+.8,tz,t:0,dur:.55+Math.random()*.25});
+ }}
+setInterval(()=>{
+ if(!HEX.length)return;
+ const dt=.033;
+ for(let i=HEX.length-1;i>=0;i--){
+  const h=HEX[i];h.t+=dt;const k=M.min(1,h.t/h.dur);const e=k*k;
+  h.m.position.set(h.sx+(h.tx-h.sx)*e,h.sy+(h.ty-h.sy)*e+Math.sin(k*M.PI)*.25,h.sz+(h.tz-h.sz)*e);
+  h.m.rotation.z+=.25;h.m.scale.setScalar(1-k*.6);h.m.material.opacity=.95*(1-k);
+  if(k>=1){scene.remove(h.m);try{h.m.geometry.dispose();h.m.material.dispose()}catch(e2){};HEX.splice(i,1)}
+ }
+},33);
+function nearestTree(){
+ if(!TC||!pl)return null;
+ const fx=-M.sin(yaw),fz=-M.cos(yaw);let best=null,bd=3.6;
+ for(const b of TC){const x=(b[0]+b[2])/2,z=(b[1]+b[3])/2;const dx=x-pl.x,dz=z-pl.z,d=M.hypot(dx,dz);
+  if(d>.01&&d<bd&&(dx*fx+dz*fz)/d>.45){bd=d;best={b,x,z}}}
+ return best}
+(function(){
+ const _add=add;
+ add=function(id,n){
+  const r=_add.apply(this,arguments);
+  try{
+   if(id=='wood'&&mode=='play'){
+    const t=nearestTree();
+    if(t){
+     const key='t'+M.round(t.x)+','+M.round(t.z);
+     const e=(G.hv&&G.hv[key])||{n:0};
+     hexBurst(t.x,GY(t.x,t.z),t.z,6,false);
+     if(e.n>=8){ // fully chopped: the tree falls and stops blocking you
+      const idx=TC.indexOf(t.b);
+      if(idx>=0){snapTrees();(G.felled=G.felled||[]).push(idx);
+       const fi=F.indexOf(t.b);if(fi>=0)F.splice(fi,1);
+       const zero=new THREE.Matrix4().makeScale(0,0,0);
+       if(TM){TM.setMatrixAt(idx,zero);TM.instanceMatrix.needsUpdate=true}
+       if(TL){TL.setMatrixAt(idx,zero);TL.instanceMatrix.needsUpdate=true}
+       TC[idx]=[1e6,1e6,1e6+1,1e6+1];
+      }
+      hexBurst(t.x,GY(t.x,t.z),t.z,16,true);
+      note('TREE FELLED','x');
+     }
+    }
+   }
+  }catch(err){}
+  return r};
+})();
+
+// v89: felled trees stay felled in your saved game. New games and continued games start with the full forest, and the fallen ones are removed again.
+var ORIGM=null;
+function snapTrees(){
+ if(ORIGM||typeof TM==='undefined'||!TM||!TL)return;
+ ORIGM={TMa:TM.instanceMatrix.array.slice(),TLa:TL.instanceMatrix.array.slice(),TC:TC.slice()};
+}
+function resetTrees(){
+ if(!ORIGM)return;
+ TM.instanceMatrix.array.set(ORIGM.TMa);TL.instanceMatrix.array.set(ORIGM.TLa);
+ TM.instanceMatrix.needsUpdate=true;TL.instanceMatrix.needsUpdate=true;
+ for(let i=0;i<ORIGM.TC.length;i++){const o=ORIGM.TC[i];TC[i]=o;if(F.indexOf(o)<0)F.push(o)}
+}
+function fellTree(idx){
+ if(!ORIGM)return;
+ const z=new Float32Array(16);
+ TM.instanceMatrix.array.set(z,idx*16);TL.instanceMatrix.array.set(z,idx*16);
+ TM.instanceMatrix.needsUpdate=true;TL.instanceMatrix.needsUpdate=true;
+ const o=ORIGM.TC[idx];const fi=F.indexOf(o);if(fi>=0)F.splice(fi,1);
+ TC[idx]=[1e6,1e6,1e6+1,1e6+1];
+}
+(function(){
+ const _b=begin;
+ begin=function(){
+  try{snapTrees();resetTrees();if(G&&Array.isArray(G.felled))for(const i of G.felled)fellTree(i)}catch(e){}
+  return _b.apply(this,arguments)};
+})();
+
+// v90: mined rocks disappear and stay mined in your saved game (same way as trees). Light on performance: only matrices and a few colliders change.
+var ORIGRK=null;
+function snapRocks(){
+ if(ORIGRK||typeof RK==='undefined'||!RK||typeof RKC==='undefined')return;
+ const F_=RKC.map(([x,z])=>F.find(b=>M.abs((b[0]+b[2])/2-x)<.02&&M.abs((b[1]+b[3])/2-z)<.02)||null);
+ ORIGRK={RKa:RK.instanceMatrix.array.slice(),RKC:RKC.map(p=>[p[0],p[1]]),FS:F_};
+}
+function resetRocks(){
+ if(!ORIGRK)return;
+ RK.instanceMatrix.array.set(ORIGRK.RKa);RK.instanceMatrix.needsUpdate=true;
+ for(let i=0;i<ORIGRK.RKC.length;i++){RKC[i]=ORIGRK.RKC[i];const o=ORIGRK.FS[i];if(o&&F.indexOf(o)<0)F.push(o)}
+}
+function mineRock(idx){
+ if(!ORIGRK)return;
+ const z=new Float32Array(16);
+ RK.instanceMatrix.array.set(z,idx*16);RK.instanceMatrix.needsUpdate=true;
+ const o=ORIGRK.FS[idx];const fi=o?F.indexOf(o):-1;if(fi>=0)F.splice(fi,1);
+ RKC[idx]=[1e6,1e6];
+}
+function nearestRock(){
+ const fx=-M.sin(yaw),fz=-M.cos(yaw);let best=-1,bd=3.6;
+ RKC.forEach((r,i)=>{const dx=r[0]-pl.x,dz=r[1]-pl.z,d=M.hypot(dx,dz);if(d>.01&&d<bd&&(dx*fx+dz*fz)/d>.45){bd=d;best=i}});
+ return best}
+(function(){
+ const _add=add;
+ add=function(id,n){
+  const r=_add.apply(this,arguments);
+  try{
+   if(id=='stone'&&mode=='play'&&pl){
+    snapRocks();
+    const i=nearestRock();
+    if(i>=0){
+     const key='r'+M.round(RKC[i][0])+','+M.round(RKC[i][1]);
+     const e=(G.hv&&G.hv[key])||{n:0};
+     if((e.n||0)+1>=8){(G.mined=G.mined||[]).push(i);mineRock(i);hexBurst(RKC[i]?RKC[i][0]:pl.x,GY(pl.x,pl.z),pl.z,4,false);note('ROCK MINED OUT','x')}
+    }
+   }
+  }catch(err){}
+  return r};
+ const _b=begin;
+ begin=function(){
+  try{snapRocks();resetRocks();if(G&&Array.isArray(G.mined))for(const i of G.mined)mineRock(i)}catch(e){}
+  return _b.apply(this,arguments)};
+})();
+
+// v91: UNDERGROUND CAVE. A pit with a ramp on its west side leads down to a dark cave floor. Ore nodes sit in the cave:
+// stone, coal, iron, copper, silver and gold. Fire (SHOOT) with the pickaxe to mine them. Caves are placed away from the spawn point.
+const CAVE={cx:-72,cz:-48,half:9,floor:-10};
+IT.gold=['Materials','Gold Ore','🥇','Rare ore from deep caves. Valuable.'];
+IT.copper=['Materials','Copper Ore','🟠','Ore from caves. Used for crafting later.'];
+IT.silver=['Materials','Silver Ore','⚪','Ore from caves. Valuable.'];
+var CAVE_ORES=[];var CAVE_BUILT=0;
+const CAVE_KINDS=[['stone','Stone',0x8a8f98],['coal','Coal',0x1d1d20],['ore','Iron Ore',0x8a4a2a],['copper','Copper Ore',0xb0622a],['silver','Silver Ore',0xc8ccd6],['gold','Gold Ore',0xe0b030]];
+function caveSurfaceFloor(x,z){
+ const c=CAVE;
+ if(M.abs(x-c.cx)<=c.half&&M.abs(z-c.cz)<=c.half)return c.floor;
+ return null}
+function caveRamp(x,z,h){
+ const c=CAVE;
+ const x0=c.cx-c.half-6,x1=c.cx-c.half;
+ if(M.abs(z-c.cz)<=2.2&&x>=x0&&x<x1){const t=(x-x0)/(x1-x0);return h+(c.floor-h)*t}
+ return null}
+function buildCave(){
+ if(CAVE_BUILT||typeof scene==='undefined'||!scene||mode!='play'||!G)return;
+ CAVE_BUILT=1;const c=CAVE;
+ const wall=new THREE.MeshStandardMaterial({color:0x3a3a40,roughness:1});
+ const floorM=new THREE.MeshStandardMaterial({color:0x2a2a2e,roughness:1});
+ const fl=new THREE.Mesh(new THREE.BoxGeometry(c.half*2+1,.4,c.half*2+1),floorM);
+ fl.position.set(c.cx,c.floor-.2,c.cz);scene.add(fl);
+ // walls around the pit (keep the cave closed and dark)
+ const sy=GY(c.cx,c.cz)+1.5;
+ const wl=[[c.cx-c.half-.5,(c.cz-c.half-.5+c.cz-2.7)/2,1,(c.half+.5-2.7)],[c.cx-c.half-.5,(c.cz+2.7+c.cz+c.half+.5)/2,1,(c.half+.5-2.7)],[c.cx+c.half+.5,c.cz,1,c.half*2+2],[c.cx,c.cz-c.half-.5,c.half*2+2,1],[c.cx,c.cz+c.half+.5,c.half*2+2,1]];
+ for(const [x,z,w,d] of wl){const m=new THREE.Mesh(new THREE.BoxGeometry(w,4,d),wall);m.position.set(x,sy+1,z);scene.add(m);const b=[x-w/2,z-d/2,x+w/2,z+d/2];F.push(b)}
+ // ore nodes
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ for(let i=0;i<46;i++){
+  const k=CAVE_KINDS[Math.floor(rnd()*CAVE_KINDS.length)];
+  const x=c.cx+(rnd()-.5)*(c.half*2-2),z=c.cz+(rnd()-.5)*(c.half*2-2);
+  if(M.abs(x-(c.cx-c.half))<4)continue;
+  const m=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.1,1.1),new THREE.MeshStandardMaterial({color:k[2],roughness:.6,metalness:k[0]=='gold'?.7:.1}));
+  m.position.set(x,c.floor+.55,z);scene.add(m);
+  CAVE_ORES.push({x,z,m,kind:k[0],hits:0});
+ }
+}
+function caveMine(){
+ if(!CAVE_ORES.length)return false;
+ const fx=-M.sin(yaw),fz=-M.cos(yaw);let best=null,bd=2.6;
+ for(const o of CAVE_ORES){const dx=o.x-pl.x,dz=o.z-pl.z,d=M.hypot(dx,dz);if(d<bd&&(dx*fx+dz*fz)/(d||1)>.3){bd=d;best=o}}
+ if(!best)return false;
+ best.hits++;SND.hit&&SND.hit();
+ if(best.hits>=6){
+  scene.remove(best.m);try{best.m.geometry.dispose()}catch(e){}
+  CAVE_ORES.splice(CAVE_ORES.indexOf(best),1);
+  add(best.kind,1);
+  hexBurst(best.x,CAVE.floor+.6,best.z,6,false);
+  note('MINED '+best.kind.toUpperCase()+' FROM THE CAVE','x');
+ }else note('MINING...','l');
+ return true}
+function ROCKH(x,z,h){
+ if(ROCKH_BUSY>2)return h;
+ ROCKH_BUSY++;
+ try{
+  const cf=caveSurfaceFloor(x,z);if(cf!==null)return cf;
+  const rp=caveRamp(x,z,h);if(rp!==null)return rp;
+  const rl=ROCKS_LIST();
+  for(const r of rl){if(M.hypot(x-r[0],z-r[1])<r[2]+.4){let wl=-99;try{wl=WLEVEL()}catch(e){}const top=wl+.7;if(top>h)return top}}
+  let out=h;
+  if(typeof PLACED!=='undefined'){for(const b of PLACED){if(M.abs(x-b.x)<=.5&&M.abs(z-b.z)<=.5){const top=(b.base!==undefined?b.base:h)+b.lvl+1;if(top>out)out=top}}}
+  return out;
+ }catch(e){return h}
+ finally{ROCKH_BUSY--}
+}
+function PICKACT(){
+ if(!G)return;
+ if(!G.inv.pick_w){note('YOU NEED A PICKAXE','w');return}
+ buildCave();
+ if(caveMine())return;
+ gather();
+}
+setInterval(()=>{try{if(mode=='play'&&G&&!CAVE_BUILT)buildCave()}catch(e){}},1500);
+
+// v92: GAME SESSIONS. NEW GAME always starts a fresh world (new seed) and never touches old saves.
+// CONTINUE GAME opens a list of up to 10 sessions. Each session has its own progress and its own world seed.
+const SES_KEY='dz_sessions',CUR_KEY='dz_cur';
+const sesAll=()=>LG(SES_KEY,[])||[];
+function sesWrite(list){LS(SES_KEY,list.slice(0,10))}
+function sesCurId(){return LG(CUR_KEY,null)}
+function sesSave(data){
+ try{
+  let id=sesCurId();
+  if(!id){id=String(Date.now());LS(CUR_KEY,id)}
+  const seed=parseInt(localStorage.getItem('dz_seed')||'1337',10)||1337;
+  let list=sesAll();
+  const i=list.findIndex(s=>s.id==id);
+  const rec={id,name:'GAME '+(i>=0?list[i].name.split(' ').pop():list.length+1),seed,updated:Date.now(),day:data.day||1,data};
+  if(i>=0){rec.name=list[i].name;list[i]=rec}else{rec.name='GAME '+(list.length+1);list.unshift(rec)}
+  sesWrite(list);
+ }catch(e){}
+}
+const _save2=save;
+save=function(q){const r=_save2.apply(this,arguments);try{if(!MP.on&&G&&G.hp>0)sesSave(G)}catch(e){}return r};
+function newSession(){
+ const seed=(Math.floor(Math.random()*2000000000)+1)|0;
+ localStorage.setItem('dz_seed',String(seed));
+ localStorage.removeItem(CUR_KEY);
+ localStorage.setItem('dz_pending','new');
+ location.reload();
+}
+function loadSession(id){
+ const rec=sesAll().find(s=>s.id==id);if(!rec){note('SESSION NOT FOUND','w');return}
+ localStorage.setItem(CUR_KEY,rec.id);
+ localStorage.setItem('dz_seed',String(rec.seed));
+ localStorage.setItem('dz_save',JSON.stringify(rec.data));
+ if(parseInt(localStorage.getItem('dz_seed_live')||'0',10)!==rec.seed){
+  localStorage.setItem('dz_pending','load');localStorage.setItem('dz_seed_live',String(rec.seed));location.reload();return}
+ cp('ses');loadG();
+}
+function deleteSession(id){
+ sesWrite(sesAll().filter(s=>s.id!=id));
+ openSessions()}
+function openSessions(){
+ const p=document.getElementById('ses');if(!p)return;
+ const list=sesAll();
+ p.querySelector('.sesL').innerHTML=list.length?list.map(s=>'<div class=sesI><span>'+s.name+' - DAY '+(s.day||1)+' - '+new Date(s.updated).toLocaleString()+'</span><button onclick="loadSession(\''+s.id+'\')">CONTINUE</button><button onclick="deleteSession(\''+s.id+'\')">DELETE</button></div>').join(''):'<p style="color:#fff">NO SAVED GAMES YET. START A NEW GAME.</p>';
+ op('ses')}
+(function(){
+ const host=document.getElementById('gw')||document.body;
+ const p=document.createElement('div');p.id='ses';p.className='pn';p.style.display='none';
+ p.innerHTML='<div><button class="b bk" onclick="cp(\'ses\')">&#10005; BACK</button><h2>CONTINUE GAME</h2><p style="color:#fff">UP TO 10 SAVED GAMES</p><div class=sesL></div></div>';
+ document.body.appendChild(p);
+ // rebind lobby buttons
+ const rebind=(el,fn)=>{if(!el)return;const n=el.cloneNode(true);n.removeAttribute('onclick');el.parentNode.replaceChild(n,el);n.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn()})};
+ rebind(document.getElementById('bc'),openSessions);
+ const nb=[...document.querySelectorAll('#menu button')].find(b=>b.textContent.trim()=='NEW GAME');
+ rebind(nb,newSession);
+ // after a reload: start the chosen session or open difficulty for a new game
+ const pend=localStorage.getItem('dz_pending');localStorage.removeItem('dz_pending');
+ if(pend=='load'){setTimeout(()=>{try{loadG()}catch(e){}},1200)}
+ else if(pend=='new'){setTimeout(()=>{try{ainit();cp('menu');op('diff')}catch(e){}},600)}
+ // automatic save every minute while playing (single-player)
+ setInterval(()=>{try{if(mode=='play'&&G&&!MP.on&&G.hp>0&&!UI)sesSave(G)}catch(e){}},60000);
+})();
+
+// v93: sessions for MULTIPLAYER too. Multiplayer sessions are kept in the same list (marked MULTI) and are saved by the host.
+const CUR_MP_KEY='dz_cur_mp';
+function sesSave(data,mode){
+ try{
+  mode=mode||'sp';
+  const key=mode=='mp'?CUR_MP_KEY:CUR_KEY;
+  let id=LG(key,null);
+  if(!id){id=String(Date.now()+(mode=='mp'?1:0));LS(key,id)}
+  const seed=parseInt(localStorage.getItem('dz_seed')||'1337',10)||1337;
+  let list=sesAll();
+  const i=list.findIndex(s=>s.id==id);
+  const base=i>=0?list[i].name:((mode=='mp'?'MULTI ':'SOLO ')+(list.length+1));
+  const rec={id,name:base,mode,seed,updated:Date.now(),day:data.day||1,data};
+  if(i>=0)list[i]=rec;else list.unshift(rec);
+  sesWrite(list);
+ }catch(e){}
+}
+const _save3=save;
+save=function(q){const r=_save3.apply(this,arguments);try{
+  if(G&&G.hp>0){if(MP.on||LAST_MP){if(LAST_HOST)sesSave(G,'mp')}else sesSave(G,'sp')}
+ }catch(e){}return r};
+function loadSession(id){
+ const rec=sesAll().find(s=>s.id==id);if(!rec){note('SESSION NOT FOUND','w');return}
+ localStorage.setItem('dz_seed',String(rec.seed));
+ if(rec.mode=='mp'){
+  localStorage.setItem('dz_save_mp',JSON.stringify(rec.data));
+  localStorage.setItem(CUR_MP_KEY,rec.id);
+  cp('ses');note('MULTIPLAYER WORLD READY - OPEN MULTIPLAYER AND CREATE A ROOM','x');
+  if(parseInt(localStorage.getItem('dz_seed_live')||'0',10)!==rec.seed){localStorage.setItem('dz_seed_live',String(rec.seed));localStorage.setItem('dz_pending','load-mp');location.reload()}
+  return}
+ localStorage.setItem(CUR_KEY,rec.id);
+ localStorage.setItem('dz_save',JSON.stringify(rec.data));
+ if(parseInt(localStorage.getItem('dz_seed_live')||'0',10)!==rec.seed){
+  localStorage.setItem('dz_pending','load');localStorage.setItem('dz_seed_live',String(rec.seed));location.reload();return}
+ cp('ses');loadG();
+}
+function openSessions(){
+ const p=document.getElementById('ses');if(!p)return;
+ const list=sesAll();
+ p.querySelector('.sesL').innerHTML=list.length?list.map(s=>'<div class=sesI><span>['+(s.mode=='mp'?'MULTI':'SOLO')+'] '+s.name+' - DAY '+(s.day||1)+' - '+new Date(s.updated).toLocaleString()+'</span><button onclick="loadSession(\''+s.id+'\')">CONTINUE</button><button onclick="deleteSession(\''+s.id+'\')">DELETE</button></div>').join(''):'<p style="color:#fff">NO SAVED GAMES YET. START A NEW GAME.</p>';
+ op('ses')}
+setInterval(()=>{try{if(MP.on&&LAST_HOST&&G&&G.hp>0)sesSave(G,'mp')}catch(e){}},60000);

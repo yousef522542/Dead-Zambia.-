@@ -371,3 +371,26 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #hotbar{left:auto!important;right:58px!important;transform:none!important;bottom:8px!important;align-items:flex-end!important}
 #hbRow{flex-direction:row-reverse!important}
 #hbMore{display:none!important}
+
+/* v84: hotbar in the middle of the bottom, ⋯ visible in the slots, CRAFT under it, DROP visible in the bag */
+#hotbar{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:6px!important;align-items:center!important}
+#hbRow{flex-direction:row!important}
+#hbMore{display:flex!important}
+#hbCraft{background:#3a3a3e;color:#ececec;border:1px solid #000;border-radius:6px;font:700 10px Tahoma,Arial,sans-serif;padding:3px 12px;margin-top:3px}
+#hbArr{display:none!important}
+#itemsBtn,#itemsP{display:none!important}
+#inv .ir b:nth-of-type(3){display:none}
+
+/* v85: item menu smaller and nearer the centre; white notifications */
+#hbPanel{position:fixed!important;left:50%!important;top:50%!important;bottom:auto!important;right:auto!important;transform:translate(-50%,-50%)!important;width:min(250px,60vw)!important;max-height:45vh!important;padding:3px!important;z-index:290!important;box-shadow:0 0 0 1px #000}
+#hbPanel .hpI{width:28px!important;height:28px!important;font-size:13px!important}
+#hbPanel .hpH{font-size:8px!important}
+#nt div,#nt p{color:#fff!important}
+#cbtn{display:none}
+
+/* v92: continue-game session list */
+#ses{display:none;position:fixed;inset:0;z-index:95;background:#000f;align-items:flex-start;justify-content:center;overflow:hidden}
+#ses>div{width:min(700px,100%);height:100%;overflow-y:auto;box-sizing:border-box;padding:12px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#ses .bk{position:sticky;top:0;z-index:4;background:#000!important;border:2px solid #444!important;color:#fff!important}
+.sesI{display:flex;align-items:center;gap:6px;justify-content:space-between;border-bottom:1px solid #222;padding:8px 0;color:#fff;font-size:12px}
+.sesI button{background:#3a3a3e;color:#fff;border:1px solid #000;border-radius:5px;padding:5px 8px;font-size:11px}
