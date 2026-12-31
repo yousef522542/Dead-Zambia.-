@@ -25,7 +25,7 @@ const SND={ui:()=>tn(660,.08,.15,'square'),shot:i=>{const s=SSND[i]||[.2,2500];i
 setInterval(()=>{if(!AC||mode!='play'||UI)return;if(dayF>.5){if(R()<.5){tn(2400+R()*900,.07,.05,'sine',3600);setTimeout(()=>tn(3000,.06,.05,'sine',3800),120)}}else if(R()<.6)for(let i=0;i<5;i++)setTimeout(()=>tn(4300,.03,.015,'square'),i*60)},1500);
 // ---------- data
 const WP=[{n:'COLT PISTOL',mg:12,dm:28,rt:.28,au:0,pl:1,sp:.012,rc:.5,rg:90,am:'ammo_p',rl:1.1},{n:'SHOTGUN',mg:6,dm:14,rt:.85,au:0,pl:8,sp:.07,rc:1.4,rg:35,am:'ammo_s',rl:2.2},{n:'ASSAULT RIFLE',mg:30,dm:20,rt:.1,au:1,pl:1,sp:.02,rc:.35,rg:110,am:'ammo_a',rl:1.8},{n:'SNIPER RIFLE',mg:5,dm:130,rt:1.1,au:0,pl:1,sp:.002,rc:1.2,rg:230,am:'ammo_h',rl:2.4},{n:'MACHINE PISTOL',mg:25,dm:13,rt:.07,au:1,pl:1,sp:.035,rc:.25,rg:70,am:'ammo_p',rl:1.5},{n:'MAGNUM',mg:6,dm:62,rt:.55,au:0,pl:1,sp:.01,rc:.9,rg:100,am:'ammo_p',rl:2},{n:'COMBAT KNIFE',mg:0,dm:40,rt:.5,au:0,pl:0,sp:0,rc:.3,rg:2.6,am:'none',rl:0,melee:1},{n:'DOUBLE-BARREL',mg:2,dm:20,rt:.45,au:0,pl:12,sp:.09,rc:2.0,rg:28,am:'ammo_s',rl:2.6},{n:'AK-47',mg:30,dm:28,rt:.12,au:1,pl:1,sp:.03,rc:.5,rg:120,am:'ammo_a',rl:2.0},{n:'GLOCK 17',mg:17,dm:20,rt:.14,au:0,pl:1,sp:.015,rc:.3,rg:80,am:'ammo_p',rl:1.0},{n:'MP5',mg:30,dm:15,rt:.075,au:1,pl:1,sp:.028,rc:.2,rg:80,am:'ammo_p',rl:1.7},{n:'RPG-7',mg:1,dm:0,rt:1.6,au:0,pl:1,sp:0,rc:1.5,rg:160,am:'ammo_r',rl:3,rpg:1},{n:'PICKAXE',mg:0,dm:0,rt:.45,au:0,pl:1,sp:0,rc:0,rg:3.5,am:'none',rl:0,melee:1,pick:1}];
-const WI=['pistol','shotgun','rifle','hunter','smg','magnum','knife','dbl','ak','glock','mp5','rpg','pick_w'],AR=[{n:'BASIC VEST',r:.25,dur:60},{n:'TACTICAL VEST',r:.4,dur:100},{n:'MILITARY ARMOR',r:.55,dur:150},{n:'LEATHER CLOTHING',r:.2,dur:50},{n:'WOODEN ARMOR',r:.3,dur:80},{n:'IRON ARMOR',r:.5,dur:140}];
+const WI=['pistol','shotgun','rifle','hunter','smg','magnum','knife','dbl','ak','glock','mp5','rpg','pick_i'],AR=[{n:'BASIC VEST',r:.25,dur:60},{n:'TACTICAL VEST',r:.4,dur:100},{n:'MILITARY ARMOR',r:.55,dur:150},{n:'LEATHER CLOTHING',r:.2,dur:50},{n:'WOODEN ARMOR',r:.3,dur:80},{n:'IRON ARMOR',r:.5,dur:140}];
 const IT={pistol:['Weapons','Colt Pistol','🔫','Reliable sidearm. 12-round magazine.'],shotgun:['Weapons','Shotgun','💥','Devastating up close. 6 shells.'],rifle:['Weapons','Assault Rifle','🔫','Automatic fire. 30 rounds.'],hunter:['Weapons','Sniper Rifle','🎯','Long-range sniper. 5 rounds. RIGHT MOUSE to zoom.'],
 dbl:['Weapons','Double-Barrel','💥','Two huge blasts. 2 shells, slow reload.'],ak:['Weapons','AK-47','🔫','Hard-hitting assault rifle with strong recoil.'],glock:['Weapons','Glock 17','🔫','Fast semi-auto pistol. 17 rounds.'],mp5:['Weapons','MP5','🔫','Controllable SMG, uses pistol ammo.'],knife:['Weapons','Hands / Sword','✊','Punch with bare hands, or swing your best sword. Hits from behind deal triple damage. Key 7.'],smg:['Weapons','Machine Pistol','🔫','Rapid fire, uses pistol ammo. 25 rounds.'],magnum:['Weapons','Magnum','🔫','Heavy revolver, uses pistol ammo. 6 rounds.'],steak:['Food','Steak','🥩','Restores 40 hunger.'],chips:['Food','Chips','🍟','Restores 12 hunger.'],cola:['Water','Energy Drink','🥤','Restores 20 thirst and full stamina.'],adrenaline:['Medical Supplies','Adrenaline','⚡','+30 health and infinite stamina for 25s.'],repair:['Materials','Armor Repair Kit','🛠️','Repairs 50 armor durability.'],ammo_p:['Ammunition','Pistol Rounds','•','Ammo for Colt, Machine Pistol and Magnum.'],ammo_s:['Ammunition','Shotgun Shells','•','Ammo for the Shotgun.'],ammo_a:['Ammunition','Rifle Rounds','•','Ammo for the Assault Rifle.'],ammo_h:['Ammunition','Sniper Rounds','•','Ammo for the Sniper Rifle.'],
 apple:['Food','Apple','🍎','Restores 15 hunger.'],banana:['Food','Banana','🍌','Restores 18 hunger.'],cake:['Food','Cake','🍰','Restores 30 hunger.'],bread:['Food','Bread','🍞','Restores 25 hunger.'],juice:['Water','Juice','🧃','Restores 28 thirst.'],syringe:['Medical Supplies','Healing Injection','💉','Restores 45 health instantly.'],food:['Food','Canned Food','🥫','Restores 35 hunger.'],water:['Water','Water Bottle','💧','Restores 40 thirst.'],bandage:['Medical Supplies','Bandage','🩹','Restores 25 health.'],medkit:['Medical Supplies','Medkit','🧰','Restores 70 health.'],
@@ -44,7 +44,7 @@ function award(k,xp,l){const c=PR.cl[G.sid]||(PR.cl[G.sid]={});if(c[k])return;c[
 function note(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;const n=$('nt');n.appendChild(d);while(n.children.length>5)n.removeChild(n.firstChild);setTimeout(()=>d.remove(),3500)}
 const op=i=>$(i).style.display='flex',cp=i=>$(i).style.display='none';
 // ---------- state
-const mk=d=>({v:2,sid:Date.now(),df:d,t:8,hp:100,sta:100,hun:90,thi:90,bat:100,arm:null,cur:6,fl:0,inv:{knife:1,pick_w:1},mag:[12,0,0,0,0,0,0,0,0,0,0,1,0],nav:null,disc:{},op:{},od:{},nd:0,kills:0,items:0,xpe:0,fin:0,lc:0,pos:null,sl:0});
+const mk=d=>({v:2,sid:Date.now(),df:d,t:8,hp:100,sta:100,hun:90,thi:90,bat:100,arm:null,cur:6,fl:0,inv:{knife:1,pick_i:1},mag:[12,0,0,0,0,0,0,0,0,0,0,1,0],nav:null,disc:{},op:{},od:{},nd:0,kills:0,items:0,xpe:0,fin:0,lc:0,pos:null,sl:0});
 const validG=s=>s&&typeof s=='object'&&s.v==2&&s.inv&&typeof s.t=='number'&&typeof s.hp=='number'&&Array.isArray(s.mag)&&s.mag.length>=4&&s.disc&&s.op&&s.od;
 const dayN=()=>M.min(10,M.floor((G.t-6)/24)+1);
 function showMenu(){mode='menu';UI=null;$('c').style.display='none';$('hud').style.display='none';$('vg').style.display='none';$('mc').style.display='none';op('menu');['pause','inv','map','vic','dead','set','shop','about','mp'].forEach(cp);const s=LG('dz_save',null),ok=validG(s);$('bc').textContent='CONTINUE GAME'+(ok?'  (DAY '+p2(M.min(10,M.max(1,M.floor((s.t-6)/24)+1)))+')':'');
@@ -311,10 +311,10 @@ else if(best.ty=='i'){const p=toolT('pick');if(p<2){note(p?'IRON NEEDS A STONE P
 else{add('fiber',toolT('scythe'));ok=1}
 if(ok){e.n++;if(e.n>=mxu)e.d=dn;SND.loot()}}
 function dig(){const c=[0,.4,.6,.8][toolT('shovel')];if(R()<c){const r=R();if(r<.5)add('coal');else if(r<.75)add('material');else add('stone')}else note('YOU DIG UP DIRT...','l');SND.step()}
-const CR=['TOOLS - WOOD',['axe_w',1,{wood:5}],['pick_w',1,{wood:8}],['shovel_w',1,{wood:4}],['sword_w',1,{wood:6}],
-'TOOLS - STONE',['axe_s',1,{stone:4,wood:3}],['pick_s',1,{stone:6,wood:3}],['shovel_s',1,{stone:3,wood:2}],['sword_s',1,{stone:5,wood:2}],['scythe_s',1,{stone:4,wood:3,fiber:2}],
+const CR=['TOOLS - WOOD',['axe_w',1,{wood:5}],['shovel_w',1,{wood:4}],['sword_w',1,{wood:6}],
+'TOOLS - STONE',['axe_s',1,{stone:4,wood:3}],['shovel_s',1,{stone:3,wood:2}],['sword_s',1,{stone:5,wood:2}],['scythe_s',1,{stone:4,wood:3,fiber:2}],
 'SMELTING',['ingot',1,{ore:2,coal:1}],
-'TOOLS - IRON',['axe_i',1,{ingot:3,wood:2}],['pick_i',1,{ingot:4,wood:2}],['shovel_i',1,{ingot:2,wood:2}],['sword_i',1,{ingot:4,wood:2}],['scythe_i',1,{ingot:3,wood:2,fiber:2}],
+'TOOLS - IRON',['axe_i',1,{ingot:3,wood:2}],['shovel_i',1,{ingot:2,wood:2}],['sword_i',1,{ingot:4,wood:2}],['scythe_i',1,{ingot:3,wood:2,fiber:2}],
 'CLOTHING & ARMOR',['cloth_leather',1,{leather:5,fiber:3}],['cloth_wood',1,{wood:20,fiber:4}],['cloth_iron',1,{ingot:12,leather:4}],['vest1',1,{wood:2,material:8}],['repair',1,{ingot:2,material:4}],
 'FIREARMS',['pistol',1,{wood:4,ingot:3,material:2}],['glock',1,{wood:4,ingot:5,material:4}],['shotgun',1,{wood:8,ingot:7,material:5}],['smg',1,{wood:4,ingot:8,material:8}],['mp5',1,{wood:6,ingot:9,material:8}],['magnum',1,{wood:6,ingot:10,material:8}],['dbl',1,{wood:10,ingot:11,material:6}],['rifle',1,{wood:8,ingot:14,material:12}],['hunter',1,{wood:14,ingot:15,material:12}],['ak',1,{wood:12,ingot:17,material:14}],
 'AMMO & EXPLOSIVES',['ammo_p',12,{ingot:1,material:1}],['ammo_s',6,{ingot:2,material:2}],['ammo_a',25,{ingot:3,material:3}],['ammo_h',5,{ingot:3,material:3}],['grenade',1,{ingot:2,material:4}]];
@@ -1559,7 +1559,7 @@ function caveMine(){
  const fx=-M.sin(yaw),fz=-M.cos(yaw);let best=null,bd=2.6;
  for(const o of CAVE_ORES){const dx=o.x-pl.x,dz=o.z-pl.z,d=M.hypot(dx,dz);if(d<bd&&(dx*fx+dz*fz)/(d||1)>.3){bd=d;best=o}}
  if(!best)return false;
- best.hits++;SND.hit&&SND.hit();
+ best.hits+=pickPower();SND.hit&&SND.hit();
  if(best.hits>=6){
   scene.remove(best.m);try{best.m.geometry.dispose()}catch(e){}
   CAVE_ORES.splice(CAVE_ORES.indexOf(best),1);
@@ -1726,7 +1726,7 @@ setInterval(()=>{try{if(MP.on&&LAST_HOST&&G&&G.hp>0)sesSave(G,'mp')}catch(e){}},
 // v95: NORMAL and ROUGHNESS maps, made in code (no image files). Applied to trees and rocks: the surface gets fine bumps and
 // varied shine. Built once at a small size so it stays light.
 (function(){
- let done=0,NT=null,RT=null;
+ let done=1,NT=null,RT=null;
  const hsh=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
  const vnoise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
    const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
@@ -1774,7 +1774,7 @@ setInterval(()=>{try{if(MP.on&&LAST_HOST&&G&&G.hp>0)sesSave(G,'mp')}catch(e){}},
 }catch(e){}})();
 IT.pick_g=['Tools','Gold Pickaxe','⛏️','A golden pickaxe. Gives one extra material every time you mine or chop.'];
 CI.gold='🥇';CI.copper='🟠';CI.silver='⚪';
-CR.push('PICKAXES',['pick_g',1,{gold:4,wood:4}]);
+
 (function(){
  const _add=add;
  add=function(id,n){
@@ -1796,3 +1796,133 @@ CR.push('PICKAXES',['pick_g',1,{gold:4,wood:4}]);
  x.putImageData(im,0,0);
  T1.image=c;T1.needsUpdate=true;
 }catch(e){}})();
+
+// v97: one iron pickaxe, mining speed by material, 9-slot bar with ⋯ beside it, bag screen, dropped bags (synced), death screen.
+function heldPick(){if(!G)return null;if(G.heldPick&&G.inv[G.heldPick])return G.heldPick;return ['pick_i','pick_s','pick_w'].find(id=>G.inv[id])||null}
+function pickPower(){return {pick_w:1,pick_s:2,pick_i:3}[heldPick()]||1}
+var PK_SW=0;
+function PICKACT(){
+ if(!G)return;const p=heldPick();
+ if(!p){note('YOU NEED A PICKAXE','w');return}
+ buildCave();
+ if(caveMine())return;
+ const need={pick_w:3,pick_s:2,pick_i:1}[p];
+ if(++PK_SW<need){SND.hit&&SND.hit();note('MINING... '+PK_SW+'/'+need,'l');return}
+ PK_SW=0;gT=0;gather()}
+function equipItem(id){
+ if(!G||!G.inv[id])return;
+ if(/^pick_/.test(id)&&WP[12]&&WP[12].pick){G.heldPick=id;G.cur=12;G.gren=0;rl=0;rlp=0;showGM();SND.ui();note('HOLDING '+IT[id][1],'l');return}
+ if(WI.includes(id)){setW(WI.indexOf(id));return}
+ const t=IT[id][0];
+ if(t=='Food'||t=='Medical'||t=='Armor'){useI(id);return}
+ if(id=='stone'||id=='wood'){placeBlock(id);return}
+ note(IT[id][1]+' IS A MATERIAL (USED FOR CRAFTING)','l')}
+// ---------- dropped bags, shared with other players
+function addBag(uid,id,x,z){
+ const g3=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0x8a6234,roughness:.9});
+ const b=new THREE.Mesh(new THREE.BoxGeometry(.55,.45,.55),m);b.position.y=.25;g3.add(b);
+ const k=new THREE.Mesh(new THREE.BoxGeometry(.25,.18,.25),m);k.position.y=.56;g3.add(k);
+ g3.position.set(x,GY(x,z),z);scene.add(g3);DROPS.push({uid,id,x,z,m:g3})}
+function removeBag(uid){const i=DROPS.findIndex(d=>d.uid===uid);if(i<0)return;scene.remove(DROPS[i].m);DROPS.splice(i,1)}
+function dropItem(id){
+ if(!G||!G.inv[id]){note('YOU DO NOT HAVE THIS','w');return}
+ if(id=='knife'){note('YOU CANNOT DROP YOUR HANDS','w');return}
+ const x=pl.x-M.sin(yaw)*1.3,z=pl.z-M.cos(yaw)*1.3,uid=Math.random().toString(36).slice(2,10);
+ G.inv[id]--;if(!G.inv[id]){delete G.inv[id];if(WI[G.cur]===id||(G.cur==12&&!heldPick()))setW(6)}
+ addBag(uid,id,x,z);if(MP.on)rel({t:'bag',op:'add',uid,id,x,z});
+ SND.step&&SND.step();note('DROPPED '+IT[id][1],'l')}
+dropI=function(id){dropItem(id);rInv()};
+function tryPickup(){
+ if(!G||!pl)return false;
+ const d=DROPS.find(d=>M.hypot(d.x-pl.x,d.z-pl.z)<2.2);if(!d)return false;
+ removeBag(d.uid);if(MP.on)rel({t:'bag',op:'del',uid:d.uid});
+ add(d.id,1);SND.loot&&SND.loot();note('PICKED UP '+IT[d.id][1],'x');return true}
+(function(){const _mr=mpRel;mpRel=function(from,d){
+ if(d&&d.t=='bag'){try{if(!MP.on)return;if(d.op=='add'&&IT[d.id]&&isFinite(d.x)&&isFinite(d.z))addBag(String(d.uid),d.id,+d.x,+d.z);else if(d.op=='del')removeBag(String(d.uid))}catch(e){}return}
+ return _mr.apply(this,arguments)}})();
+// ---------- v98: 9-slot bar with ⋯ and the bag screen (side tabs: close, armor, crafting, chest)
+(function(){
+ const old=document.getElementById('hotbar');if(old)old.remove();
+ const gw=document.getElementById('gw')||document.body;
+ const bar=document.createElement('div');bar.id='mcbar';
+ const inv=document.createElement('div');inv.id='mcinv';inv.style.display='none';
+ inv.innerHTML='<div class=mcp><div class=mctabs><button id=mcx>✖</button><button data-t=armor>🦺</button><button data-t=craft>🛠️</button><button data-t=all>🧰</button></div><div class=mcmain><div id=mcgrid></div><div class=mca><span id=mcinfo></span><button id=mceq></button><button id=mcdr>DROP</button></div></div></div>';
+ gw.appendChild(inv);gw.appendChild(bar);
+ let SEL=null,REC=-1,TAB='all',sig='';
+ const open=()=>inv.style.display!='none';
+ const map=()=>{let m=LG('dz_bar',null);if(!Array.isArray(m)||m.length!==9)m=['knife','pick_i',null,null,null,null,null,null,null];return m};
+ const cell=id=>{const has=id&&G.inv[id]&&IT[id];return '<span class=mci>'+(has?IT[id][2]:'')+'</span><small>'+(has&&G.inv[id]>1?G.inv[id]:'')+'</small>'};
+ const tap=(el,fn)=>el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fn()});
+ function barTap(i){
+  const m=map();
+  if(open()){ if(SEL){m.forEach((v,k)=>{if(v===SEL)m[k]=null});m[i]=SEL}else m[i]=null;LS('dz_bar',m);sig='';paint();return }
+  const id=m[i];if(id&&G.inv[id])equipItem(id);else placeBlock(G.inv.stone?'stone':'wood')}
+ for(let i=0;i<9;i++){const b=document.createElement('button');b.className='mcs';bar.appendChild(b);
+  let t=null,r=null,held=false;const stop=()=>{clearTimeout(t);clearInterval(r)};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();held=false;if(!open())t=setTimeout(()=>{held=true;digBlock();r=setInterval(digBlock,450)},400)});
+  b.addEventListener('pointerup',e=>{e.preventDefault();stop();if(!held)barTap(i)});
+  b.addEventListener('pointercancel',stop);b.addEventListener('pointerleave',stop)}
+ const dots=document.createElement('button');dots.id='mcdots';dots.textContent='⋯';bar.appendChild(dots);
+ function paint(){
+  const m=map();
+  [...bar.children].slice(0,9).forEach((b,i)=>{const id=m[i];b.innerHTML=cell(id);
+   b.classList.toggle('sel',!!id&&!!G.inv[id]&&((G.cur==12&&id===heldPick())||(G.cur!=12&&WI[G.cur]===id)))})}
+ function draw(){
+  const gr=inv.querySelector('#mcgrid');const keep=gr.scrollTop;gr.innerHTML='';
+  inv.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==TAB));
+  if(SEL&&!G.inv[SEL])SEL=null;
+  const craft=TAB=='craft';
+  let list=craft?CR.map((r,i)=>i).filter(i=>{const r=CR[i];if(typeof r=='string')return false;return can(r[2])&&!(single(r[0])&&G.inv[r[0]])})
+                :Object.keys(G.inv).filter(id=>G.inv[id]>0&&IT[id]&&(TAB!='armor'||IT[id][0]=='Armor'));
+  const total=Math.max(37,list.length);
+  for(let n=0;n<total;n++){const v=list[n],b=document.createElement('button');b.className='mcs';
+   if(v!==undefined){
+    if(craft){const r=CR[v];b.innerHTML='<span class=mci>'+IT[r[0]][2]+'</span><small>'+(r[1]>1?r[1]:'')+'</small>';if(REC===v)b.classList.add('sel');tap(b,()=>{REC=v;draw()})}
+    else{b.innerHTML=cell(v);if(v===SEL)b.classList.add('sel');tap(b,()=>{SEL=SEL===v?null:v;draw()})}}
+   gr.appendChild(b)}
+  gr.scrollTop=keep;
+  const info=inv.querySelector('#mcinfo'),eq=inv.querySelector('#mceq'),dr=inv.querySelector('#mcdr');
+  dr.style.display=craft?'none':'';eq.textContent=craft?'CRAFT':'EQUIP / USE';
+  if(craft){const r=CR[REC];
+   info.textContent=(r&&typeof r!='string')?IT[r[0]][1]+': '+Object.keys(r[2]).map(k=>(CI[k]||k)+' '+(G.inv[k]||0)+'/'+r[2][k]).join('  '):(list.length?'TAP AN ITEM TO CRAFT':'GATHER MATERIALS TO CRAFT')}
+  else info.textContent=SEL?IT[SEL][1]+' x'+G.inv[SEL]+' - TAP A BOTTOM SLOT TO PLACE IT':(TAB=='armor'?'ARMOR: '+(G.arm?AR[G.arm.t].n:'NONE'):'')}
+ tap(dots,()=>{SEL=null;REC=-1;TAB='all';inv.style.display='flex';draw()});
+ tap(inv.querySelector('#mcx'),()=>inv.style.display='none');
+ inv.querySelectorAll('[data-t]').forEach(b=>tap(b,()=>{TAB=b.dataset.t;SEL=null;REC=-1;draw()}));
+ tap(inv.querySelector('#mceq'),()=>{
+  if(TAB=='craft'){const r=CR[REC];if(r&&typeof r!='string'){craftI(REC);if(!can(r[2])||single(r[0]))REC=-1;draw();paint()}return}
+  if(SEL){equipItem(SEL);inv.style.display='none'}});
+ tap(inv.querySelector('#mcdr'),()=>{if(SEL){dropItem(SEL);draw();paint()}});
+ setInterval(()=>{const on=mode=='play'&&G&&!UI;bar.style.display=on?'flex':'none';if(!on){inv.style.display='none';return}
+  const s=map().map(id=>id+':'+(G.inv[id]||0)).join()+'|'+G.cur+G.heldPick;
+  if(s!==sig){sig=s;paint()}},300);
+})();
+// ---------- death: single-player gets the two-meat choice; multiplayer keeps its original respawn
+var DEAD_HTML=$('dead').querySelector('div').innerHTML;
+const MEAT_ITEMS=['steak','pork','chicken'];
+const meatCount=()=>MEAT_ITEMS.reduce((a,id)=>a+(G.inv[id]||0),0);
+function die(){
+ if(UI=='dead')return;UI='dead';exitLock();
+ const box=$('dead').querySelector('div');
+ if(MP.on){box.innerHTML=DEAD_HTML;$('dl').textContent='RESPAWN';$('dl').disabled=false;$('dl').onclick=respawn;op('dead');return}
+ G.deathPos=[pl.x,pl.y,pl.z,yaw,pit];
+ const have=meatCount();
+ box.innerHTML='<h1 class=dh>Would you like to continue?</h1><h2 class=dh dir=rtl>آیا می‌خواهید به بازی ادامه دهید؟</h2>'+
+  '<p class=dh>YOUR MEAT (STEAK, PORK, CHICKEN): <b>'+have+'</b></p>'+
+  '<button class="b dbtn" onclick="deathYes()"'+(have<2?' disabled style="opacity:.4"':'')+'>YES - 2 MEAT</button>'+
+  '<button class="b dbtn" onclick="deathNo()">NO - RESTART GAME</button>';
+ op('dead')}
+function deathYes(){
+ if(meatCount()<2)return;let need=2;
+ for(const id of MEAT_ITEMS){while(need&&G.inv[id]){G.inv[id]--;need--}if(!G.inv[id])delete G.inv[id]}
+ const p=G.deathPos;G.hp=100;G.hun=M.max(G.hun,50);G.thi=M.max(G.thi,50);OXY=100;
+ pl.x=p[0];pl.y=p[1];pl.z=p[2];yaw=p[3];pit=p[4];pl.vy=0;
+ for(const z of ZS)if(!z.dead&&M.hypot(z.x-pl.x,z.z-pl.z)<8){z.x+=(z.x-pl.x)*2+4;z.z+=(z.z-pl.z)*2+4}
+ UI=null;cp('dead');reLock()}
+function deathNo(){
+ const d=G.df;cp('dead');UI=null;
+ localStorage.removeItem(CUR_KEY);localStorage.removeItem('dz_save');localStorage.removeItem('dz_bar');
+ startNew(d)}
+
+// v99: only ONE iron pickaxe exists in the game. Extra pickaxes are no longer craftable or sold.
+var PICK_ONLY_IRON=1;

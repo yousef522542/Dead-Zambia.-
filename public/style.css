@@ -399,3 +399,41 @@ input[type=text]{-webkit-user-select:text;user-select:text;font:inherit}#mpl{pos
 #hbMore{display:none!important}
 #hbDots{background:#3a3a3e;color:#ececec;border:1px solid #000;border-radius:14px;width:64px;height:24px;font:700 18px/1 Tahoma,Arial,sans-serif;margin-top:4px;padding:0}
 #hotbar{left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important}
+
+/* v97: Minecraft-style bar and bag screen; large death screen */
+#mcbar{display:none;position:fixed;left:50%;bottom:4px;transform:translateX(-50%);z-index:260;gap:2px;padding:3px;background:#555;border:2px solid #000;touch-action:none}
+.mcs{position:relative;width:32px;height:32px;padding:0;background:#8b8b8b;border:2px solid;border-color:#373737 #fff #fff #373737;border-radius:0;color:#fff}
+.mcs small{position:absolute;right:1px;bottom:0;font:700 9px monospace;text-shadow:1px 1px #000}
+.mci{font-size:17px;line-height:1}
+.mcs.sel{background:#d32222}
+#mcdots{width:32px;height:32px;margin-left:5px;background:#8b8b8b;border:2px solid #000;color:#fff;font:700 18px/1 monospace;padding:0}
+#mcinv{position:fixed;inset:0;z-index:300;background:#0009;align-items:center;justify-content:center}
+.mcbox{background:#c6c6c6;border:3px solid #000;padding:6px;color:#222;font:11px monospace;max-height:96%;overflow-y:auto;touch-action:pan-y}
+.mch,.mca{display:flex;justify-content:space-between;gap:6px;margin-bottom:4px}
+.mch button,.mca button{background:#555;color:#fff;border:2px solid #000;font:700 11px monospace;padding:4px 10px}
+#mcgrid,#mcrow{display:grid;grid-template-columns:repeat(9,32px);gap:2px}
+#mcgrid{max-height:104px;overflow-y:auto}
+#mcinfo{height:14px;margin:3px 0;font-weight:700}
+.dh{text-align:center;color:#fff}
+h1.dh{font-size:clamp(22px,5vw,40px)}
+.dbtn{display:block;width:100%;min-height:56px;font-size:18px!important;text-align:center!important;margin:8px 0}
+#dead>div{width:min(640px,94%)!important;max-width:none!important}
+
+/* v98: bag screen and bar styled like the reference pictures */
+#mcbar{gap:3px!important;padding:0!important;background:transparent!important;border:0!important;bottom:3px!important;z-index:320!important}
+#mcbar .mcs,#mcdots{width:40px!important;height:40px!important;border:3px solid #6d6d6d!important;border-radius:6px!important;background:rgba(0,0,0,.35)!important;margin:0!important}
+#mcbar .mcs.sel{border-color:#d86a6a!important;background:rgba(214,60,60,.75)!important}
+#mcdots{background:#948282!important;border-color:#222!important;color:#fff;font-size:22px}
+#mcinv{align-items:flex-start!important;padding-top:4px;box-sizing:border-box;background:transparent!important}
+.mcp{display:flex;width:min(880px,97%);height:calc(100% - 54px)}
+.mctabs{display:flex;flex-direction:column;gap:5px;width:48px;flex:0 0 48px}
+.mctabs button{flex:1;max-height:56px;background:#948282;border:3px solid;border-color:#bcadad #524a54 #524a54 #bcadad;border-right:0;font-size:22px;color:#fff;padding:0}
+.mctabs #mcx{margin-bottom:auto}
+.mctabs button.on{background:#bcadad}
+.mcmain{flex:1;min-width:0;display:flex;flex-direction:column;background:#333;border:6px solid #948282;box-shadow:0 0 0 2px #bcadad;padding:5px}
+#mcinv #mcgrid{display:grid!important;grid-template-columns:repeat(13,1fr)!important;gap:2px!important;flex:1;min-height:0;max-height:none!important;overflow-y:auto;align-content:start;touch-action:pan-y}
+#mcgrid .mcs{width:100%!important;height:auto!important;aspect-ratio:1;background:#372d2b!important;border:2px solid!important;border-color:#241e1c #5a4c46 #5a4c46 #241e1c!important}
+#mcgrid .mcs.sel{background:#d32222!important}
+.mcmain .mca{align-items:center;margin:4px 0 0}
+#mcinfo{flex:1;height:auto!important;color:#fff;font:11px monospace;margin:0!important}
+.mcmain .mca button{background:#948282;color:#fff;border:2px solid #222;font:700 11px monospace;padding:6px 12px}
